@@ -1,0 +1,22 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18
+    environment:
+      # Local development only. The port is bound to this machine.
+      POSTGRES_USER: history
+      POSTGRES_PASSWORD: history
+      POSTGRES_DB: history
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # Postgres 18 images expect the volume here, not at .../data.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      # -h forces TCP, so this fails while the first-run setup server is up.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U history -d history"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

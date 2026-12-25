@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:0.8.7-pg18
+        env:
+          # Throwaway database that exists only for this run.
+          POSTGRES_USER: history
+          POSTGRES_PASSWORD: history
+          POSTGRES_DB: history
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U history -d history"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -e '.[dev]'
+      - run: alembic upgrade head
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: pytest
