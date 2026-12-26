@@ -13,6 +13,8 @@ dependencies = [
     "psycopg[binary]",
     "pydantic-settings",
     "sqlalchemy",
+    "tree-sitter",
+    "tree-sitter-python",
 ]
 
 [project.optional-dependencies]

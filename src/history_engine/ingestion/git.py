@@ -46,3 +46,21 @@ def list_files(clone: Path, commit_sha: str) -> list[tuple[str, str]]:
             continue
         files.append((path, blob_sha))
     return files
+
+
+def read_blobs(clone: Path, blob_shas: list[str]) -> dict[str, bytes]:
+    """Contents of many blobs, using one git process."""
+    out = subprocess.run(
+        ["git", "--git-dir", str(clone), "cat-file", "--batch"],
+        input="".join(f"{sha}\n" for sha in blob_shas).encode(),
+        check=True,
+        capture_output=True,
+    ).stdout
+    blobs, position = {}, 0
+    # Each record is "<sha> blob <size>\n<contents>\n".
+    for sha in blob_shas:
+        newline = out.index(b"\n", position)
+        size = int(out[position:newline].split()[2])
+        blobs[sha] = out[newline + 1 : newline + 1 + size]
+        position = newline + size + 2
+    return blobs

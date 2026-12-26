@@ -35,3 +35,19 @@ class SnapshotFile(Base):
     snapshot_id: Mapped[int] = mapped_column(ForeignKey("snapshots.id"), primary_key=True)
     path: Mapped[str] = mapped_column(primary_key=True)
     blob_sha: Mapped[str] = mapped_column(index=True)
+
+
+class CodeChunk(Base):
+    """Keyed by file contents, not path, so identical files are chunked once."""
+
+    __tablename__ = "code_chunks"
+    __table_args__ = (UniqueConstraint("blob_sha", "chunker_version", "start_line"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    blob_sha: Mapped[str]
+    chunker_version: Mapped[int]
+    symbol: Mapped[str | None]
+    kind: Mapped[str]
+    start_line: Mapped[int]
+    end_line: Mapped[int]
+    content: Mapped[str]

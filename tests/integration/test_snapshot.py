@@ -4,10 +4,12 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from history_engine.db import (
+    CodeChunk,
     Repo,
     Snapshot,
     SnapshotFile,
 )
+from history_engine.ingestion.chunks import store_chunks
 from history_engine.ingestion.snapshot import record_snapshot
 from tests.integration.helpers import NAME, commit
 
@@ -60,3 +62,19 @@ def test_indexing_an_old_commit_keeps_the_active_snapshot(
         .where(Repo.full_name == NAME)
     )
     assert active == new.commit_sha
+
+
+def test_chunks_are_stored_once_per_blob(session: Session, work: Path) -> None:
+    source = "def only_in_this_test():\n    return 'chunk-test'\n"
+    commit(work, {"c.py": source, "copy.py": source, "notes.txt": "not python\n"})
+    result = record_snapshot(session, NAME, work / ".git")
+    before = count(session, CodeChunk)
+
+    store_chunks(session, NAME, result.commit_sha, work / ".git")
+    blob_sha = files_at(session, result.commit_sha)["c.py"]
+    symbols = session.scalars(
+        select(CodeChunk.symbol).where(CodeChunk.blob_sha == blob_sha)
+    ).all()
+    assert symbols == ["only_in_this_test"]  # c.py and copy.py share it
+    assert count(session, CodeChunk) > before
+    assert store_chunks(session, NAME, result.commit_sha, work / ".git") == 0

@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from history_engine.config import Settings
 from history_engine.ingestion import git
+from history_engine.ingestion.chunks import store_chunks
 from history_engine.ingestion.snapshot import record_snapshot
 
 
@@ -25,8 +26,10 @@ def run_index(args: argparse.Namespace) -> None:
     engine = create_engine(Settings().database_url)
     with Session(engine) as session, session.begin():
         result = record_snapshot(session, args.repo, clone, args.commit)
+        added = store_chunks(session, args.repo, result.commit_sha, clone)
     state = "recorded" if result.created else "already recorded"
     print(f"{args.repo} @ {result.commit_sha[:10]}: {state}, {result.file_count} files")
+    print(f"chunks added: {added}")
 
 
 def main() -> None:
