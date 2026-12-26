@@ -10,11 +10,15 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "alembic",
+    "fastapi",
+    "fastembed",
+    "pgvector",
     "psycopg[binary]",
     "pydantic-settings",
     "sqlalchemy",
     "tree-sitter",
     "tree-sitter-python",
+    "uvicorn",
 ]
 
 [project.optional-dependencies]

@@ -1,6 +1,6 @@
 BIN = .venv/bin
 
-.PHONY: setup up down migrate test lint
+.PHONY: setup up down migrate serve test lint
 
 setup:
 	python3 -m venv .venv
@@ -15,6 +15,9 @@ down:
 
 migrate:
 	$(BIN)/alembic upgrade head
+
+serve:
+	$(BIN)/uvicorn history_engine.api.app:app --host 127.0.0.1 --port 8000
 
 test:
 	$(BIN)/pytest

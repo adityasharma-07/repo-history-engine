@@ -14,8 +14,8 @@ to exist there, but it can include changes made after the issue, which can
 inflate scores.
 
 **Known cost.** Files created or renamed between the issue and the fix drop out of
-the answers, and an example with none left is unusable, so the Stage 0 pair
-counts are an upper bound.
+the answers, and an example with none left is unusable, so the pair counts
+from the repo comparison are an upper bound.
 
 ## 2026-12-24: Target repo is Textualize/textual
 
@@ -32,3 +32,17 @@ result covers too much of the repo). `Textualize/rich` (fewest pairs).
 **Source.** `python3 scripts/check_repos.py <repo>` on all merged PRs, run
 2026-12-24, before any commit existed. Source files counted from each repo's
 tree at HEAD, skipping tests, docs and examples.
+
+## 2026-12-24: Embed code with jina-embeddings-v2-base-code
+
+**Decision.** `jinaai/jina-embeddings-v2-base-code` (Apache 2.0, 768 dimensions),
+run locally as an ONNX file through FastEmbed.
+
+**Why.** Trained on code and English, and reads up to 8,192 tokens, so chunks are
+not cut off. It runs for free, and no code from the model's authors is executed.
+
+**Rejected.** `BAAI/bge-small-en-v1.5`: much smaller and faster to run, but general
+English text only and a 512-token limit.
+
+**Known cost.** About a 640 MB download. The two models have not been compared on
+search quality.

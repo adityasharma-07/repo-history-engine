@@ -1,15 +1,19 @@
+from collections.abc import Sequence
 from pathlib import Path
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from history_engine.db import (
+    EMBEDDING_DIM,
     CodeChunk,
+    Embedding,
     Repo,
     Snapshot,
     SnapshotFile,
 )
 from history_engine.ingestion.chunks import store_chunks
+from history_engine.ingestion.embeddings import embed_chunks
 from history_engine.ingestion.snapshot import record_snapshot
 from tests.integration.helpers import NAME, commit
 
@@ -78,3 +82,35 @@ def test_chunks_are_stored_once_per_blob(session: Session, work: Path) -> None:
     assert symbols == ["only_in_this_test"]  # c.py and copy.py share it
     assert count(session, CodeChunk) > before
     assert store_chunks(session, NAME, result.commit_sha, work / ".git") == 0
+
+
+class FakeEmbedder:
+    """Stands in for the real model, so tests need no download."""
+
+    model = "fake-model-for-tests"
+
+    def __init__(self) -> None:
+        self.seen: list[str] = []
+
+    def embed(self, texts: Sequence[str]) -> list[list[float]]:
+        self.seen.extend(texts)
+        return [[1.0] * EMBEDDING_DIM for _ in texts]
+
+
+def test_each_chunk_is_embedded_once(session: Session, work: Path) -> None:
+    source = "def embed_me_in_this_test():\n    return 'embedding-test'\n"
+    commit(work, {"d.py": source})
+    result = record_snapshot(session, NAME, work / ".git")
+    store_chunks(session, NAME, result.commit_sha, work / ".git")
+    embedder = FakeEmbedder()
+
+    added = embed_chunks(session, NAME, result.commit_sha, embedder)
+    assert added == len(embedder.seen) > 0
+    assert source.strip() in embedder.seen
+    assert embed_chunks(session, NAME, result.commit_sha, embedder) == 0
+    stored = session.scalar(
+        select(func.count())
+        .select_from(Embedding)
+        .where(Embedding.model == embedder.model)
+    )
+    assert stored == added
