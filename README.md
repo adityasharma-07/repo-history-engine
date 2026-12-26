@@ -20,3 +20,9 @@ make test   # needs the database from `make up`
 make lint   # ruff and mypy
 make down   # stop the database
 ```
+
+Index a repository (clones into `data/`, which git ignores):
+
+```bash
+.venv/bin/history-engine index Textualize/textual
+```

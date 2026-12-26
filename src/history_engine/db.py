@@ -1,0 +1,37 @@
+"""Database tables. Migrations in migrations/versions must match these."""
+
+from sqlalchemy import ForeignKey, UniqueConstraint
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Repo(Base):
+    __tablename__ = "repos"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    full_name: Mapped[str] = mapped_column(unique=True)
+    default_branch: Mapped[str]
+    active_snapshot_id: Mapped[int | None] = mapped_column(
+        ForeignKey("snapshots.id", use_alter=True, name="fk_repos_active_snapshot")
+    )
+
+
+class Snapshot(Base):
+    __tablename__ = "snapshots"
+    __table_args__ = (UniqueConstraint("repo_id", "commit_sha"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    repo_id: Mapped[int] = mapped_column(ForeignKey("repos.id"))
+    commit_sha: Mapped[str]
+    status: Mapped[str]
+
+
+class SnapshotFile(Base):
+    __tablename__ = "snapshot_files"
+
+    snapshot_id: Mapped[int] = mapped_column(ForeignKey("snapshots.id"), primary_key=True)
+    path: Mapped[str] = mapped_column(primary_key=True)
+    blob_sha: Mapped[str] = mapped_column(index=True)

@@ -18,11 +18,15 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest", "ruff", "mypy"]
 
+[project.scripts]
+history-engine = "history_engine.cli:main"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/history_engine"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 90
