@@ -1,4 +1,4 @@
-"""Count usable issue/PR pairs in candidate repos (Stage 0 repo choice).
+"""Count usable issue/PR pairs in candidate repos.
 
 A pair is usable when a merged PR
   - closes exactly one issue, in the same repo,
@@ -8,10 +8,10 @@ Each issue is counted once.
 
 Usage:
     python3 scripts/check_repos.py pallets/click encode/httpx
-    python3 scripts/check_repos.py --max-prs 200 pallets/click   # quick look
+    python3 scripts/check_repos.py --max-prs 200 pallets/click
 
 Token: $GITHUB_TOKEN, falling back to `gh auth token`.
-Standard library only, so it runs before the project has any dependencies.
+Uses only the standard library.
 """
 
 from __future__ import annotations

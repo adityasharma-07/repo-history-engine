@@ -64,3 +64,18 @@ def read_blobs(clone: Path, blob_shas: list[str]) -> dict[str, bytes]:
         blobs[sha] = out[newline + 1 : newline + 1 + size]
         position = newline + size + 2
     return blobs
+
+
+def commit_before(clone: Path, branch: str, moment: str) -> str | None:
+    """Last commit on the branch's own line that is older than an ISO 8601 time."""
+    out = _git(clone, "rev-list", "-1", "--first-parent", f"--before={moment}", branch)
+    return out.decode().strip() or None
+
+
+def is_ancestor(clone: Path, commit_sha: str, of: str) -> bool:
+    """False also when the clone does not have the commit at all."""
+    result = subprocess.run(
+        ["git", "--git-dir", str(clone), "merge-base", "--is-ancestor", commit_sha, of],
+        capture_output=True,
+    )
+    return result.returncode == 0

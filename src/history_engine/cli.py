@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from history_engine.config import Settings
 from history_engine.embedding import FastEmbedder
+from history_engine.evaluation.build import build, save
 from history_engine.ingestion import git
 from history_engine.ingestion.chunks import store_chunks
 from history_engine.ingestion.embeddings import embed_chunks
@@ -61,6 +62,16 @@ def run_search(args: argparse.Namespace) -> None:
         print(f"{hit.distance:.3f}  {printable(where)}  {printable(name)}")
 
 
+def run_eval_build(args: argparse.Namespace) -> None:
+    clone = Path("data/repos") / f"{args.repo}.git"
+    examples, rejected = build(args.repo, args.pairs, clone)
+    text_file = Path("data/eval") / f"{args.repo.split('/')[1]}.jsonl"
+    manifest = save(args.repo, examples, text_file)
+    print(f"examples: {len(examples)} -> {manifest} (with text: {text_file})")
+    for reason, number in rejected.most_common():
+        print(f"rejected, {reason}: {number}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="history-engine")
     commands = parser.add_subparsers(required=True)
@@ -74,6 +85,13 @@ def main() -> None:
     search.add_argument("query")
     search.add_argument("--limit", type=int, default=10, choices=range(1, 51))
     search.set_defaults(run=run_search)
+
+    examples = commands.add_parser("eval-build", help="build evaluation examples")
+    examples.add_argument("repo", type=repo_name, metavar="owner/name")
+    examples.add_argument(
+        "--pairs", type=Path, required=True, help="--out file of check_repos.py"
+    )
+    examples.set_defaults(run=run_eval_build)
 
     args = parser.parse_args()
     args.run(args)

@@ -46,3 +46,12 @@ English text only and a 512-token limit.
 
 **Known cost.** About a 640 MB download. The two models have not been compared on
 search quality.
+
+## 2026-12-25: Split the examples half dev, half test, by issue date
+
+**Decision.** The older half is dev, the newer half is test.
+
+**Why.** No model is being trained, so dev does not need to be large, and a larger
+test set gives a less uncertain final result.
+
+**Rejected.** 70/30: more examples to experiment on, but a shakier final number.
