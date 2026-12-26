@@ -104,13 +104,23 @@ def test_each_chunk_is_embedded_once(session: Session, work: Path) -> None:
     store_chunks(session, NAME, result.commit_sha, work / ".git")
     embedder = FakeEmbedder()
 
-    added = embed_chunks(session, NAME, result.commit_sha, embedder)
+    added = embed_chunks(session, NAME, [result.commit_sha], embedder)
     assert added == len(embedder.seen) > 0
     assert source.strip() in embedder.seen
-    assert embed_chunks(session, NAME, result.commit_sha, embedder) == 0
+    assert embed_chunks(session, NAME, [result.commit_sha], embedder) == 0
     stored = session.scalar(
         select(func.count())
         .select_from(Embedding)
         .where(Embedding.model == embedder.model)
     )
     assert stored == added
+
+
+def test_identical_text_is_embedded_once(session: Session, work: Path) -> None:
+    function = "def repeated_in_this_test():\n    return 'same'\n"
+    commit(work, {"e.py": function, "f.py": function + "\n\nOTHER_VALUE = 1\n"})
+    result = record_snapshot(session, NAME, work / ".git")
+    store_chunks(session, NAME, result.commit_sha, work / ".git")
+    embedder = FakeEmbedder()
+    embed_chunks(session, NAME, [result.commit_sha], embedder)
+    assert embedder.seen.count(function.strip()) == 1

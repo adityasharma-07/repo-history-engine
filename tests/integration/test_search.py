@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from history_engine.api.app import app, get_embedder, get_session
 from history_engine.db import EMBEDDING_DIM
+from history_engine.ingestion import git
 from history_engine.ingestion.chunks import store_chunks
 from history_engine.ingestion.embeddings import embed_chunks
 from history_engine.ingestion.snapshot import record_snapshot
@@ -27,7 +28,7 @@ class WordEmbedder:
 def index(session: Session, work: Path) -> None:
     result = record_snapshot(session, NAME, work / ".git")
     store_chunks(session, NAME, result.commit_sha, work / ".git")
-    embed_chunks(session, NAME, result.commit_sha, WordEmbedder())
+    embed_chunks(session, NAME, [result.commit_sha], WordEmbedder())
 
 
 @pytest.fixture
@@ -57,6 +58,17 @@ def test_deleted_files_are_not_returned(indexed: Session, work: Path) -> None:
     paths = {hit.path for hit in search_code(indexed, NAME, "alpha", WordEmbedder())}
     assert "one.py" not in paths
     assert "two.py" in paths
+
+
+def test_an_older_snapshot_cannot_return_later_code(indexed: Session, work: Path) -> None:
+    cutoff = git.resolve_commit(work / ".git", "HEAD")
+    commit(work, {"later.py": "def alpha_added_later():\n    return 3\n"})
+    index(indexed, work)
+
+    now = search_code(indexed, NAME, "alpha", WordEmbedder())
+    then = search_code(indexed, NAME, "alpha", WordEmbedder(), commit_sha=cutoff)
+    assert "later.py" in {hit.path for hit in now}
+    assert "later.py" not in {hit.path for hit in then}
 
 
 def test_unknown_repo(session: Session) -> None:

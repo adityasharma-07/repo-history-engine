@@ -1,6 +1,7 @@
 """Command line entry point."""
 
 import argparse
+import json
 import re
 from pathlib import Path
 
@@ -10,6 +11,12 @@ from sqlalchemy.orm import Session
 from history_engine.config import Settings
 from history_engine.embedding import FastEmbedder
 from history_engine.evaluation.build import build, save
+from history_engine.evaluation.run import (
+    evaluate,
+    index_snapshots,
+    load_examples,
+    save_run,
+)
 from history_engine.ingestion import git
 from history_engine.ingestion.chunks import store_chunks
 from history_engine.ingestion.embeddings import embed_chunks
@@ -37,7 +44,7 @@ def run_index(args: argparse.Namespace) -> None:
 
     with Session(engine) as session:
         embedded = embed_chunks(
-            session, args.repo, result.commit_sha, FastEmbedder(), report=print
+            session, args.repo, [result.commit_sha], FastEmbedder(), report=print
         )
     print(f"embeddings added: {embedded}")
 
@@ -72,6 +79,33 @@ def run_eval_build(args: argparse.Namespace) -> None:
         print(f"rejected, {reason}: {number}")
 
 
+def dev_text_file(repo: str) -> Path:
+    return Path("data/eval") / f"{repo.split('/')[1]}.jsonl"
+
+
+def run_eval_index(args: argparse.Namespace) -> None:
+    clone = Path("data/repos") / f"{args.repo}.git"
+    examples = load_examples(dev_text_file(args.repo), args.split)
+    shas = sorted({e["snapshot_sha"] for e in examples})
+    with Session(create_engine(Settings().database_url)) as session:
+        index_snapshots(session, args.repo, clone, shas, report=print)
+        if not args.no_embed:
+            added = embed_chunks(session, args.repo, shas, FastEmbedder(), report=print)
+            print(f"embeddings added: {added}")
+
+
+def run_eval(args: argparse.Namespace) -> None:
+    examples = load_examples(dev_text_file(args.repo), args.split)
+    embedder = FastEmbedder()
+    with Session(create_engine(Settings().database_url)) as session:
+        result = evaluate(session, args.repo, examples, embedder)
+    command = f"history-engine eval-run {args.repo} --split {args.split}"
+    path = save_run(result, args.split, embedder.model, command)
+    print(json.dumps(result["metrics"], indent=2))
+    print(f"p95 search seconds: {result['p95_search_seconds']:.2f}")
+    print(f"saved: {path}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="history-engine")
     commands = parser.add_subparsers(required=True)
@@ -92,6 +126,17 @@ def main() -> None:
         "--pairs", type=Path, required=True, help="--out file of check_repos.py"
     )
     examples.set_defaults(run=run_eval_build)
+
+    for name, handler, text in (
+        ("eval-index", run_eval_index, "index the code behind the examples"),
+        ("eval-run", run_eval, "score search on the examples"),
+    ):
+        command = commands.add_parser(name, help=text)
+        command.add_argument("repo", type=repo_name, metavar="owner/name")
+        command.add_argument("--split", choices=["dev", "test"], default="dev")
+        command.set_defaults(run=handler)
+        if name == "eval-index":
+            command.add_argument("--no-embed", action="store_true")
 
     args = parser.parse_args()
     args.run(args)

@@ -3,7 +3,7 @@
 Answers questions about why a codebase is the way it is, using its code, commits,
 PRs, and issues, with links to sources.
 
-Work in progress. Indexing and vector search work; evaluation is being built.
+Work in progress. Indexing and vector search work; evaluation measures a vector-search baseline.
 Design choices are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Setup
@@ -36,3 +36,12 @@ Search the indexed code:
 ```
 
 Or run `make serve` and open <http://127.0.0.1:8000/docs> (`GET /search`).
+
+Evaluate retrieval on past issues (the pairs file comes from
+`scripts/check_repos.py --out`):
+
+```bash
+.venv/bin/history-engine eval-build Textualize/textual --pairs data/textual.json
+.venv/bin/history-engine eval-index Textualize/textual
+.venv/bin/history-engine eval-run Textualize/textual
+```
