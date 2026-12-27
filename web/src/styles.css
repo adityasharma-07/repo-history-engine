@@ -19,14 +19,34 @@ header { max-width: 36rem; border-bottom: 1px solid var(--line); margin-bottom: 
 h1 { font-size: 1.375rem; margin: 0; }
 h2 { font-size: 0.9375rem; margin: 0 0 0.5rem; }
 
-.columns { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+label { font-size: 0.8125rem; color: var(--muted); }
+
+.turn { display: grid; gap: 1rem 2.5rem; grid-template-columns: minmax(0, 1fr); margin-bottom: 2rem; }
 @media (min-width: 60rem) {
-  .columns { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .turn { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   aside { border-left: 1px solid var(--line); padding-left: 2rem; }
 }
+.question {
+  font-size: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-left: 3px solid var(--accent);
+  padding-left: 0.75rem;
+  margin-bottom: 0.75rem;
+}
 
-form { display: grid; gap: 0.25rem; }
-label { font-size: 0.8125rem; color: var(--muted); }
+form {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-end;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  padding-block: 0.75rem;
+}
+textarea { flex: 1; min-width: 0; resize: vertical; }
 select, textarea, button {
   font: inherit;
   color: inherit;
@@ -35,22 +55,18 @@ select, textarea, button {
   border-radius: 2px;
   padding: 0.4rem 0.6rem;
 }
-select { margin-bottom: 0.5rem; }
-textarea { resize: vertical; }
 button {
-  justify-self: start;
-  margin-top: 0.5rem;
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
   cursor: pointer;
   padding-inline: 1.5rem;
 }
+button.plain { background: #fff; color: var(--accent); padding-inline: 0.75rem; }
 button:disabled { background: var(--fill); border-color: var(--line); color: var(--muted); cursor: default; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 a { color: var(--accent); overflow-wrap: anywhere; }
 
-.result { margin-top: 2.5rem; }
 .answer { white-space: pre-wrap; max-width: 68ch; line-height: 1.7; margin: 0; }
 .error { color: var(--error); }
 .note, .outcome { color: var(--muted); }
@@ -62,8 +78,8 @@ code, pre, .cite, .figure, .outcome, .sources a, li::marker {
 }
 .cite { font-size: 0.75em; vertical-align: super; line-height: 0; padding: 0 0.2em; }
 
-aside section + section { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.25rem; }
-.steps, .sources { font-size: 0.8125rem; margin: 0; padding-left: 1.5rem; }
+aside { font-size: 0.8125rem; }
+.steps, .sources { margin: 0.5rem 0 0; padding-left: 1.5rem; }
 .steps li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
 .outcome { display: block; }
 .sources li { margin-bottom: 0.6rem; }

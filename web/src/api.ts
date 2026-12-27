@@ -20,6 +20,8 @@ export type Answer = {
 
 export type Event = Step | Answer | { type: "error"; message: string };
 
+export type Exchange = { question: string; answer: string };
+
 export async function listRepos(): Promise<string[]> {
   const response = await fetch("/repos");
   if (!response.ok) throw new Error(`the server returned ${response.status}`);
@@ -30,12 +32,13 @@ export async function listRepos(): Promise<string[]> {
 export async function ask(
   repo: string,
   question: string,
+  history: Exchange[],
   onEvent: (event: Event) => void,
 ): Promise<void> {
   const response = await fetch("/ask", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ repo, question }),
+    body: JSON.stringify({ repo, question, history }),
   });
   if (!response.ok || !response.body) {
     const detail = response.status === 429 ? "another question is being answered" : null;

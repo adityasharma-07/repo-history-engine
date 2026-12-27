@@ -128,3 +128,18 @@ reads untrusted repository text, so its output must not load images or add links
 
 **Rejected.** Streaming tokens. A Markdown library, which renders more than is
 needed here.
+
+## 2026-12-27: Keep conversations in the browser
+
+**Decision.** The page sends earlier questions and answers with each request. The
+model gets the last four, without their citations.
+
+**Why.** Follow-up questions work with no new tables, and a source has to be read
+again before it can be cited again.
+
+**Rejected.** Saved chats, which add storage and endpoints without changing how
+questions are answered. Sending earlier lookup results, which would fill the
+model's context.
+
+**Known cost.** A refresh loses the conversation, and each follow-up searches
+again.

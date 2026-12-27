@@ -4,7 +4,7 @@ from typing import Any
 import pytest
 from sqlalchemy.orm import Session
 
-from history_engine.agent.loop import MAX_ROUNDS, NO_ANSWER, answer
+from history_engine.agent.loop import MAX_ROUNDS, MAX_TURNS, NO_ANSWER, Turn, answer
 from history_engine.agent.model import Message, Reply, ToolCall
 from history_engine.agent.tools import Tools
 from tests.integration.helpers import NAME, commit
@@ -96,6 +96,16 @@ def test_an_uncited_answer_is_sent_back_once(tools: Tools) -> None:
     never = ScriptedModel([read(path="one.py")], "It returns one.")
     assert answer("what?", tools, never).cited == []
     assert len(never.seen) == 3
+
+
+def test_recent_turns_are_sent_without_their_citations(tools: Tools) -> None:
+    history = [Turn(f"q{i}", f"a{i} [code:one.py:1-3].") for i in range(MAX_TURNS + 1)]
+    model = ScriptedModel([read(path="one.py")], "done [code:one.py:1-3]")
+    answer("and then?", tools, model, history=history)
+    sent = [m["content"] for m in model.seen[0][0][1:]]
+    assert sent[:2] == ["q1", "a1."]
+    assert sent[-1] == "and then?"
+    assert len(sent) == 2 * MAX_TURNS + 1
 
 
 def test_repository_text_only_reaches_the_model_as_tool_output(tools: Tools) -> None:

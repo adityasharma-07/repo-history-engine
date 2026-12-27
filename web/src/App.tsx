@@ -1,22 +1,16 @@
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 
-import AnswerText from "./AnswerText";
-import { type Answer, type Step, ask, listRepos } from "./api";
-
-function describe(step: Step): string {
-  return Object.entries(step.arguments)
-    .map(([name, value]) => `${name}: ${String(value)}`)
-    .join(", ");
-}
+import Turn, { type TurnState } from "./Turn";
+import { ask, listRepos } from "./api";
 
 export default function App() {
   const [repos, setRepos] = useState<string[]>([]);
   const [repo, setRepo] = useState("");
   const [question, setQuestion] = useState("");
-  const [steps, setSteps] = useState<Step[]>([]);
-  const [answer, setAnswer] = useState<Answer | null>(null);
+  const [turns, setTurns] = useState<TurnState[]>([]);
   const [error, setError] = useState("");
   const [working, setWorking] = useState(false);
+  const latest = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     listRepos()
@@ -27,26 +21,50 @@ export default function App() {
       .catch((problem: Error) => setError(problem.message));
   }, []);
 
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    setSteps([]);
-    setAnswer(null);
-    setError("");
+  // Only when a question is added, so reading back is not interrupted.
+  useEffect(() => {
+    latest.current?.scrollIntoView({ block: "start" });
+  }, [turns.length]);
+
+  function updateLast(change: (turn: TurnState) => TurnState) {
+    setTurns((all) => [...all.slice(0, -1), change(all[all.length - 1])]);
+  }
+
+  async function submit(event?: FormEvent) {
+    event?.preventDefault();
+    const asked = question.trim();
+    if (working || !repo || !asked) return;
+    const history = turns.flatMap((turn) =>
+      turn.answer ? [{ question: turn.question, answer: turn.answer.text }] : [],
+    );
+    setTurns((all) => [...all, { question: asked, steps: [] }]);
+    setQuestion("");
     setWorking(true);
     let finished = false;
     try {
-      await ask(repo, question.trim(), (update) => {
-        if (update.type === "step") return setSteps((all) => [...all, update]);
+      await ask(repo, asked, history, (update) => {
+        if (update.type === "step")
+          return updateLast((turn) => ({ ...turn, steps: [...turn.steps, update] }));
         finished = true;
-        if (update.type === "answer") setAnswer(update);
-        else setError(update.message);
+        updateLast((turn) =>
+          update.type === "answer"
+            ? { ...turn, answer: update }
+            : { ...turn, error: update.message },
+        );
       });
-      if (!finished) setError("the connection closed before an answer arrived");
+      if (!finished) throw new Error("the connection closed before an answer arrived");
     } catch (problem) {
-      setError((problem as Error).message);
+      updateLast((turn) => ({ ...turn, error: (problem as Error).message }));
     } finally {
       setWorking(false);
     }
+  }
+
+  function sendOnEnter(event: KeyboardEvent) {
+    // Enter also confirms a word in Chinese and Japanese input methods.
+    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    submit();
   }
 
   return (
@@ -58,91 +76,50 @@ export default function App() {
           searches its code and merged pull requests and links what it read. It
           can be wrong, so open the links.
         </p>
-      </header>
-
-      <div className="columns">
-        <div>
-          <form onSubmit={submit}>
-            <label htmlFor="repo">Repository</label>
-            <select id="repo" value={repo} onChange={(e) => setRepo(e.target.value)}>
-              {repos.map((name) => (
-                <option key={name}>{name}</option>
-              ))}
-            </select>
-            <label htmlFor="question">Question</label>
-            <textarea
-              id="question"
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Where are CSS color values parsed?"
-              maxLength={2000}
-              rows={3}
-            />
-            <button disabled={working || !repo || !question.trim()}>
-              {working ? "Looking..." : "Ask"}
+        <div className="controls">
+          <label htmlFor="repo">Repository</label>
+          <select
+            id="repo"
+            value={repo}
+            onChange={(e) => setRepo(e.target.value)}
+            disabled={turns.length > 0}
+          >
+            {repos.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
+          {turns.length > 0 && (
+            <button type="button" className="plain" onClick={() => setTurns([])} disabled={working}>
+              New chat
             </button>
-          </form>
-
-          {error && (
-            <p className="error" role="alert">
-              {error}
-            </p>
-          )}
-
-          {answer && (
-            <section className="result" aria-live="polite">
-              <h2>Answer</h2>
-              <AnswerText text={answer.text} cited={answer.cited} />
-              {answer.cited.length === 0 && (
-                <p className="note">No sources are cited, so treat this with caution.</p>
-              )}
-              <p className="note">
-                Took <span className="figure">{Math.round(answer.seconds)}</span> seconds.
-                {answer.rejected.length > 0 &&
-                  ` Removed ${answer.rejected.length} citation(s) of things never read.`}
-                {answer.limit && ` Stopped searching at the ${answer.limit} limit.`}
-              </p>
-            </section>
           )}
         </div>
+      </header>
 
-        <aside>
-          {(working || steps.length > 0) && (
-            <section>
-              <h2>Lookups</h2>
-              <ol className="steps">
-                {steps.map((step, i) => (
-                  <li key={i}>
-                    <code>{step.tool}</code> {describe(step)}
-                    <span className="outcome">
-                      {step.error ?? `${step.sources.length} found`}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
 
-          {answer && answer.cited.length > 0 && (
-            <section>
-              <h2>Sources</h2>
-              <ol className="sources">
-                {answer.cited.map((source) => (
-                  <li key={source.id}>
-                    <a href={source.url} target="_blank" rel="noreferrer">
-                      {source.id}
-                    </a>
-                    <details>
-                      <summary>Show what was read</summary>
-                      <pre>{source.text}</pre>
-                    </details>
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
-        </aside>
-      </div>
+      {turns.map((turn, i) => (
+        <div key={i} ref={i === turns.length - 1 ? latest : undefined}>
+          <Turn turn={turn} />
+        </div>
+      ))}
+
+      <form onSubmit={submit}>
+        <textarea
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          onKeyDown={sendOnEnter}
+          placeholder={turns.length ? "Ask a follow-up" : "Where are CSS color values parsed?"}
+          aria-label="Question"
+          maxLength={2000}
+          rows={2}
+        />
+        <button disabled={working || !repo || !question.trim()}>Ask</button>
+      </form>
     </main>
   );
 }

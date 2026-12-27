@@ -101,15 +101,17 @@ class Tools:
 
     def line_history(self, path: str, start_line: int, end_line: int) -> list[Source]:
         """The changes that last touched these lines, biggest share first."""
-        _, start, last = self._lines(path, start_line, end_line)
+        code, start, last = self._lines(path, start_line, end_line)
         changes = git.blame(self.clone, self.commit_sha, path, start, last)
         # The most lines first, so a one-line tidy-up does not push out the rest.
         changes.sort(key=lambda change: -len(change.lines))
-        return [self._change(path, change) for change in changes[:LINE_HISTORY_ITEMS]]
+        shown = changes[:LINE_HISTORY_ITEMS]
+        return [self._change(path, code, change) for change in shown]
 
-    def _change(self, path: str, change: git.Blame) -> Source:
-        where = ", ".join(map(str, change.lines[:10]))
-        note = f"Last changed lines {where} of {path}."
+    def _change(self, path: str, code: list[str], change: git.Blame) -> Source:
+        # With numbers alone, a model mixes up which change touched which line.
+        quoted = "\n".join(f"{n}: {code[n - 1].strip()}" for n in change.lines[:10])
+        note = f"Last changed these lines of {path}:\n{quoted}"
         named = PULL_NUMBER.search(change.subject)
         item = self._find(int(named[1] or named[2])) if named else None
         if item is not None:

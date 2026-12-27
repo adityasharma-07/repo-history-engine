@@ -66,3 +66,15 @@ def test_the_repo_name_is_checked(client: TestClient, repo: str) -> None:
 
 def test_indexed_repos_are_listed(client: TestClient) -> None:
     assert NAME in client.get("/repos").json()
+
+
+def test_earlier_exchanges_reach_the_model(client: TestClient) -> None:
+    body = {
+        "repo": NAME,
+        "question": "and why?",
+        "history": [{"question": "what is one?", "answer": "A function."}],
+    }
+    assert client.post("/ask", json=body).status_code == 200
+    model = app.dependency_overrides[ask.get_model]()
+    roles = [m["content"] for m in model.seen[0][0][1:]]
+    assert roles == ["what is one?", "A function.", "and why?"]

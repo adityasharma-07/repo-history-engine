@@ -84,6 +84,7 @@ def test_lines_are_traced_to_the_merged_pull_request(
     [merged] = tools.line_history("one.py", 2, 2)
     assert merged.id == "pr:5"
     assert "set b" in merged.text
+    assert "2: b = 2" in merged.text
 
     [direct] = tools.line_history("one.py", 3, 3)
     assert direct.id.startswith("commit:")
