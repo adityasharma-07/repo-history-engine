@@ -43,6 +43,13 @@ limitations and failure cases are in [docs/RESULTS.md](docs/RESULTS.md).
 
 Design choices are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
 
+## Not done yet
+
+- The answers to questions have not been evaluated.
+- Only merged pull requests are searched as history, not commits or issues.
+- No reranking or vector index, and search latency is not reported.
+- The index does not update itself when the repository changes.
+
 ## Setup
 
 Needs Python 3.13 and Docker Desktop (running).
@@ -99,7 +106,16 @@ The model searches the code and pull requests in a loop, then answers. Citations
 of anything it did not retrieve are removed. A citation shows the source was
 read, not that it supports the claim, and the answers have not been evaluated.
 
-Or run `make serve` and open <http://127.0.0.1:8000/docs> (`GET /search`, with `mode`).
+There is also a web page for asking questions, which shows each lookup as it
+happens. It was built with Node 26:
+
+```bash
+make web
+```
+
+Then run `make serve` and open <http://127.0.0.1:8000>. The API is described at
+<http://127.0.0.1:8000/docs>. To work on the page itself, run `npm run dev` in
+`web/` alongside `make serve`.
 
 Evaluate retrieval on past issues (the pairs file comes from
 `scripts/check_repos.py --out`):
@@ -109,3 +125,9 @@ Evaluate retrieval on past issues (the pairs file comes from
 .venv/bin/history-engine eval-index Textualize/textual
 .venv/bin/history-engine eval-run Textualize/textual
 ```
+
+## Sources of data and fonts
+
+The evaluation examples come from public issues and pull requests of
+[Textualize/textual](https://github.com/Textualize/textual) (MIT). The page uses
+IBM Plex Sans and Mono (SIL Open Font License), installed from Fontsource.
