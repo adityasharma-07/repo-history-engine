@@ -16,7 +16,8 @@ from history_engine.evaluation.metrics import recall_at_k, reciprocal_rank, uniq
 from history_engine.ingestion.chunker import CHUNKER_VERSION
 from history_engine.ingestion.chunks import store_chunks
 from history_engine.ingestion.snapshot import record_snapshot
-from history_engine.retrieval.search import search_code
+from history_engine.retrieval.fusion import RRF_K
+from history_engine.retrieval.search import CANDIDATES, Mode, search_code
 
 # Enough chunks that collapsing them to files still leaves at least ten.
 CHUNK_POOL = 200
@@ -58,6 +59,7 @@ def evaluate(
     full_name: str,
     examples: list[dict[str, Any]],
     embedder: Embedder,
+    mode: Mode = Mode.VECTOR,
 ) -> dict[str, Any]:
     rows = []
     seconds = []
@@ -71,6 +73,7 @@ def evaluate(
             embedder,
             limit=CHUNK_POOL,
             commit_sha=example["snapshot_sha"],
+            mode=mode,
         )
         seconds.append(time.perf_counter() - start)
         ranked = unique_files([hit.path for hit in hits])
@@ -103,9 +106,20 @@ def _git(*args: str) -> str:
     ).stdout.strip()
 
 
-def save_run(result: dict[str, Any], split: str, model: str, command: str) -> Path:
+def save_run(
+    result: dict[str, Any], split: str, mode: Mode, model: str, command: str
+) -> Path:
     """Write the result with what is needed to reproduce it."""
     now = datetime.now(UTC)
+    config: dict[str, Any] = {
+        "retrieval": mode,
+        "chunker_version": CHUNKER_VERSION,
+        "chunk_pool": CHUNK_POOL,
+    }
+    if mode is not Mode.KEYWORD:
+        config["model"] = model
+    if mode is Mode.HYBRID:
+        config |= {"rrf_k": RRF_K, "candidates": CANDIDATES}
     record = {
         "created_at": now.isoformat(timespec="seconds"),
         "command": command,
@@ -115,15 +129,10 @@ def save_run(result: dict[str, Any], split: str, model: str, command: str) -> Pa
             _git("status", "--porcelain", "--", ".", ":!eval/results")
         ),
         "split": split,
-        "config": {
-            "retrieval": "vector",
-            "model": model,
-            "chunker_version": CHUNKER_VERSION,
-            "chunk_pool": CHUNK_POOL,
-        },
+        "config": config,
         **result,
     }
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    path = RESULTS_DIR / f"{now:%Y%m%dT%H%M%SZ}-{split}-vector.json"
+    path = RESULTS_DIR / f"{now:%Y%m%dT%H%M%SZ}-{split}-{mode}.json"
     path.write_text(json.dumps(record, indent=1) + "\n")
     return path

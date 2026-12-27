@@ -35,7 +35,11 @@ Search the indexed code:
 .venv/bin/history-engine search Textualize/textual "parse CSS color values"
 ```
 
-Or run `make serve` and open <http://127.0.0.1:8000/docs> (`GET /search`).
+`--mode` picks how to search: `vector` (by meaning, the default), `keyword`
+(Postgres full-text search) or `hybrid` (both, combined with Reciprocal Rank
+Fusion). `eval-run` takes the same option.
+
+Or run `make serve` and open <http://127.0.0.1:8000/docs> (`GET /search`, with `mode`).
 
 Evaluate retrieval on past issues (the pairs file comes from
 `scripts/check_repos.py --out`):

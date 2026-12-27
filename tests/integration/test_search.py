@@ -11,7 +11,7 @@ from history_engine.ingestion import git
 from history_engine.ingestion.chunks import store_chunks
 from history_engine.ingestion.embeddings import embed_chunks
 from history_engine.ingestion.snapshot import record_snapshot
-from history_engine.retrieval.search import RepoNotIndexed, search_code
+from history_engine.retrieval.search import Mode, RepoNotIndexed, search_code
 from tests.integration.helpers import NAME, commit
 
 
@@ -48,7 +48,7 @@ def test_closest_chunk_comes_first(indexed: Session) -> None:
     first = search_code(indexed, NAME, "alpha", WordEmbedder())[0]
     assert (first.path, first.symbol) == ("one.py", "alpha_search_test")
     assert (first.start_line, first.end_line) == (1, 2)
-    assert first.distance == pytest.approx(0)
+    assert first.score == pytest.approx(1)
 
 
 def test_deleted_files_are_not_returned(indexed: Session, work: Path) -> None:
@@ -69,6 +69,47 @@ def test_an_older_snapshot_cannot_return_later_code(indexed: Session, work: Path
     then = search_code(indexed, NAME, "alpha", WordEmbedder(), commit_sha=cutoff)
     assert "later.py" in {hit.path for hit in now}
     assert "later.py" not in {hit.path for hit in then}
+
+
+@pytest.mark.parametrize("mode", Mode)
+def test_every_mode_stays_within_the_snapshot(
+    indexed: Session, work: Path, mode: Mode
+) -> None:
+    cutoff = git.resolve_commit(work / ".git", "HEAD")
+    commit(work, {"later.py": "def alpha_added_later():\n    return 3\n"})
+    index(indexed, work)
+
+    def paths(commit_sha: str | None) -> set[str]:
+        hits = search_code(
+            indexed, NAME, "alpha", WordEmbedder(), commit_sha=commit_sha, mode=mode
+        )
+        return {hit.path for hit in hits}
+
+    assert "later.py" in paths(None)
+    assert "later.py" not in paths(cutoff)
+
+
+@pytest.mark.parametrize(
+    "query", ["beta_search_test", "Why does betaSearch fail?", "beta.search()"]
+)
+def test_keyword_search_matches_parts_of_names(indexed: Session, query: str) -> None:
+    hits = search_code(indexed, NAME, query, WordEmbedder(), mode=Mode.KEYWORD)
+    assert hits[0].symbol == "beta_search_test"
+
+
+def test_keyword_search_splits_camel_case(indexed: Session, work: Path) -> None:
+    commit(work, {"camel.py": "def getHTTPResponseCode():\n    return 200\n"})
+    index(indexed, work)
+    for query in ("response code", "getHTTPResponseCode", "http"):
+        hits = search_code(indexed, NAME, query, WordEmbedder(), mode=Mode.KEYWORD)
+        assert [hit.path for hit in hits] == ["camel.py"]
+
+
+def test_keyword_query_with_nothing_to_search_for(indexed: Session) -> None:
+    assert (
+        search_code(indexed, NAME, "the (?) & | !", WordEmbedder(), mode=Mode.KEYWORD)
+        == []
+    )
 
 
 def test_unknown_repo(session: Session) -> None:

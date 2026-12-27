@@ -21,7 +21,7 @@ from history_engine.ingestion import git
 from history_engine.ingestion.chunks import store_chunks
 from history_engine.ingestion.embeddings import embed_chunks
 from history_engine.ingestion.snapshot import record_snapshot
-from history_engine.retrieval.search import RepoNotIndexed, search_code
+from history_engine.retrieval.search import Mode, RepoNotIndexed, search_code
 
 
 def repo_name(value: str) -> str:
@@ -59,14 +59,19 @@ def run_search(args: argparse.Namespace) -> None:
     with Session(engine) as session:
         try:
             results = search_code(
-                session, args.repo, args.query, FastEmbedder(), args.limit
+                session,
+                args.repo,
+                args.query,
+                FastEmbedder(),
+                args.limit,
+                mode=args.mode,
             )
         except RepoNotIndexed:
             raise SystemExit(f"{args.repo} is not indexed") from None
     for hit in results:
         where = f"{hit.path}:{hit.start_line}-{hit.end_line}"
         name = hit.symbol or f"({hit.kind})"
-        print(f"{hit.distance:.3f}  {printable(where)}  {printable(name)}")
+        print(f"{hit.score:.3f}  {printable(where)}  {printable(name)}")
 
 
 def run_eval_build(args: argparse.Namespace) -> None:
@@ -98,9 +103,11 @@ def run_eval(args: argparse.Namespace) -> None:
     examples = load_examples(dev_text_file(args.repo), args.split)
     embedder = FastEmbedder()
     with Session(create_engine(Settings().database_url)) as session:
-        result = evaluate(session, args.repo, examples, embedder)
-    command = f"history-engine eval-run {args.repo} --split {args.split}"
-    path = save_run(result, args.split, embedder.model, command)
+        result = evaluate(session, args.repo, examples, embedder, args.mode)
+    command = (
+        f"history-engine eval-run {args.repo} --split {args.split} --mode {args.mode}"
+    )
+    path = save_run(result, args.split, args.mode, embedder.model, command)
     print(json.dumps(result["metrics"], indent=2))
     print(f"p95 search seconds: {result['p95_search_seconds']:.2f}")
     print(f"saved: {path}")
@@ -118,6 +125,7 @@ def main() -> None:
     search.add_argument("repo", type=repo_name, metavar="owner/name")
     search.add_argument("query")
     search.add_argument("--limit", type=int, default=10, choices=range(1, 51))
+    search.add_argument("--mode", type=Mode, choices=list(Mode), default=Mode.VECTOR)
     search.set_defaults(run=run_search)
 
     examples = commands.add_parser("eval-build", help="build evaluation examples")
@@ -137,6 +145,10 @@ def main() -> None:
         command.set_defaults(run=handler)
         if name == "eval-index":
             command.add_argument("--no-embed", action="store_true")
+        else:
+            command.add_argument(
+                "--mode", type=Mode, choices=list(Mode), default=Mode.VECTOR
+            )
 
     args = parser.parse_args()
     args.run(args)

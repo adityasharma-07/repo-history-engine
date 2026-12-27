@@ -55,3 +55,20 @@ search quality.
 test set gives a less uncertain final result.
 
 **Rejected.** 70/30: more examples to experiment on, but a shakier final number.
+
+## 2026-12-26: Keyword search with Postgres full-text search
+
+**Decision.** A generated `tsvector` column over each chunk's symbol and text, with
+punctuation and underscores turned into spaces, camelCase names indexed whole and
+in parts, and no stemming. A query matches any of its words, minus common English
+ones, ranked by `ts_rank` divided by the log of the chunk length. The two searches
+are combined with Reciprocal Rank Fusion (`k = 60`, 200 chunks from each).
+
+**Why.** It needs no new service, and the column fills itself for new chunks. The
+settings are the usual starting values and were not tuned.
+
+**Rejected.** BM25, which weighs rare words more heavily than `ts_rank` does, but
+needs an extension or word statistics kept by hand. Requiring every query word,
+since a whole issue would then match almost nothing.
+
+**Known cost.** A common word counts as much as a rare one.

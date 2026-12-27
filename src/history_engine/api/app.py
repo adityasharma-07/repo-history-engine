@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from history_engine.config import Settings
 from history_engine.embedding import Embedder, FastEmbedder
-from history_engine.retrieval.search import RepoNotIndexed, search_code
+from history_engine.retrieval.search import Mode, RepoNotIndexed, search_code
 
 app = FastAPI(title="Repo History Engine")
 
@@ -24,7 +24,7 @@ class SearchHit(BaseModel):
     start_line: int
     end_line: int
     content: str
-    distance: float
+    score: float
 
 
 @lru_cache
@@ -50,9 +50,10 @@ def search(
     session: Annotated[Session, Depends(get_session)],
     embedder: Annotated[Embedder, Depends(get_embedder)],
     limit: Annotated[int, Query(ge=1, le=50)] = 10,
+    mode: Mode = Mode.VECTOR,
 ) -> list[SearchHit]:
     try:
-        results = search_code(session, repo, q, embedder, limit)
+        results = search_code(session, repo, q, embedder, limit, mode=mode)
     except RepoNotIndexed:
         raise HTTPException(404, "repository is not indexed") from None
     return [SearchHit(**asdict(result)) for result in results]
