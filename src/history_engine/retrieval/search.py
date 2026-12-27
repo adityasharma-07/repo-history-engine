@@ -28,6 +28,7 @@ VECTOR_SQL = text(
     JOIN embeddings e
       ON e.owner_type = :owner_type AND e.owner_id = c.id AND e.model = :model
     WHERE f.snapshot_id = :snapshot_id
+      AND starts_with(f.path, :path_prefix)
     ORDER BY score DESC, f.path, c.start_line
     LIMIT :limit
     """
@@ -43,6 +44,7 @@ KEYWORD_SQL = text(
     JOIN code_chunks c
       ON c.blob_sha = f.blob_sha AND c.chunker_version = :chunker_version
     WHERE f.snapshot_id = :snapshot_id
+      AND starts_with(f.path, :path_prefix)
       AND c.search_vector @@ to_tsquery('simple', :query)
     ORDER BY score DESC, f.path, c.start_line
     LIMIT :limit
@@ -94,6 +96,7 @@ def search_code(
     limit: int = 10,
     commit_sha: str | None = None,
     mode: Mode = Mode.VECTOR,
+    path_prefix: str = "",
 ) -> list[SearchResult]:
     """Searches the active snapshot, or the one at commit_sha."""
     snapshot_id = find_snapshot(session, full_name, commit_sha)
@@ -105,6 +108,7 @@ def search_code(
                 **params,
                 "snapshot_id": snapshot_id,
                 "chunker_version": CHUNKER_VERSION,
+                "path_prefix": path_prefix,
                 "limit": size,
             },
         )

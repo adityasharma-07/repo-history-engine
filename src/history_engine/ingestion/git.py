@@ -1,6 +1,8 @@
 """Read-only access to a bare clone. Nothing is checked out or executed."""
 
+import re
 import subprocess
+from dataclasses import dataclass
 from pathlib import Path
 
 REGULAR_FILE_MODES = {"100644", "100755"}
@@ -79,3 +81,41 @@ def is_ancestor(clone: Path, commit_sha: str, of: str) -> bool:
         capture_output=True,
     )
     return result.returncode == 0
+
+
+@dataclass(frozen=True)
+class Blame:
+    commit_sha: str
+    subject: str
+    lines: list[int]
+
+
+def blame(clone: Path, commit_sha: str, path: str, start: int, end: int) -> list[Blame]:
+    """Which commits last changed these lines, seen from the branch's own line.
+
+    A merged branch is credited to its merge commit, which names the pull request.
+    """
+    out = _git(
+        clone,
+        "blame",
+        "--first-parent",
+        "--porcelain",
+        "--no-textconv",
+        f"-L{start},{end}",
+        commit_sha,
+        "--",
+        path,
+    )
+    subjects: dict[str, str] = {}
+    lines: dict[str, list[int]] = {}
+    current = ""
+    # Each line has a "<sha> <old> <new>" header, details the first time a commit
+    # appears, then the line itself after a tab.
+    for row in out.decode(errors="replace").split("\n"):
+        header = re.match(r"([0-9a-f]{40}) \d+ (\d+)", row)
+        if header:
+            current = header[1]
+            lines.setdefault(current, []).append(int(header[2]))
+        elif row.startswith("summary "):
+            subjects[current] = row.removeprefix("summary ")
+    return [Blame(sha, subjects.get(sha, ""), found) for sha, found in lines.items()]
