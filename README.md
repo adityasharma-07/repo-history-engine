@@ -30,6 +30,10 @@ and combining it with history reached 0.797. Each search sees only the code and
 pull requests that existed when the issue was opened. Both sets of results,
 limitations and failure cases are in [docs/RESULTS.md](docs/RESULTS.md).
 
+On 25 questions about why the code is as it is, a model given one search answered
+17 of 20 answerable ones correctly; letting it choose its own searches got 10, at
+about seven times the tokens.
+
 ## How it works
 
 - Python files are split into functions and classes with tree-sitter.
@@ -45,7 +49,6 @@ Design choices are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Not done yet
 
-- The answers to questions have not been evaluated.
 - Only merged pull requests are searched as history, not commits or issues.
 - No reranking or vector index, and search latency is not reported.
 - The index does not update itself when the repository changes.
@@ -104,7 +107,11 @@ ollama pull qwen3.5:4b
 
 The model searches the code and pull requests in a loop, then answers. Citations
 of anything it did not retrieve are removed. A citation shows the source was
-read, not that it supports the claim, and the answers have not been evaluated.
+read, not that it supports the claim.
+
+On 25 graded questions this loop did worse than searching once and answering: 10
+of 20 answerable questions correct against 17. Details are in
+[docs/RESULTS.md](docs/RESULTS.md).
 
 There is also a web page where you can chat about a repository, asking
 follow-ups and watching each lookup as it happens. Conversations are not saved. It was built with Node 26:
