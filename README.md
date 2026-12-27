@@ -106,8 +106,8 @@ The model searches the code and pull requests in a loop, then answers. Citations
 of anything it did not retrieve are removed. A citation shows the source was
 read, not that it supports the claim, and the answers have not been evaluated.
 
-There is also a web page for asking questions, which shows each lookup as it
-happens. It was built with Node 26:
+There is also a web page where you can chat about a repository, asking
+follow-ups and watching each lookup as it happens. Conversations are not saved. It was built with Node 26:
 
 ```bash
 make web
