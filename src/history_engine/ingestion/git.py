@@ -8,6 +8,10 @@ from pathlib import Path
 REGULAR_FILE_MODES = {"100644", "100755"}
 
 
+def clone_path(full_name: str) -> Path:
+    return Path("data/repos") / f"{full_name}.git"
+
+
 def _git(clone: Path, *args: str) -> bytes:
     return subprocess.run(
         ["git", "--git-dir", str(clone), *args], check=True, capture_output=True

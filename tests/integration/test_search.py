@@ -5,7 +5,8 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from history_engine.api.app import app, get_embedder, get_session
+from history_engine.api.app import app
+from history_engine.api.deps import get_embedder, get_session
 from history_engine.db import EMBEDDING_DIM
 from history_engine.ingestion import git
 from history_engine.ingestion.chunks import store_chunks

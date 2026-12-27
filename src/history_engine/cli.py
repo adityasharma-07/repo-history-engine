@@ -39,7 +39,7 @@ def repo_name(value: str) -> str:
 
 
 def run_index(args: argparse.Namespace) -> None:
-    clone = Path("data/repos") / f"{args.repo}.git"
+    clone = git.clone_path(args.repo)
     git.clone_or_fetch(f"https://github.com/{args.repo}.git", clone)
 
     engine = create_engine(Settings().database_url)
@@ -94,7 +94,7 @@ def run_ask(args: argparse.Namespace) -> None:
     model = OllamaModel(
         settings.chat_model, settings.ollama_url, settings.chat_context_tokens
     )
-    clone = Path("data/repos") / f"{args.repo}.git"
+    clone = git.clone_path(args.repo)
     with Session(create_engine(settings.database_url)) as session:
         try:
             tools = Tools(session, args.repo, clone, FastEmbedder())
@@ -149,7 +149,7 @@ def run_files(args: argparse.Namespace) -> None:
 
 
 def run_eval_build(args: argparse.Namespace) -> None:
-    clone = Path("data/repos") / f"{args.repo}.git"
+    clone = git.clone_path(args.repo)
     examples, rejected = build(args.repo, args.pairs, clone)
     text_file = Path("data/eval") / f"{args.repo.split('/')[1]}.jsonl"
     manifest = save(args.repo, examples, text_file)
@@ -163,7 +163,7 @@ def dev_text_file(repo: str) -> Path:
 
 
 def run_eval_index(args: argparse.Namespace) -> None:
-    clone = Path("data/repos") / f"{args.repo}.git"
+    clone = git.clone_path(args.repo)
     examples = load_examples(dev_text_file(args.repo), args.split)
     shas = sorted({e["snapshot_sha"] for e in examples})
     with Session(create_engine(Settings().database_url)) as session:
