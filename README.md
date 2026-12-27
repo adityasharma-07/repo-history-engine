@@ -1,10 +1,44 @@
 # Repo History Engine
 
-Answers questions about why a codebase is the way it is, using its code, commits,
-PRs, and issues, with links to sources.
+Given a new issue, which files are likely to need changing? This searches a
+repository's code and its past pull requests to answer that, and measures how
+often it is right.
 
-Work in progress. Indexing and vector search work; evaluation measures a vector-search baseline.
-Design choices are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
+## Results
+
+Tested on 301 past issues from
+[Textualize/textual](https://github.com/Textualize/textual). The correct answers
+are the files that the fixing pull request modified.
+
+| Search | Recall@5 | Recall@10 | MRR |
+|---|---|---|---|
+| Code, keyword | 0.463 | 0.573 | 0.414 |
+| Code, vector | 0.551 | 0.682 | 0.509 |
+| Code, hybrid | 0.580 | 0.692 | 0.518 |
+| Past pull requests only | 0.626 | 0.710 | 0.583 |
+| Hybrid code and pull requests | **0.670** | **0.797** | **0.635** |
+
+Adding history to code search raised Recall@10 by 0.105 (95% interval 0.064 to
+0.146). Adding keyword search to vector search made no clear difference.
+
+These are development-set scores; a second set of 302 issues is held back. Each
+search sees only the code and pull requests that existed when the issue was
+opened. Details, limitations and failure cases are in
+[docs/RESULTS.md](docs/RESULTS.md).
+
+## How it works
+
+- Python files are split into functions and classes with tree-sitter.
+- Chunks are embedded locally and stored in Postgres with pgvector. File
+  contents are keyed by git blob, so unchanged files are processed once across
+  many commits.
+- Keyword search uses Postgres full-text search, with identifiers split into words.
+- Merged pull requests are matched to the question, and the files they changed
+  become candidates.
+- Rankings are combined with Reciprocal Rank Fusion.
+
+Design choices are recorded in [docs/DECISIONS.md](docs/DECISIONS.md). Answering
+"why is this code the way it is" with cited sources is not built yet.
 
 ## Setup
 
