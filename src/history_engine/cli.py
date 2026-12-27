@@ -14,6 +14,7 @@ from history_engine.agent.model import ModelError, OllamaModel
 from history_engine.agent.tools import Tools
 from history_engine.config import Settings
 from history_engine.embedding import FastEmbedder
+from history_engine.evaluation import why
 from history_engine.evaluation.build import build, save
 from history_engine.evaluation.compare import compare
 from history_engine.evaluation.run import (
@@ -192,6 +193,24 @@ def run_eval_compare(args: argparse.Namespace) -> None:
         print(f"{metric}: {difference:+.3f}  (95% interval {low:+.3f} to {high:+.3f})")
 
 
+def run_why(args: argparse.Namespace) -> None:
+    settings = Settings()
+    model = OllamaModel(
+        settings.chat_model, settings.ollama_url, settings.chat_context_tokens
+    )
+    questions = json.loads(why.QUESTIONS.read_text())
+    with Session(create_engine(settings.database_url)) as session:
+        tools = Tools(session, args.repo, git.clone_path(args.repo), FastEmbedder())
+        result = why.run(questions, tools, model, report=print)
+    print(f"saved: {result}")
+    print(f"to grade: {why.write_sheet(result)}")
+
+
+def run_why_score(args: argparse.Namespace) -> None:
+    for line in why.score(args.results, why.SHEET.read_text()):
+        print(line)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="history-engine")
     commands = parser.add_subparsers(required=True)
@@ -248,6 +267,14 @@ def main() -> None:
     difference.add_argument("baseline", type=Path)
     difference.add_argument("other", type=Path)
     difference.set_defaults(run=run_eval_compare)
+
+    questions = commands.add_parser("why-run", help="answer the why questions")
+    questions.add_argument("repo", type=repo_name, metavar="owner/name")
+    questions.set_defaults(run=run_why)
+
+    scores = commands.add_parser("why-score", help="total the filled grading sheet")
+    scores.add_argument("results", type=Path, help="file saved by why-run")
+    scores.set_defaults(run=run_why_score)
 
     args = parser.parse_args()
     args.run(args)

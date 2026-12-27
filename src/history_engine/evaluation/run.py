@@ -100,7 +100,7 @@ def evaluate(
     }
 
 
-def _git(*args: str) -> str:
+def git_output(*args: str) -> str:
     return subprocess.run(
         ["git", *args], check=True, capture_output=True, text=True
     ).stdout.strip()
@@ -123,10 +123,10 @@ def save_run(
     record = {
         "created_at": now.isoformat(timespec="seconds"),
         "command": command,
-        "git_commit": _git("rev-parse", "HEAD"),
+        "git_commit": git_output("rev-parse", "HEAD"),
         # Ignoring earlier results, which do not change what the code does.
         "uncommitted_changes": bool(
-            _git("status", "--porcelain", "--", ".", ":!eval/results")
+            git_output("status", "--porcelain", "--", ".", ":!eval/results")
         ),
         "split": split,
         "config": config,
