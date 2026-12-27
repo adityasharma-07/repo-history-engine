@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from history_engine.agent.loop import Step, answer
+from history_engine.agent.loop import Step, Turn, answer
 from history_engine.agent.model import ChatModel, ModelError, OllamaModel
 from history_engine.agent.tools import Tools
 from history_engine.api.deps import get_embedder, get_session, get_sessions
@@ -33,9 +33,16 @@ log = logging.getLogger(__name__)
 busy = threading.Lock()
 
 
+class Exchange(BaseModel):
+    question: str = Field(max_length=2000)
+    answer: str = Field(max_length=20000)
+
+
 class Question(BaseModel):
     repo: str = Field(pattern=r"^[\w-]+/[\w.-]+$", max_length=200)
     question: str = Field(min_length=1, max_length=2000)
+    # Oldest first. The server keeps nothing between questions.
+    history: list[Exchange] = Field(default_factory=list, max_length=100)
 
 
 @lru_cache
@@ -74,7 +81,8 @@ def ask(
             with sessions() as session:
                 clone = git.clone_path(body.repo)
                 tools = Tools(session, body.repo, clone, embedder)
-                result = answer(body.question, tools, model, report=step)
+                history = [Turn(e.question, e.answer) for e in body.history]
+                result = answer(body.question, tools, model, report=step, history=history)
                 events.put({"type": "answer", **asdict(result)})
         except RepoNotIndexed:
             events.put({"type": "error", "message": "repository is not indexed"})

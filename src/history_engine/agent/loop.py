@@ -3,7 +3,7 @@
 import json
 import re
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -13,6 +13,9 @@ from history_engine.agent.tools import Source, ToolError, Tools
 
 MAX_ROUNDS = 6
 MAX_SECONDS = 420
+# How much of a conversation goes back to the model, to leave room for results.
+MAX_TURNS = 4
+TURN_CHARS = 2000
 # Stop searching when the conversation fills this much of the model's context.
 CONTEXT_SHARE = 0.6
 NO_ANSWER = "I couldn't find evidence for this."
@@ -170,14 +173,32 @@ def check_citations(
     return checked, list(cited.values()), rejected
 
 
+@dataclass(frozen=True)
+class Turn:
+    question: str
+    answer: str
+
+
+def earlier_messages(history: Sequence[Turn]) -> list[Message]:
+    """Old citations are removed: a source must be read again to be cited again."""
+    messages: list[Message] = []
+    for turn in history[-MAX_TURNS:]:
+        said = CITATION.sub("", turn.answer)[:TURN_CHARS]
+        messages.append({"role": "user", "content": turn.question})
+        messages.append({"role": "assistant", "content": said})
+    return messages
+
+
 def answer(
     question: str,
     tools: Tools,
     model: ChatModel,
     report: Callable[[Step], None] = lambda step: None,
+    history: Sequence[Turn] = (),
 ) -> Answer:
     messages: list[Message] = [
         {"role": "system", "content": SYSTEM.format(repo=tools.full_name)},
+        *earlier_messages(history),
         {"role": "user", "content": question},
     ]
     retrieved: dict[str, Source] = {}
