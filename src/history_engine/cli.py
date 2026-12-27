@@ -9,6 +9,9 @@ from pathlib import Path
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
+from history_engine.agent.loop import Step, answer
+from history_engine.agent.model import ModelError, OllamaModel
+from history_engine.agent.tools import Tools
 from history_engine.config import Settings
 from history_engine.embedding import FastEmbedder
 from history_engine.evaluation.build import build, save
@@ -77,6 +80,47 @@ def run_search(args: argparse.Namespace) -> None:
         where = f"{hit.path}:{hit.start_line}-{hit.end_line}"
         name = hit.symbol or f"({hit.kind})"
         print(f"{hit.score:.3f}  {printable(where)}  {printable(name)}")
+
+
+def print_step(step: Step) -> None:
+    arguments = ", ".join(f"{name}={value!r}" for name, value in step.arguments.items())
+    outcome = step.error or f"{len(step.sources)} found"
+    line = f"{step.tool}({arguments}) -> {outcome}, {step.seconds:.1f}s"
+    print(printable(line), flush=True)
+
+
+def run_ask(args: argparse.Namespace) -> None:
+    settings = Settings()
+    model = OllamaModel(
+        settings.chat_model, settings.ollama_url, settings.chat_context_tokens
+    )
+    clone = Path("data/repos") / f"{args.repo}.git"
+    with Session(create_engine(settings.database_url)) as session:
+        try:
+            tools = Tools(session, args.repo, clone, FastEmbedder())
+            result = answer(args.question, tools, model, report=print_step)
+        except RepoNotIndexed:
+            raise SystemExit(f"{args.repo} is not indexed") from None
+        except ModelError as error:
+            raise SystemExit(printable(str(error))) from None
+
+    print()
+    for line in result.text.splitlines():
+        print(printable(line))
+    print()
+    if result.cited:
+        for source in result.cited:
+            print(f"[{printable(source.id)}] {printable(source.url)}")
+    else:
+        print("No sources are cited.")
+    if result.rejected:
+        print(f"removed citations that were never retrieved: {len(result.rejected)}")
+    if result.limit:
+        print(f"stopped searching at the {result.limit} limit")
+    print(
+        f"{result.seconds:.0f}s, {result.prompt_tokens} prompt and "
+        f"{result.output_tokens} output tokens"
+    )
 
 
 def run_fetch_history(args: argparse.Namespace) -> None:
@@ -162,6 +206,11 @@ def main() -> None:
     search.add_argument("--limit", type=int, default=10, choices=range(1, 51))
     search.add_argument("--mode", type=Mode, choices=list(Mode), default=Mode.VECTOR)
     search.set_defaults(run=run_search)
+
+    ask = commands.add_parser("ask", help="answer a question, with sources")
+    ask.add_argument("repo", type=repo_name, metavar="owner/name")
+    ask.add_argument("question")
+    ask.set_defaults(run=run_ask)
 
     history = commands.add_parser("fetch-history", help="store merged pull requests")
     history.add_argument("repo", type=repo_name, metavar="owner/name")
