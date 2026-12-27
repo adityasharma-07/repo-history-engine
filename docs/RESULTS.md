@@ -36,6 +36,37 @@ Hybrid gains little over vector. Recall@10 was higher on 35 issues and lower on
 of the 64 issues vector search missed entirely, keyword search found a correct
 file for 28.
 
+## How certain the differences are
+
+| Change | Recall@5 | Recall@10 | MRR |
+|---|---|---|---|
+| Vector to hybrid | +0.029 (-0.012 to +0.071) | +0.010 (-0.027 to +0.046) | +0.009 (-0.031 to +0.050) |
+| Hybrid to code and history | +0.090 (+0.038 to +0.140) | +0.105 (+0.064 to +0.146) | +0.117 (+0.072 to +0.161) |
+
+Each cell is the change in the average with a 95% bootstrap interval: the issues
+are resampled with replacement 10,000 times, keeping each issue's two scores
+together. The gain from history is well clear of zero. The gain from keyword
+search is not.
+
+Command: `history-engine eval-compare <baseline run> <other run>`, commit
+`b04c9a7`.
+
+## What still fails
+
+Code and history together found no correct file in the top 10 for 34 of the 301
+issues. Ten of them, sampled at random, grouped by the apparent cause:
+
+| Cause | Issues | Example |
+|---|---|---|
+| The only answer is a package's `__init__.py` | 1287, 1945, 2916, 2982 | "Add `Rule` widget": newly added files are never counted, which leaves only the file that registers widgets |
+| The symptom is in one component, the fix in code it depends on | 1934, 2188, 2385 | A scrollbar on the `Tabs` widget was fixed in `containers.py` |
+| Other text in the issue outweighs the point | 2389, 2859 | A report opening with a long environment dump returned command line tools |
+| The issue allows many answers | 3076 | "Remove docstrings from protocol methods", where the fix touched one widget |
+
+Ideas these suggest, none tested: treat registration files as candidates for
+requests for new components, follow imports from the files found, and strip
+diagnostic reports from queries.
+
 ## How these were run
 
 - Command: `history-engine eval-run Textualize/textual --split dev --mode <mode>`
@@ -64,6 +95,6 @@ the fixing pull request.
 - Search latency is not reported. It has not been measured under controlled
   conditions.
 - The named-file group is small, so its differences are uncertain.
-- No confidence intervals yet.
+- The intervals treat issues as independent, but many concern the same files.
 - The settings are untuned starting values.
 - The test split has not been run.
