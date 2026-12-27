@@ -1,5 +1,53 @@
 # Results
 
+## Test split
+
+302 issues, newer than the dev issues and not used while building. Run once.
+
+| Setup | Recall@5 | Recall@10 | MRR |
+|---|---|---|---|
+| Code, keyword | 0.300 | 0.371 | 0.253 |
+| Code, vector | 0.444 | 0.543 | 0.390 |
+| Code, hybrid | 0.408 | 0.534 | 0.324 |
+| History only | 0.604 | 0.704 | 0.577 |
+| Hybrid code and history | 0.590 | 0.706 | 0.514 |
+
+By whether the issue names a correct file:
+
+| Setup | Named (39): R@5 | R@10 | MRR | Not named (263): R@5 | R@10 | MRR |
+|---|---|---|---|---|---|---|
+| Code, keyword | 0.424 | 0.539 | 0.338 | 0.281 | 0.346 | 0.241 |
+| Code, vector | 0.499 | 0.650 | 0.459 | 0.436 | 0.527 | 0.380 |
+| Code, hybrid | 0.549 | 0.620 | 0.441 | 0.387 | 0.521 | 0.306 |
+| History only | 0.563 | 0.651 | 0.561 | 0.610 | 0.712 | 0.579 |
+| Hybrid code and history | 0.572 | 0.727 | 0.557 | 0.592 | 0.703 | 0.508 |
+
+| Change | Recall@5 | Recall@10 | MRR |
+|---|---|---|---|
+| Vector to hybrid | -0.036 (-0.087 to +0.013) | -0.009 (-0.057 to +0.037) | -0.067 (-0.105 to -0.027) |
+| Hybrid to code and history | +0.182 (+0.134 to +0.230) | +0.172 (+0.125 to +0.218) | +0.190 (+0.156 to +0.226) |
+| History only to code and history | -0.014 (-0.052 to +0.023) | +0.002 (-0.035 to +0.040) | -0.063 (-0.100 to -0.024) |
+
+Intervals are computed as described under "How certain the differences are".
+
+- Adding history to code search helps, by more than on dev.
+- Code search does much worse than on dev (hybrid Recall@10 0.534, against 0.692),
+  while history search holds (0.704, against 0.710). The cause has not been
+  investigated.
+- Adding code search to history does not improve Recall, and it lowers MRR. The
+  gain from combining them that dev suggested did not appear.
+- Hybrid code search ranks worse than vector search alone by MRR.
+
+Nothing was changed in response to these results.
+
+- Command: `history-engine eval-run Textualize/textual --split test --mode <mode>`
+- Commit: `a39d782`
+- Runs: [keyword](../eval/results/20261227T053447Z-test-keyword.json),
+  [vector](../eval/results/20261227T052507Z-test-vector.json),
+  [hybrid](../eval/results/20261227T055633Z-test-hybrid.json),
+  [history](../eval/results/20261227T060353Z-test-history.json),
+  [combined](../eval/results/20261227T063423Z-test-combined.json)
+
 ## Code search and history search, dev split
 
 301 issues.
@@ -67,7 +115,7 @@ Ideas these suggest, none tested: treat registration files as candidates for
 requests for new components, follow imports from the files found, and strip
 diagnostic reports from queries.
 
-## How these were run
+## How the dev results were run
 
 - Command: `history-engine eval-run Textualize/textual --split dev --mode <mode>`
 - Commit: `89209d5`
@@ -97,4 +145,4 @@ the fixing pull request.
 - The named-file group is small, so its differences are uncertain.
 - The intervals treat issues as independent, but many concern the same files.
 - The settings are untuned starting values.
-- The test split has not been run.
+- The sections on failures and overlap between searches use dev issues only.

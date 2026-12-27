@@ -6,25 +6,29 @@ often it is right.
 
 ## Results
 
-Tested on 301 past issues from
-[Textualize/textual](https://github.com/Textualize/textual). The correct answers
-are the files that the fixing pull request modified.
+Tested on 302 past issues from
+[Textualize/textual](https://github.com/Textualize/textual) that were held back
+while building. The correct answers are the files that the fixing pull request
+modified.
 
 | Search | Recall@5 | Recall@10 | MRR |
 |---|---|---|---|
-| Code, keyword | 0.463 | 0.573 | 0.414 |
-| Code, vector | 0.551 | 0.682 | 0.509 |
-| Code, hybrid | 0.580 | 0.692 | 0.518 |
-| Past pull requests only | 0.626 | 0.710 | 0.583 |
-| Hybrid code and pull requests | **0.670** | **0.797** | **0.635** |
+| Code, keyword | 0.300 | 0.371 | 0.253 |
+| Code, vector | 0.444 | 0.543 | 0.390 |
+| Code, hybrid | 0.408 | 0.534 | 0.324 |
+| Past pull requests only | 0.604 | 0.704 | **0.577** |
+| Hybrid code and pull requests | 0.590 | **0.706** | 0.514 |
 
-Adding history to code search raised Recall@10 by 0.105 (95% interval 0.064 to
-0.146). Adding keyword search to vector search made no clear difference.
+- Adding history to code search raised Recall@10 by 0.172 (95% interval 0.125 to
+  0.218).
+- Past pull requests alone did as well as code and pull requests together, and
+  ranked the first correct file higher.
+- Adding keyword search to vector search did not help.
 
-These are development-set scores; a second set of 302 issues is held back. Each
-search sees only the code and pull requests that existed when the issue was
-opened. Details, limitations and failure cases are in
-[docs/RESULTS.md](docs/RESULTS.md).
+On the 301 development issues, code search scored higher (hybrid Recall@10 0.692)
+and combining it with history reached 0.797. Each search sees only the code and
+pull requests that existed when the issue was opened. Both sets of results,
+limitations and failure cases are in [docs/RESULTS.md](docs/RESULTS.md).
 
 ## How it works
 
