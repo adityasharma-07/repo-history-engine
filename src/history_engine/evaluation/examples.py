@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from history_engine.ingestion import git
+from history_engine.ingestion.github import original_body, original_title
 
 
 @dataclass(frozen=True)
@@ -22,22 +23,6 @@ class Example:
 
 class Rejected(Exception):
     """The pair cannot be used. The message says why."""
-
-
-def original_title(issue: dict[str, Any]) -> str:
-    renames = issue["renames"]["nodes"]  # oldest first
-    title: str = renames[0]["previousTitle"] if renames else issue["title"]
-    return title
-
-
-def original_body(issue: dict[str, Any]) -> str:
-    """The body as first written. GitHub lists edits newest first."""
-    edits = issue["firstEdit"]["nodes"]  # last:1, so the oldest version
-    if not edits:
-        return str(issue["body"])  # never edited
-    if edits[0]["diff"] is None:
-        raise Rejected("original body deleted")
-    return str(edits[0]["diff"])
 
 
 def names_a_file(text: str, paths: list[str]) -> bool:
@@ -69,6 +54,8 @@ def build_example(
         raise Rejected("no changed file existed yet")
 
     title, body = original_title(issue), original_body(issue)
+    if body is None:
+        raise Rejected("original body deleted")
     return Example(
         issue=pair["issue"],
         pr=pair["pr"],

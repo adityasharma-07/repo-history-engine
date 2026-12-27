@@ -39,6 +39,17 @@ Search the indexed code:
 (Postgres full-text search) or `hybrid` (both, combined with Reciprocal Rank
 Fusion). `eval-run` takes the same option.
 
+Past merged pull requests can also point to the files worth changing:
+
+```bash
+.venv/bin/history-engine fetch-history Textualize/textual
+.venv/bin/history-engine files Textualize/textual "key bindings ignored in modal screens"
+```
+
+`files` lists files rather than chunks. Its `--setup` is `combined` (code search
+and history, the default), `history`, or one of the search modes. `eval-run
+--mode` accepts the same values.
+
 Or run `make serve` and open <http://127.0.0.1:8000/docs> (`GET /search`, with `mode`).
 
 Evaluate retrieval on past issues (the pairs file comes from

@@ -1,10 +1,7 @@
 import pytest
 
-from history_engine.evaluation.metrics import (
-    recall_at_k,
-    reciprocal_rank,
-    unique_files,
-)
+from history_engine.evaluation.metrics import recall_at_k, reciprocal_rank
+from history_engine.retrieval.files import unique_files
 
 
 def test_unique_files_keeps_the_best_position() -> None:

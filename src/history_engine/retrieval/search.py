@@ -72,6 +72,20 @@ class SearchResult:
     score: float
 
 
+def find_snapshot(session: Session, full_name: str, commit_sha: str | None) -> int:
+    """The active snapshot's id, or that of the one at commit_sha."""
+    wanted = select(Snapshot.id).join(Repo, Repo.id == Snapshot.repo_id)
+    wanted = wanted.where(Repo.full_name == full_name)
+    if commit_sha is None:
+        wanted = wanted.where(Snapshot.id == Repo.active_snapshot_id)
+    else:
+        wanted = wanted.where(Snapshot.commit_sha == commit_sha)
+    snapshot_id = session.scalar(wanted)
+    if snapshot_id is None:
+        raise RepoNotIndexed(full_name)
+    return snapshot_id
+
+
 def search_code(
     session: Session,
     full_name: str,
@@ -82,15 +96,7 @@ def search_code(
     mode: Mode = Mode.VECTOR,
 ) -> list[SearchResult]:
     """Searches the active snapshot, or the one at commit_sha."""
-    wanted = select(Snapshot.id).join(Repo, Repo.id == Snapshot.repo_id)
-    wanted = wanted.where(Repo.full_name == full_name)
-    if commit_sha is None:
-        wanted = wanted.where(Snapshot.id == Repo.active_snapshot_id)
-    else:
-        wanted = wanted.where(Snapshot.commit_sha == commit_sha)
-    snapshot_id = session.scalar(wanted)
-    if snapshot_id is None:
-        raise RepoNotIndexed(full_name)
+    snapshot_id = find_snapshot(session, full_name, commit_sha)
 
     def run(sql: TextClause, params: dict[str, object], size: int) -> list[SearchResult]:
         rows = session.execute(

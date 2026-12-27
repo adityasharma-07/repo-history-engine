@@ -72,3 +72,21 @@ needs an extension or word statistics kept by hand. Requiring every query word,
 since a whole issue would then match almost nothing.
 
 **Known cost.** A common word counts as much as a rare one.
+
+## 2026-12-26: Use merged pull requests as the first history source
+
+**Decision.** Embed each merged pull request's original title and body. For a new
+question, take the 20 most similar ones merged before it was asked, and score each
+file they changed by `1 / (rank x files changed)`, summed. Combine that file list
+with hybrid code search by Reciprocal Rank Fusion.
+
+**Why.** A pull request states what was wanted and records which files it took.
+Dividing by the number of files stops sweeping refactors from crowding out focused
+changes. The settings were fixed before the first run and were not tuned.
+
+**Rejected.** Adding commits and issues at the same time, which would not show what
+each contributes. Matching history to individual chunks, since pull requests only
+record files.
+
+**Known cost.** Files renamed since a pull request no longer match. Only the first
+100 files of a pull request are read.

@@ -12,15 +12,15 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from history_engine.embedding import Embedder
-from history_engine.evaluation.metrics import recall_at_k, reciprocal_rank, unique_files
+from history_engine.evaluation.metrics import recall_at_k, reciprocal_rank
 from history_engine.ingestion.chunker import CHUNKER_VERSION
 from history_engine.ingestion.chunks import store_chunks
 from history_engine.ingestion.snapshot import record_snapshot
+from history_engine.retrieval.files import CHUNK_POOL, Setup, rank_files
 from history_engine.retrieval.fusion import RRF_K
-from history_engine.retrieval.search import CANDIDATES, Mode, search_code
+from history_engine.retrieval.history import SIMILAR_PULLS
+from history_engine.retrieval.search import CANDIDATES
 
-# Enough chunks that collapsing them to files still leaves at least ten.
-CHUNK_POOL = 200
 RESULTS_DIR = Path("eval/results")
 
 
@@ -59,24 +59,24 @@ def evaluate(
     full_name: str,
     examples: list[dict[str, Any]],
     embedder: Embedder,
-    mode: Mode = Mode.VECTOR,
+    setup: Setup = Setup.VECTOR,
 ) -> dict[str, Any]:
     rows = []
     seconds = []
     for example in examples:
         query = f"{example['title']}\n\n{example['body']}"
         start = time.perf_counter()
-        hits = search_code(
+        ranked = rank_files(
             session,
             full_name,
             query,
             embedder,
-            limit=CHUNK_POOL,
+            setup,
+            before=datetime.fromisoformat(example["created_at"]),
             commit_sha=example["snapshot_sha"],
-            mode=mode,
+            exclude=frozenset({example["pr"]}),
         )
         seconds.append(time.perf_counter() - start)
-        ranked = unique_files([hit.path for hit in hits])
         gold = set(example["gold_files"])
         rows.append(
             {
@@ -107,19 +107,19 @@ def _git(*args: str) -> str:
 
 
 def save_run(
-    result: dict[str, Any], split: str, mode: Mode, model: str, command: str
+    result: dict[str, Any], split: str, setup: Setup, model: str, command: str
 ) -> Path:
     """Write the result with what is needed to reproduce it."""
     now = datetime.now(UTC)
-    config: dict[str, Any] = {
-        "retrieval": mode,
-        "chunker_version": CHUNKER_VERSION,
-        "chunk_pool": CHUNK_POOL,
-    }
-    if mode is not Mode.KEYWORD:
+    config: dict[str, Any] = {"retrieval": setup}
+    if setup is not Setup.HISTORY:
+        config |= {"chunker_version": CHUNKER_VERSION, "chunk_pool": CHUNK_POOL}
+    if setup is not Setup.KEYWORD:
         config["model"] = model
-    if mode is Mode.HYBRID:
+    if setup in (Setup.HYBRID, Setup.COMBINED):
         config |= {"rrf_k": RRF_K, "candidates": CANDIDATES}
+    if setup in (Setup.HISTORY, Setup.COMBINED):
+        config["similar_pulls"] = SIMILAR_PULLS
     record = {
         "created_at": now.isoformat(timespec="seconds"),
         "command": command,
@@ -133,6 +133,6 @@ def save_run(
         **result,
     }
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    path = RESULTS_DIR / f"{now:%Y%m%dT%H%M%SZ}-{split}-{mode}.json"
+    path = RESULTS_DIR / f"{now:%Y%m%dT%H%M%SZ}-{split}-{setup}.json"
     path.write_text(json.dumps(record, indent=1) + "\n")
     return path

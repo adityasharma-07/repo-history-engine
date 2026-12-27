@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+from datetime import UTC, datetime
 from pathlib import Path
 
 from sqlalchemy import create_engine
@@ -20,7 +21,10 @@ from history_engine.evaluation.run import (
 from history_engine.ingestion import git
 from history_engine.ingestion.chunks import store_chunks
 from history_engine.ingestion.embeddings import embed_chunks
+from history_engine.ingestion.github import merged_pulls
+from history_engine.ingestion.history import embed_history, store_pulls
 from history_engine.ingestion.snapshot import record_snapshot
+from history_engine.retrieval.files import Setup, rank_files
 from history_engine.retrieval.search import Mode, RepoNotIndexed, search_code
 
 
@@ -72,6 +76,31 @@ def run_search(args: argparse.Namespace) -> None:
         where = f"{hit.path}:{hit.start_line}-{hit.end_line}"
         name = hit.symbol or f"({hit.kind})"
         print(f"{hit.score:.3f}  {printable(where)}  {printable(name)}")
+
+
+def run_fetch_history(args: argparse.Namespace) -> None:
+    with Session(create_engine(Settings().database_url)) as session:
+        added = store_pulls(session, args.repo, merged_pulls(args.repo), report=print)
+        print(f"pull requests added: {added}")
+        embedded = embed_history(session, args.repo, FastEmbedder(), report=print)
+        print(f"embeddings added: {embedded}")
+
+
+def run_files(args: argparse.Namespace) -> None:
+    with Session(create_engine(Settings().database_url)) as session:
+        try:
+            paths = rank_files(
+                session,
+                args.repo,
+                args.query,
+                FastEmbedder(),
+                args.setup,
+                before=datetime.now(UTC),
+            )
+        except RepoNotIndexed:
+            raise SystemExit(f"{args.repo} is not indexed") from None
+    for path in paths[:10]:
+        print(printable(path))
 
 
 def run_eval_build(args: argparse.Namespace) -> None:
@@ -128,6 +157,16 @@ def main() -> None:
     search.add_argument("--mode", type=Mode, choices=list(Mode), default=Mode.VECTOR)
     search.set_defaults(run=run_search)
 
+    history = commands.add_parser("fetch-history", help="store merged pull requests")
+    history.add_argument("repo", type=repo_name, metavar="owner/name")
+    history.set_defaults(run=run_fetch_history)
+
+    files = commands.add_parser("files", help="list the files likely to be relevant")
+    files.add_argument("repo", type=repo_name, metavar="owner/name")
+    files.add_argument("query")
+    files.add_argument("--setup", type=Setup, choices=list(Setup), default=Setup.COMBINED)
+    files.set_defaults(run=run_files)
+
     examples = commands.add_parser("eval-build", help="build evaluation examples")
     examples.add_argument("repo", type=repo_name, metavar="owner/name")
     examples.add_argument(
@@ -147,7 +186,7 @@ def main() -> None:
             command.add_argument("--no-embed", action="store_true")
         else:
             command.add_argument(
-                "--mode", type=Mode, choices=list(Mode), default=Mode.VECTOR
+                "--mode", type=Setup, choices=list(Setup), default=Setup.VECTOR
             )
 
     args = parser.parse_args()
