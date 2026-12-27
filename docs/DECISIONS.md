@@ -90,3 +90,29 @@ record files.
 
 **Known cost.** Files renamed since a pull request no longer match. Only the first
 100 files of a pull request are read.
+
+## 2026-12-27: Build answers with citations before reranking and a vector index
+
+**Decision.** Move on to answering questions. Cross-encoder reranking and an HNSW
+index are left for later, and search latency stays unreported.
+
+**Why.** Reranking runs did not finish on this laptop, and answering questions
+matters more to the project than a further retrieval gain.
+
+**Rejected.** Finishing the retrieval comparison first.
+
+**Known cost.** No result for reranking or approximate search. Any later retrieval
+change is chosen on dev, and the test split has already been used once.
+
+## 2026-12-27: Answer with a local model
+
+**Decision.** `qwen3.5:4b` through Ollama, with thinking off and a 16k context.
+The model and address are settings. An answer with no usable citation is sent
+back once.
+
+**Why.** It costs nothing per question, calls tools, and fits this laptop.
+
+**Rejected.** A hosted API: likely better answers, but paid per question. The 9b
+model, which takes more memory and disk.
+
+**Known cost.** A small model can state more than its sources show.

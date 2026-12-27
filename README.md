@@ -41,8 +41,7 @@ limitations and failure cases are in [docs/RESULTS.md](docs/RESULTS.md).
   become candidates.
 - Rankings are combined with Reciprocal Rank Fusion.
 
-Design choices are recorded in [docs/DECISIONS.md](docs/DECISIONS.md). Answering
-"why is this code the way it is" with cited sources is not built yet.
+Design choices are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Setup
 
@@ -87,6 +86,18 @@ Past merged pull requests can also point to the files worth changing:
 `files` lists files rather than chunks. Its `--setup` is `combined` (code search
 and history, the default), `history`, or one of the search modes. `eval-run
 --mode` accepts the same values.
+
+Ask a question and get an answer with links to its sources. This needs
+[Ollama](https://ollama.com) running and the model pulled (about 4 GB):
+
+```bash
+ollama pull qwen3.5:4b
+.venv/bin/history-engine ask Textualize/textual "where are CSS color values parsed?"
+```
+
+The model searches the code and pull requests in a loop, then answers. Citations
+of anything it did not retrieve are removed. A citation shows the source was
+read, not that it supports the claim, and the answers have not been evaluated.
 
 Or run `make serve` and open <http://127.0.0.1:8000/docs> (`GET /search`, with `mode`).
 
