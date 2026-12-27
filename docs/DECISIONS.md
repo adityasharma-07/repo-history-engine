@@ -116,3 +116,15 @@ back once.
 model, which takes more memory and disk.
 
 **Known cost.** A small model can state more than its sources show.
+
+## 2026-12-27: Stream the lookups, not the answer text
+
+**Decision.** The page receives each lookup as it happens, then the whole answer
+at once. Model output is shown as plain text apart from citations, code and bold.
+
+**Why.** Citations are checked against what was retrieved only once the answer is
+complete, so streaming the text would show ones that are later removed. The model
+reads untrusted repository text, so its output must not load images or add links.
+
+**Rejected.** Streaming tokens. A Markdown library, which renders more than is
+needed here.

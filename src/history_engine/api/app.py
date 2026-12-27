@@ -1,20 +1,21 @@
 """HTTP API. Handlers stay thin and call the service functions."""
 
-from collections.abc import Iterator
 from dataclasses import asdict
-from functools import lru_cache
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
-from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session
 
-from history_engine.config import Settings
-from history_engine.embedding import Embedder, FastEmbedder
+from history_engine.api import ask
+from history_engine.api.deps import get_embedder, get_session
+from history_engine.embedding import Embedder
 from history_engine.retrieval.search import Mode, RepoNotIndexed, search_code
 
 app = FastAPI(title="Repo History Engine")
+app.include_router(ask.router)
 
 
 class SearchHit(BaseModel):
@@ -25,22 +26,6 @@ class SearchHit(BaseModel):
     end_line: int
     content: str
     score: float
-
-
-@lru_cache
-def get_engine() -> Engine:
-    return create_engine(Settings().database_url)
-
-
-@lru_cache
-def get_embedder() -> Embedder:
-    """Loading the model is slow, so it happens once."""
-    return FastEmbedder()
-
-
-def get_session() -> Iterator[Session]:
-    with Session(get_engine()) as session:
-        yield session
 
 
 @app.get("/search")
@@ -57,3 +42,9 @@ def search(
     except RepoNotIndexed:
         raise HTTPException(404, "repository is not indexed") from None
     return [SearchHit(**asdict(result)) for result in results]
+
+
+# The built page, when there is one. Mounted last so that it hides no route.
+PAGE = Path("web/dist")
+if PAGE.is_dir():
+    app.mount("/", StaticFiles(directory=PAGE, html=True))
