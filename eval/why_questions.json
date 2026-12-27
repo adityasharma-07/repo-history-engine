@@ -1,0 +1,177 @@
+[
+  {
+    "id": 1,
+    "question": "Why does the input parser treat a mouse report with no button held as a move rather than a button press?",
+    "answerable": true,
+    "reference": "Some moves were reported as button presses, and since a press moves focus, inputs lost focus when the mouse merely left them.",
+    "source": "https://github.com/Textualize/textual/pull/3647"
+  },
+  {
+    "id": 2,
+    "question": "Why does line_trim check whether the trimmed segment has any text left before keeping it?",
+    "answerable": true,
+    "reference": "An empty segment was being discarded in place of a real cell, which broke CSS outlines.",
+    "source": "https://github.com/Textualize/textual/pull/3656"
+  },
+  {
+    "id": 3,
+    "question": "Why does a full reflow arrange widgets that are not visible, not only the visible ones?",
+    "answerable": true,
+    "reference": "Hidden-from-view widgets were missing from the full map, which broke scroll_to_center.",
+    "source": "https://github.com/Textualize/textual/pull/2684"
+  },
+  {
+    "id": 4,
+    "question": "Why does App.children leave out system modal screens?",
+    "answerable": true,
+    "reference": "Queries made against the app while the command palette was open gave unexpected results or crashed, so the app returns the screen underneath.",
+    "source": "https://github.com/Textualize/textual/pull/3641"
+  },
+  {
+    "id": 5,
+    "question": "Why does the compositor skip widgets that have not been mounted?",
+    "answerable": true,
+    "reference": "So that a widget is only rendered after it has been mounted.",
+    "source": "https://github.com/Textualize/textual/pull/3718"
+  },
+  {
+    "id": 6,
+    "question": "Why does Select take focus back immediately when its dropdown is dismissed, without waiting for a refresh?",
+    "answerable": true,
+    "reference": "The delayed refocus happened after the Changed handler had focused something else, so focusing from the handler seemed not to work.",
+    "source": "https://github.com/Textualize/textual/pull/5420"
+  },
+  {
+    "id": 7,
+    "question": "Why must the values of a Select be hashable?",
+    "answerable": true,
+    "reference": "The legal values are kept in a set, and the bound lets type checkers reject dicts or lists.",
+    "source": "https://github.com/Textualize/textual/pull/6034"
+  },
+  {
+    "id": 8,
+    "question": "Why does the app have a batch_update context manager?",
+    "answerable": true,
+    "reference": "To defer repaint and layout during several changes, which does less work and reduces flicker.",
+    "source": "https://github.com/Textualize/textual/pull/1832"
+  },
+  {
+    "id": 9,
+    "question": "Why is terminal output written from a separate thread?",
+    "answerable": true,
+    "reference": "Writing to stdout was slow, sometimes around 20ms, and a thread lets the next frame be prepared meanwhile.",
+    "source": "https://github.com/Textualize/textual/pull/1104"
+  },
+  {
+    "id": 10,
+    "question": "Why does Content cache the result of splitting itself into lines?",
+    "answerable": true,
+    "reference": "Splitting content with many styled spans is costly and made selection slow in large highlighted text.",
+    "source": "https://github.com/Textualize/textual/pull/5971"
+  },
+  {
+    "id": 11,
+    "question": "Why is there a short delay before the tab underline animates?",
+    "answerable": true,
+    "reference": "It hides the pause while a tab pane with many widgets mounts, which made the underline jump halfway.",
+    "source": "https://github.com/Textualize/textual/pull/3876"
+  },
+  {
+    "id": 12,
+    "question": "Why must a widget type selector in TCSS start with an uppercase letter or underscore?",
+    "answerable": true,
+    "reference": "In nested TCSS it tells selector:pseudo-class apart from declaration:value, since declarations start lowercase.",
+    "source": "https://github.com/Textualize/textual/pull/4252"
+  },
+  {
+    "id": 13,
+    "question": "Why can a container trap focus?",
+    "answerable": true,
+    "reference": "To keep tabbing inside it, for example a dialog that is not a modal screen.",
+    "source": "https://github.com/Textualize/textual/pull/6202"
+  },
+  {
+    "id": 14,
+    "question": "Why are some terminal escape sequences dropped silently instead of being reported as an ignore key?",
+    "answerable": true,
+    "reference": "Mapping them to an ignore key still raised a key event that could be bound; they are now only logged.",
+    "source": "https://github.com/Textualize/textual/pull/3800"
+  },
+  {
+    "id": 15,
+    "question": "Why does RadioSet keep track of the pressed button itself instead of querying the DOM?",
+    "answerable": true,
+    "reference": "In some environments two buttons could briefly appear pressed, which made pressed_button return None.",
+    "source": "https://github.com/Textualize/textual/pull/2205"
+  },
+  {
+    "id": 16,
+    "question": "Why does the test pilot wait for the process to be idle instead of sleeping for a fixed time?",
+    "answerable": true,
+    "reference": "How much work gets done during a short sleep is unpredictable from run to run.",
+    "source": "https://github.com/Textualize/textual/pull/1675"
+  },
+  {
+    "id": 17,
+    "question": "Why is there a separate InvalidQueryFormat error for queries?",
+    "answerable": true,
+    "reference": "Queries reuse the CSS parser, so a bad selector raised a confusing invalid CSS error.",
+    "source": "https://github.com/Textualize/textual/pull/985"
+  },
+  {
+    "id": 18,
+    "question": "Why does textual/__init__.py import App under the name _App?",
+    "answerable": true,
+    "reference": "The import exists only for type checking, so tools wrongly accepted 'from textual import App'.",
+    "source": "https://github.com/Textualize/textual/pull/6152"
+  },
+  {
+    "id": 19,
+    "question": "Why does the stylesheet cache computed rules while applying CSS?",
+    "answerable": true,
+    "reference": "Identical sibling widgets can share a result, which saved about 100ms in textual colors.",
+    "source": "https://github.com/Textualize/textual/pull/3880"
+  },
+  {
+    "id": 20,
+    "question": "Why are there versions of some widget modules without a leading underscore, such as textual.widgets.tree?",
+    "answerable": true,
+    "reference": "Some widgets have support classes users need, such as tree nodes, and these modules re-export them publicly.",
+    "source": "https://github.com/Textualize/textual/pull/1637"
+  },
+  {
+    "id": 21,
+    "question": "Why was Textual written in Python rather than Rust?",
+    "answerable": false,
+    "reference": null,
+    "source": null
+  },
+  {
+    "id": 22,
+    "question": "Why did the maintainers choose the name Textual?",
+    "answerable": false,
+    "reference": null,
+    "source": null
+  },
+  {
+    "id": 23,
+    "question": "Why is the default maximum frame rate 60 rather than 30 or 120?",
+    "answerable": false,
+    "reference": null,
+    "source": null
+  },
+  {
+    "id": 24,
+    "question": "Why does Textual not include a video playback widget?",
+    "answerable": false,
+    "reference": null,
+    "source": null
+  },
+  {
+    "id": 25,
+    "question": "Why was the DataTable widget removed?",
+    "answerable": false,
+    "reference": null,
+    "source": null
+  }
+]

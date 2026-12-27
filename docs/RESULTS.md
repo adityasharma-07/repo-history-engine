@@ -48,6 +48,39 @@ Nothing was changed in response to these results.
   [history](../eval/results/20261227T060353Z-test-history.json),
   [combined](../eval/results/20261227T063423Z-test-combined.json)
 
+## Answering "why" questions
+
+25 questions, 20 that the repository answers and 5 that it does not, asked of
+`qwen3.5:4b` two ways. The loop lets the model choose its own lookups. Single
+search runs one code and one history search on the question, then answers.
+
+| | Loop | Single search |
+|---|---|---|
+| Correct, of 20 answerable | 10 (2 partly) | 17 (1 partly) |
+| Declined, of 5 unanswerable | 3 | 5 |
+| Fully supported by its links, of 25 | 10 | 10 |
+| Not supported, of 25 | 10 | 2 |
+| Seconds per question, average | 26 | 10 |
+| Tokens per question, average | 16,414 | 2,400 |
+
+Single search answers more questions correctly: a difference of 0.35 in the share
+graded `yes` (95% bootstrap interval 0.15 to 0.55, partly counted as not). The
+model doing its own searching made answers worse, slower and more costly. Why has
+not been investigated. The chat still uses the loop.
+
+- Commands: `history-engine why-run Textualize/textual`, then
+  `history-engine why-score <file>`
+- Run: [answers](../eval/results/20261227T175826Z-why.json),
+  [grades](../eval/why_sheet.md), [questions](../eval/why_questions.json)
+- The run was made before its code was committed. The file records a hash of each
+  source file; only the scoring code changed afterwards.
+- Grades were drafted against the cited sources and then reviewed one by one, with
+  the two versions unlabelled. There was no independent grader.
+- The questions were written from pull requests that state a reason, which likely
+  favors searching with the whole question, and many name the class or function
+  involved.
+- One repository, one small model, one run.
+
 ## Code search and history search, dev split
 
 301 issues.
