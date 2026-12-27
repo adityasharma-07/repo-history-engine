@@ -1,0 +1,6844 @@
+{
+ "created_at": "2026-12-27T03:59:23+00:00",
+ "command": "history-engine eval-run Textualize/textual --split dev --mode hybrid",
+ "git_commit": "89209d5a5dbc868cf4459f3002e3a89c54e2bda6",
+ "uncommitted_changes": false,
+ "split": "dev",
+ "config": {
+  "retrieval": "hybrid",
+  "chunker_version": 1,
+  "chunk_pool": 200,
+  "model": "jinaai/jina-embeddings-v2-base-code",
+  "rrf_k": 60,
+  "candidates": 200
+ },
+ "metrics": {
+  "all": {
+   "examples": 301,
+   "recall@5": 0.5799557032115171,
+   "recall@10": 0.6919712070874862,
+   "mrr": 0.5184466104181883
+  },
+  "names_a_file": {
+   "examples": 27,
+   "recall@5": 0.6666666666666666,
+   "recall@10": 0.8518518518518519,
+   "mrr": 0.5878979045645712
+  },
+  "names_no_file": {
+   "examples": 274,
+   "recall@5": 0.571411192214112,
+   "recall@10": 0.6762165450121654,
+   "mrr": 0.5116028697541286
+  }
+ },
+ "p95_search_seconds": 4.010918220899998,
+ "examples": [
+  {
+   "issue": 81,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/_animator.py"
+   ],
+   "top_files": [
+    "src/textual/_animator.py",
+    "src/textual/widgets/_scroll_view.py",
+    "examples/animation.py",
+    "src/textual/widget.py",
+    "src/textual/_ansi_sequences.py",
+    "docs/examples/widgets/placeholders.py",
+    "docs/examples/widgets/custom.py",
+    "src/textual/keys.py",
+    "src/textual/app.py",
+    "src/textual/layouts/grid.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 205,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/events.py",
+    "src/textual/view.py",
+    "src/textual/views/_window_view.py",
+    "src/textual/layout.py",
+    "src/textual/widgets/_scroll_view.py",
+    "src/textual/widget.py",
+    "src/textual/layout_map.py",
+    "examples/calculator.py",
+    "src/textual/layouts/grid.py",
+    "src/textual/layouts/vertical.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.16666666666666666
+  },
+  {
+   "issue": 217,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/layout.py",
+    "src/textual/view.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/background.py",
+    "src/textual/events.py",
+    "src/textual/layout_map.py",
+    "src/textual/layouts/vertical.py",
+    "src/textual/widgets/_scroll_view.py",
+    "src/textual/view.py",
+    "src/textual/layout.py",
+    "src/textual/layouts/grid.py",
+    "src/textual/widgets/_static.py",
+    "src/textual/widget.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.16666666666666666
+  },
+  {
+   "issue": 218,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/geometry.py",
+    "src/textual/layout.py",
+    "src/textual/view.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/background.py",
+    "src/textual/widget.py",
+    "src/textual/layout_map.py",
+    "src/textual/layout.py",
+    "src/textual/layouts/dock.py",
+    "src/textual/scrollbar.py",
+    "src/textual/widgets/_header.py",
+    "src/textual/view.py",
+    "src/textual/layouts/vertical.py",
+    "src/textual/events.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.75,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 220,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/view.py"
+   ],
+   "top_files": [
+    "src/textual/view.py",
+    "src/textual/events.py",
+    "src/textual/widget.py",
+    "src/textual/binding.py",
+    "src/textual/background.py",
+    "src/textual/scrollbar.py",
+    "src/textual/views/_dock_view.py",
+    "src/textual/_line_cache.py",
+    "src/textual/widgets/_placeholder.py",
+    "src/textual/widgets/_header.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 273,
+   "names_gold_file": false,
+   "gold_files": [
+    "examples/simple.py",
+    "src/textual/_ansi_sequences.py"
+   ],
+   "top_files": [
+    "src/textual/_ansi_sequences.py",
+    "src/textual/drivers/linux_driver.py",
+    "docs/examples/messages_and_events/beep.py",
+    "src/textual/drivers/win32.py",
+    "docs/examples/messages_and_events/beep_typed.py",
+    "src/textual/events.py",
+    "src/textual/keys.py",
+    "src/textual/widgets/_tree_control.py",
+    "src/textual/drivers/windows_driver.py",
+    "src/textual/app.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 378,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/__init__.py",
+    "src/textual/app.py",
+    "src/textual/message_pump.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/custom.py",
+    "docs/examples/widgets/placeholders.py",
+    "src/textual/_profile.py",
+    "examples/big_table.py",
+    "docs/examples/messages_and_events/color_changer.py",
+    "examples/animation.py",
+    "examples/simple.py",
+    "examples/easing.py",
+    "examples/code_viewer.py",
+    "src/textual/message_pump.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.3333333333333333,
+   "reciprocal_rank": 0.1
+  },
+  {
+   "issue": 403,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "examples/calculator.py",
+    "docs/examples/actions/colorizer.py",
+    "docs/examples/actions/quiter.py",
+    "docs/examples/messages_and_events/beep.py",
+    "docs/examples/messages_and_events/color_changer.py",
+    "docs/examples/messages_and_events/beep_typed.py",
+    "src/textual/widgets/_tree_control.py",
+    "src/textual/app.py",
+    "examples/animation.py",
+    "examples/easing.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.125
+  },
+  {
+   "issue": 504,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_directory_tree.py",
+    "src/textual/widgets/_placeholder.py",
+    "src/textual/widgets/_tree_control.py",
+    "src/textual/layouts/vertical.py",
+    "src/textual/messages.py",
+    "src/textual/view.py",
+    "src/textual/events.py",
+    "examples/animation.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 541,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_parser.py",
+    "src/textual/_xterm_parser.py"
+   ],
+   "top_files": [
+    "src/textual/_ansi_sequences.py",
+    "src/textual/drivers/linux_driver.py",
+    "src/textual/drivers/win32.py",
+    "src/textual/keys.py",
+    "src/textual/drivers/windows_driver.py",
+    "src/textual/app.py",
+    "src/textual/events.py",
+    "src/textual/_xterm_parser.py",
+    "src/textual/messages.py",
+    "src/textual/widgets/_footer.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.125
+  },
+  {
+   "issue": 568,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/message_pump.py",
+    "src/textual/widgets/_button.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_button.py",
+    "examples/calculator.py",
+    "src/textual/widgets/_static.py",
+    "src/textual/page.py",
+    "src/textual/widget.py",
+    "src/textual/background.py",
+    "src/textual/layout.py",
+    "src/textual/widgets/_header.py",
+    "src/textual/view.py",
+    "docs/examples/timers/clock.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 610,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/layouts/dock.py",
+    "examples/easing.py",
+    "src/textual/layouts/vertical.py",
+    "src/textual/widget.py",
+    "src/textual/events.py",
+    "src/textual/app.py",
+    "examples/code_viewer.py",
+    "src/textual/widgets/_tree_control.py",
+    "src/textual/layouts/grid.py",
+    "src/textual/layout_map.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 657,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/scrollbar.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/layouts/grid.py",
+    "src/textual/scrollbar.py",
+    "src/textual/layouts/vertical.py",
+    "src/textual/layouts/dock.py",
+    "src/textual/widgets/_scroll_view.py",
+    "src/textual/views/_window_view.py",
+    "examples/calculator.py",
+    "src/textual/layout.py",
+    "src/textual/widget.py",
+    "src/textual/views/_dock_view.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 778,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/view.py",
+    "src/textual/layouts/grid.py",
+    "src/textual/events.py",
+    "src/textual/layout.py",
+    "src/textual/layouts/dock.py",
+    "src/textual/layouts/vertical.py",
+    "src/textual/views/_dock_view.py",
+    "examples/calculator.py",
+    "src/textual/layout_map.py",
+    "examples/grid_auto.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.04
+  },
+  {
+   "issue": 850,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/binding.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/binding.py",
+    "src/textual/events.py",
+    "src/textual/actions.py",
+    "src/textual/_event_broker.py",
+    "src/textual/keys.py",
+    "src/textual/widget.py",
+    "src/textual/layouts/grid.py",
+    "docs/examples/actions/colorizer.py",
+    "examples/animation.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 983,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/cli/cli.py"
+   ],
+   "top_files": [
+    "src/textual/cli/cli.py",
+    "tests/cli/test_cli.py",
+    "examples/dictionary.py",
+    "src/textual/demo.py",
+    "examples/code_browser.py",
+    "tests/renderables/test_tint.py",
+    "src/textual/cli/__main__.py",
+    "docs/examples/events/dictionary.py",
+    "docs/examples/events/custom01.py",
+    "docs/examples/app/widgets01.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 993,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/demo.py",
+    "src/textual/_doc.py",
+    "tests/snapshot_tests/conftest.py",
+    "docs/examples/guide/screens/screen01.py",
+    "docs/examples/guide/screens/screen02.py",
+    "docs/examples/getting_started/console.py",
+    "tests/test_screens.py",
+    "tests/css/test_stylesheet.py",
+    "src/textual/cli/cli.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1026,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_data_table.py",
+    "docs/examples/widgets/data_table.py",
+    "src/textual/demo.py",
+    "src/textual/layouts/grid.py",
+    "src/textual/devtools/renderables.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/widgets/_header.py",
+    "src/textual/css/styles.py",
+    "src/textual/css/_styles_builder.py",
+    "src/textual/widget.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1048,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_button.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_button.py",
+    "docs/examples/app/question01.py",
+    "docs/examples/app/question02.py",
+    "docs/examples/app/question03.py",
+    "docs/examples/widgets/button.py",
+    "src/textual/cli/previews/colors.py",
+    "docs/examples/guide/reactivity/validate01.py",
+    "docs/examples/styles/display.py",
+    "src/textual/widget.py",
+    "docs/examples/guide/dom3.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1058,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_text_log.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "tests/test_integration_scrolling.py",
+    "docs/examples/guide/input/key01.py",
+    "docs/examples/guide/input/key02.py",
+    "src/textual/devtools/renderables.py",
+    "src/textual/widgets/_text_log.py",
+    "tests/css/test_styles.py",
+    "src/textual/demo.py",
+    "src/textual/devtools/redirect_output.py",
+    "src/textual/cli/previews/easing.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.16666666666666666
+  },
+  {
+   "issue": 1060,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_header.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_header.py",
+    "docs/examples/guide/screens/modal01.py",
+    "docs/examples/guide/layout/dock_layout3_sidebar_header.py",
+    "examples/five_by_five.py",
+    "src/textual/demo.py",
+    "docs/examples/tutorial/stopwatch06.py",
+    "docs/examples/guide/layout/combining_layouts.py",
+    "docs/examples/widgets/header.py",
+    "docs/examples/guide/layout/dock_layout1_sidebar.py",
+    "docs/examples/guide/layout/dock_layout2_sidebar.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1072,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/__init__.py",
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "tests/css/test_parse.py",
+    "tests/css/test_help_text.py",
+    "docs/examples/styles/text_align.py",
+    "src/textual/renderables/align.py",
+    "src/textual/css/_styles_builder.py",
+    "src/textual/css/_help_text.py",
+    "src/textual/widget.py",
+    "docs/examples/styles/align.py",
+    "docs/examples/styles/content_align.py",
+    "src/textual/widgets/_input.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.1
+  },
+  {
+   "issue": 1081,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/query.py",
+    "src/textual/dom.py"
+   ],
+   "top_files": [
+    "tests/test_query.py",
+    "src/textual/dom.py",
+    "src/textual/css/query.py",
+    "src/textual/_node_list.py",
+    "src/textual/widget.py",
+    "docs/examples/styles/display.py",
+    "src/textual/screen.py",
+    "docs/examples/styles/visibility.py",
+    "src/textual/widgets/__init__.py",
+    "src/textual/_styles_cache.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1106,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_import_app.py"
+   ],
+   "top_files": [
+    "src/textual/cli/cli.py",
+    "docs/examples/app/simple01.py",
+    "docs/examples/app/simple02.py",
+    "docs/examples/guide/dom1.py",
+    "docs/examples/guide/styles/screen.py",
+    "examples/code_browser.py",
+    "tests/test_path.py",
+    "tests/test_features.py",
+    "src/textual/_import_app.py",
+    "src/textual/demo.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.1111111111111111
+  },
+  {
+   "issue": 1179,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/layouts/horizontal.py"
+   ],
+   "top_files": [
+    "tests/layouts/test_horizontal.py",
+    "docs/examples/guide/layout/horizontal_layout_overflow.py",
+    "docs/examples/guide/layout/horizontal_layout.py",
+    "src/textual/containers.py",
+    "src/textual/layouts/horizontal.py",
+    "src/textual/cli/previews/borders.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/css/styles.py",
+    "docs/examples/app/question03.py",
+    "src/textual/widget.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 1189,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_button.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_button.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/__init__.py",
+    "src/textual/css/_style_properties.py",
+    "docs/examples/app/question01.py",
+    "docs/examples/widgets/button.py",
+    "docs/examples/app/question02.py",
+    "docs/examples/app/question03.py",
+    "src/textual/demo.py",
+    "examples/code_browser.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1190,
+   "names_gold_file": false,
+   "gold_files": [
+    "examples/five_by_five.py",
+    "src/textual/cli/previews/borders.py",
+    "src/textual/cli/previews/colors.py",
+    "src/textual/cli/previews/easing.py",
+    "src/textual/widgets/__init__.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_button.py",
+    "src/textual/widgets/_tree_control.py",
+    "src/textual/widgets/_static.py",
+    "docs/examples/tutorial/stopwatch02.py",
+    "docs/examples/tutorial/stopwatch03.py",
+    "docs/examples/tutorial/stopwatch04.py",
+    "src/textual/widgets/__init__.py",
+    "tests/snapshot_tests/snapshot_apps/fr_units.py",
+    "src/textual/cli/previews/colors.py",
+    "docs/examples/guide/widgets/hello01.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.4,
+   "reciprocal_rank": 0.14285714285714285
+  },
+  {
+   "issue": 1201,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/scroll_view.py",
+    "src/textual/widget.py",
+    "src/textual/containers.py",
+    "src/textual/scrollbar.py",
+    "src/textual/events.py",
+    "docs/examples/styles/scrollbars.py",
+    "src/textual/widgets/_text_log.py",
+    "src/textual/cli/previews/easing.py",
+    "tests/css/test_parse.py",
+    "src/textual/widgets/_input.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1220,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/reactive.py"
+   ],
+   "top_files": [
+    "src/textual/reactive.py",
+    "tests/test_reactive.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/css/_style_properties.py",
+    "examples/calculator.py",
+    "src/textual/widgets/_checkbox.py",
+    "docs/examples/guide/reactivity/validate01.py",
+    "src/textual/widget.py",
+    "tests/test_animator.py",
+    "docs/examples/guide/reactivity/refresh02.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1222,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/reactive.py"
+   ],
+   "top_files": [
+    "src/textual/reactive.py",
+    "src/textual/widgets/_button.py",
+    "src/textual/widgets/_checkbox.py",
+    "src/textual/demo.py",
+    "docs/examples/guide/reactivity/refresh01.py",
+    "docs/examples/guide/reactivity/refresh02.py",
+    "src/textual/screen.py",
+    "src/textual/widgets/_input.py",
+    "tests/test_reactive.py",
+    "src/textual/app.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1253,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/tokenize.py"
+   ],
+   "top_files": [
+    "src/textual/css/tokenize.py",
+    "src/textual/css/parse.py",
+    "docs/examples/guide/reactivity/watch01.py",
+    "docs/examples/widgets/label.py",
+    "docs/examples/guide/styles/colors01.py",
+    "docs/examples/guide/styles/colors02.py",
+    "src/textual/css/model.py",
+    "tests/css/test_parse.py",
+    "src/textual/cli/previews/colors.py",
+    "src/textual/demo.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1258,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/containers.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/fr_units.py",
+    "src/textual/demo.py",
+    "tests/test_box_model.py",
+    "src/textual/containers.py",
+    "docs/examples/guide/dom4.py",
+    "docs/examples/guide/dom3.py",
+    "docs/examples/styles/height.py",
+    "src/textual/widgets/_pretty.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/screen.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 1263,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_button.py",
+    "src/textual/widgets/_checkbox.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_input.py",
+    "docs/examples/guide/reactivity/refresh01.py",
+    "docs/examples/guide/reactivity/watch01.py",
+    "docs/examples/guide/reactivity/refresh02.py",
+    "src/textual/widgets/_button.py",
+    "src/textual/drivers/win32.py",
+    "docs/examples/guide/reactivity/computed01.py",
+    "src/textual/events.py",
+    "src/textual/cli/previews/easing.py",
+    "docs/examples/guide/input/key01.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1269,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_arrange.py"
+   ],
+   "top_files": [
+    "docs/examples/tutorial/stopwatch02.py",
+    "docs/examples/guide/layout/combining_layouts.py",
+    "docs/examples/tutorial/stopwatch03.py",
+    "docs/examples/tutorial/stopwatch04.py",
+    "docs/examples/guide/screens/modal01.py",
+    "src/textual/cli/previews/colors.py",
+    "docs/examples/tutorial/stopwatch05.py",
+    "docs/examples/tutorial/stopwatch06.py",
+    "docs/examples/tutorial/stopwatch.py",
+    "src/textual/cli/previews/easing.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.009009009009009009
+  },
+  {
+   "issue": 1273,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_data_table.py",
+    "tests/test_table.py",
+    "src/textual/_cache.py",
+    "docs/examples/widgets/data_table.py",
+    "src/textual/css/styles.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/demo.py",
+    "src/textual/widgets/_static.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_text_log.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1287,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/__init__.py"
+   ],
+   "top_files": [
+    "src/textual/devtools/renderables.py",
+    "tests/cli/test_cli.py",
+    "src/textual/cli/cli.py",
+    "src/textual/css/errors.py",
+    "tests/test_features.py",
+    "src/textual/errors.py",
+    "examples/dictionary.py",
+    "tests/test_unmount.py",
+    "tests/test_widget_mount_point.py",
+    "tests/test_parser.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 1297,
+   "names_gold_file": true,
+   "gold_files": [
+    "docs/examples/tutorial/stopwatch06.py"
+   ],
+   "top_files": [
+    "src/textual/_types.py",
+    "src/textual/css/_help_text.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/walk.py",
+    "tests/css/test_stylesheet.py",
+    "examples/code_browser.py",
+    "src/textual/_import_app.py",
+    "src/textual/css/_help_renderables.py",
+    "tests/test_query.py",
+    "src/textual/errors.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.05
+  },
+  {
+   "issue": 1309,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_layout.py",
+    "src/textual/box_model.py",
+    "src/textual/layouts/horizontal.py",
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "src/textual/containers.py",
+    "src/textual/box_model.py",
+    "tests/test_box_model.py",
+    "src/textual/widget.py",
+    "tests/test_arrange.py",
+    "src/textual/widgets/_checkbox.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/geometry.py",
+    "src/textual/css/styles.py",
+    "src/textual/_arrange.py"
+   ],
+   "recall@5": 0.25,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1310,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_input.py",
+    "src/textual/keys.py",
+    "src/textual/demo.py",
+    "docs/examples/widgets/footer.py",
+    "tests/snapshot_tests/snapshot_apps/key_display.py",
+    "src/textual/binding.py",
+    "docs/examples/guide/input/key01.py",
+    "docs/examples/guide/input/key02.py",
+    "src/textual/_ansi_sequences.py",
+    "docs/examples/widgets/input.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1313,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_compositor.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/widget.py",
+    "docs/examples/guide/styles/border01.py",
+    "tests/test_unmount.py",
+    "docs/examples/guide/styles/dimensions01.py",
+    "docs/examples/guide/styles/dimensions02.py",
+    "src/textual/demo.py",
+    "docs/examples/guide/styles/dimensions03.py",
+    "docs/examples/guide/styles/outline01.py",
+    "docs/examples/styles/visibility.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.022222222222222223
+  },
+  {
+   "issue": 1316,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_label.py"
+   ],
+   "top_files": [
+    "docs/examples/guide/widgets/hello04.py",
+    "src/textual/widgets/_pretty.py",
+    "src/textual/widgets/_static.py",
+    "src/textual/widgets/_welcome.py",
+    "src/textual/containers.py",
+    "src/textual/demo.py",
+    "src/textual/widgets/_header.py",
+    "tests/snapshot_tests/snapshot_apps/fr_units.py",
+    "src/textual/widgets/_label.py",
+    "src/textual/widgets/_data_table.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.1111111111111111
+  },
+  {
+   "issue": 1335,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/dom.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/multiple_css/multiple_css.py",
+    "tests/css/test_stylesheet.py",
+    "src/textual/app.py",
+    "docs/examples/guide/styles/colors01.py",
+    "docs/examples/guide/styles/dimensions04.py",
+    "docs/examples/guide/styles/margin01.py",
+    "tests/test_widget_mounting.py",
+    "tests/snapshot_tests/snapshot_apps/order_independence.py",
+    "docs/examples/guide/styles/box_sizing01.py",
+    "src/textual/cli/previews/colors.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.009345794392523364
+  },
+  {
+   "issue": 1343,
+   "names_gold_file": false,
+   "gold_files": [
+    "examples/five_by_five.py",
+    "src/textual/app.py",
+    "src/textual/binding.py",
+    "src/textual/dom.py",
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_footer.py",
+    "docs/examples/guide/input/mouse01.py",
+    "docs/examples/guide/input/key01.py",
+    "docs/examples/widgets/footer.py",
+    "docs/examples/guide/input/key02.py",
+    "src/textual/widget.py",
+    "tests/snapshot_tests/snapshot_apps/key_display.py",
+    "docs/examples/guide/input/key03.py",
+    "docs/examples/guide/reactivity/validate01.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.07142857142857142
+  },
+  {
+   "issue": 1347,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "tests/test_widget_removing.py",
+    "tests/test_unmount.py",
+    "src/textual/cli/previews/easing.py",
+    "tests/test_widget_child_moving.py",
+    "tests/test_widget_mounting.py",
+    "src/textual/widget.py",
+    "docs/examples/guide/layout/dock_layout3_sidebar_header.py",
+    "tests/snapshot_tests/snapshot_apps/order_independence.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/blocking02.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/nonblocking01.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.05
+  },
+  {
+   "issue": 1351,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/dom.py"
+   ],
+   "top_files": [
+    "tests/test_focus.py",
+    "tests/test_widget_mount_point.py",
+    "src/textual/widget.py",
+    "src/textual/dom.py",
+    "src/textual/binding.py",
+    "tests/test_widget_mounting.py",
+    "src/textual/events.py",
+    "src/textual/widgets/__init__.py",
+    "src/textual/demo.py",
+    "docs/examples/guide/styles/colors.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 1355,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/styles.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/visibility.py",
+    "src/textual/dom.py",
+    "src/textual/css/styles.py",
+    "tests/snapshot_tests/snapshot_apps/order_independence.py",
+    "src/textual/demo.py",
+    "docs/examples/styles/visibility.py",
+    "docs/examples/guide/styles/border01.py",
+    "docs/examples/guide/styles/dimensions03.py",
+    "src/textual/screen.py",
+    "docs/examples/guide/styles/dimensions02.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 1358,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_arrange.py",
+    "src/textual/_compositor.py",
+    "src/textual/_layout.py"
+   ],
+   "top_files": [
+    "src/textual/css/styles.py",
+    "src/textual/cli/previews/easing.py",
+    "tests/snapshot_tests/snapshot_apps/order_independence.py",
+    "src/textual/demo.py",
+    "docs/examples/guide/layout/dock_layout3_sidebar_header.py",
+    "src/textual/_compositor.py",
+    "src/textual/_arrange.py",
+    "docs/examples/guide/dom3.py",
+    "docs/examples/guide/dom4.py",
+    "src/textual/widget.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.6666666666666666,
+   "reciprocal_rank": 0.16666666666666666
+  },
+  {
+   "issue": 1364,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/await_remove.py"
+   ],
+   "top_files": [
+    "tests/test_widget_mounting.py",
+    "src/textual/widget.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_list_view.py",
+    "docs/examples/styles/height.py",
+    "docs/examples/styles/width.py",
+    "tests/test_focus.py",
+    "tests/test_widget_mount_point.py",
+    "tests/test_widget_removing.py",
+    "docs/examples/guide/widgets/hello01.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 1381,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_data_table.py",
+    "src/textual/cli/previews/easing.py",
+    "src/textual/layouts/grid.py",
+    "tests/test_table.py",
+    "docs/examples/widgets/data_table.py",
+    "docs/examples/widgets/placeholder.py",
+    "docs/examples/guide/layout/combining_layouts.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/blocking01.py",
+    "docs/examples/guide/widgets/fizzbuzz02.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1396,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_tree_node.py",
+    "src/textual/widgets/_directory_tree.py",
+    "examples/json_tree.py",
+    "src/textual/dom.py",
+    "src/textual/widgets/tabs.py",
+    "src/textual/css/query.py",
+    "src/textual/widgets/_button.py",
+    "src/textual/widgets/_label.py",
+    "examples/code_browser.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1397,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_tree_node.py",
+    "src/textual/dom.py",
+    "src/textual/message_pump.py",
+    "examples/json_tree.py",
+    "src/textual/widgets/_directory_tree.py",
+    "src/textual/css/query.py",
+    "src/textual/widget.py",
+    "examples/code_browser.py",
+    "src/textual/_path.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1398,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "src/textual/dom.py",
+    "tests/test_dom.py",
+    "src/textual/widgets/_tree_node.py",
+    "src/textual/walk.py",
+    "examples/json_tree.py",
+    "src/textual/css/query.py",
+    "src/textual/app.py",
+    "src/textual/css/styles.py",
+    "src/textual/widget.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1399,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/css/stylesheet.py",
+    "src/textual/dom.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/dom.py",
+    "src/textual/widgets/_directory_tree.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/widget.py",
+    "src/textual/css/styles.py",
+    "src/textual/_node_list.py",
+    "src/textual/_layout.py",
+    "src/textual/app.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/widgets/_checkbox.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.75,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1400,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_directory_tree.py",
+    "src/textual/widgets/_list_item.py",
+    "examples/code_browser.py",
+    "examples/json_tree.py",
+    "src/textual/widgets/_list_view.py",
+    "src/textual/dom.py",
+    "src/textual/widget.py",
+    "docs/examples/events/custom01.py",
+    "src/textual/widgets/_tree_node.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1402,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "src/textual/demo.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/_arrange.py",
+    "src/textual/widgets/__init__.py",
+    "src/textual/containers.py",
+    "src/textual/screen.py",
+    "tests/test_widget.py",
+    "src/textual/app.py",
+    "src/textual/css/styles.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1404,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/_style_properties.py",
+    "src/textual/css/styles.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/cli/previews/colors.py",
+    "docs/examples/widgets/button.py",
+    "docs/examples/guide/actions/actions05.py",
+    "docs/examples/guide/styles/colors01.py",
+    "docs/examples/guide/actions/actions03.py",
+    "docs/examples/guide/styles/colors02.py",
+    "docs/examples/guide/actions/actions04.py",
+    "docs/examples/guide/reactivity/watch01.py",
+    "docs/examples/guide/reactivity/computed01.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.012195121951219513
+  },
+  {
+   "issue": 1406,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/_style_properties.py",
+    "src/textual/css/_styles_builder.py",
+    "src/textual/css/styles.py"
+   ],
+   "top_files": [
+    "docs/examples/app/question03.py",
+    "tests/snapshot_tests/snapshot_apps/fr_units.py",
+    "src/textual/css/scalar.py",
+    "tests/snapshot_tests/snapshot_apps/columns_height.py",
+    "docs/examples/guide/layout/grid_layout3_row_col_adjust.py",
+    "docs/examples/guide/layout/grid_layout5_col_span.py",
+    "tests/layouts/test_horizontal.py",
+    "docs/examples/guide/layout/grid_layout4_row_col_adjust.py",
+    "docs/examples/guide/layout/grid_layout7_gutter.py",
+    "src/textual/css/_styles_builder.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.3333333333333333,
+   "reciprocal_rank": 0.1
+  },
+  {
+   "issue": 1411,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/_header.py"
+   ],
+   "top_files": [
+    "tests/test_color.py",
+    "tests/css/test_parse.py",
+    "src/textual/_color_constants.py",
+    "src/textual/color.py",
+    "src/textual/widgets/_header.py",
+    "tests/css/test_styles.py",
+    "src/textual/renderables/underline_bar.py",
+    "src/textual/devtools/renderables.py",
+    "docs/examples/guide/actions/actions05.py",
+    "src/textual/design.py"
+   ],
+   "recall@5": 0.3333333333333333,
+   "recall@10": 0.3333333333333333,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 1420,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/_help_text.py",
+    "src/textual/css/_style_properties.py"
+   ],
+   "top_files": [
+    "tests/css/test_styles.py",
+    "src/textual/css/_help_text.py",
+    "src/textual/css/_styles_builder.py",
+    "src/textual/css/_style_properties.py",
+    "docs/examples/styles/text_style.py",
+    "src/textual/css/errors.py",
+    "tests/css/test_stylesheet.py",
+    "tests/test_style_properties.py",
+    "src/textual/dom.py",
+    "src/textual/widget.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1425,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "src/textual/dom.py",
+    "examples/code_browser.py",
+    "src/textual/widgets/_directory_tree.py",
+    "src/textual/events.py",
+    "src/textual/containers.py",
+    "src/textual/cli/previews/borders.py",
+    "src/textual/_compositor.py",
+    "src/textual/widgets/_tree_node.py",
+    "src/textual/screen.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1430,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_tree_node.py",
+    "src/textual/dom.py",
+    "tests/test_dom.py",
+    "src/textual/widgets/_directory_tree.py",
+    "src/textual/walk.py",
+    "examples/json_tree.py",
+    "docs/examples/widgets/tree.py",
+    "src/textual/widget.py",
+    "docs/examples/widgets/directory_tree.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1433,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_tree_node.py",
+    "examples/json_tree.py",
+    "src/textual/widgets/_directory_tree.py",
+    "examples/code_browser.py",
+    "docs/examples/widgets/tree.py",
+    "src/textual/message_pump.py",
+    "src/textual/widgets/__init__.py",
+    "src/textual/dom.py",
+    "src/textual/scrollbar.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1434,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/events.py"
+   ],
+   "top_files": [
+    "src/textual/events.py",
+    "src/textual/app.py",
+    "tests/test_unmount.py",
+    "src/textual/widgets/_input.py",
+    "docs/examples/guide/input/key01.py",
+    "tests/test_xterm_parser.py",
+    "docs/examples/guide/input/key02.py",
+    "docs/examples/guide/input/key03.py",
+    "src/textual/drivers/linux_driver.py",
+    "src/textual/drivers/windows_driver.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1437,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "examples/json_tree.py",
+    "tests/test_node_list.py",
+    "src/textual/widgets/__init__.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_tree_node.py",
+    "src/textual/widgets/_directory_tree.py",
+    "src/textual/message_pump.py",
+    "docs/examples/widgets/tree.py",
+    "tests/test_widget_removing.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1438,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_directory_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_directory_tree.py",
+    "examples/code_browser.py",
+    "docs/examples/widgets/directory_tree.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/_path.py",
+    "tests/test_path.py",
+    "src/textual/widgets/_tree_node.py",
+    "src/textual/css/tokenizer.py",
+    "tests/snapshot_tests/test_snapshots.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1447,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_text_log.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_text_log.py",
+    "docs/examples/guide/input/key03.py",
+    "docs/examples/widgets/text_log.py",
+    "docs/examples/guide/input/key01.py",
+    "docs/examples/guide/input/key02.py",
+    "tests/test_table.py",
+    "src/textual/cli/previews/keys.py",
+    "src/textual/demo.py",
+    "src/textual/devtools/redirect_output.py",
+    "tests/snapshot_tests/snapshot_apps/textlog_max_lines.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1453,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/demo.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "examples/code_browser.py",
+    "src/textual/widget.py",
+    "examples/json_tree.py",
+    "src/textual/widgets/_tree.py",
+    "docs/examples/widgets/tree.py",
+    "src/textual/cli/previews/easing.py",
+    "docs/examples/widgets/directory_tree.py",
+    "docs/examples/guide/layout/combining_layouts.py",
+    "docs/examples/guide/layout/dock_layout3_sidebar_header.py",
+    "tests/test_binding_inheritance.py"
+   ],
+   "recall@5": 0.6666666666666666,
+   "recall@10": 0.6666666666666666,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1459,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_header.py"
+   ],
+   "top_files": [
+    "src/textual/_clock.py",
+    "docs/examples/guide/structure.py",
+    "src/textual/widgets/_header.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/blocking02.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/nonblocking01.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/blocking01.py",
+    "tests/test_color.py",
+    "src/textual/color.py",
+    "tests/test_geometry.py",
+    "src/textual/drivers/win32.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 1471,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_directory_tree.py",
+    "examples/code_browser.py",
+    "examples/json_tree.py",
+    "src/textual/dom.py",
+    "src/textual/widget.py",
+    "tests/test_focus.py",
+    "src/textual/widgets/_list_item.py",
+    "src/textual/screen.py",
+    "src/textual/widgets/_tree_node.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1479,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/scrollbar.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "src/textual/scrollbar.py",
+    "src/textual/css/styles.py",
+    "src/textual/cli/previews/borders.py",
+    "tests/css/test_parse.py",
+    "src/textual/app.py",
+    "src/textual/cli/previews/easing.py",
+    "docs/examples/guide/actions/actions03.py",
+    "docs/examples/guide/actions/actions04.py",
+    "docs/examples/guide/actions/actions05.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1482,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/cli/previews/keys.py",
+    "src/textual/events.py",
+    "src/textual/keys.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/key_display.py",
+    "docs/examples/widgets/footer.py",
+    "src/textual/widgets/_footer.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/cli/previews/keys.py",
+    "tests/test_binding.py",
+    "docs/examples/guide/input/binding01.py",
+    "src/textual/binding.py",
+    "examples/calculator.py",
+    "src/textual/demo.py"
+   ],
+   "recall@5": 0.3333333333333333,
+   "recall@10": 0.3333333333333333,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 1508,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_placeholder.py"
+   ],
+   "top_files": [
+    "tests/layouts/test_horizontal.py",
+    "docs/examples/widgets/placeholder.py",
+    "tests/snapshot_tests/snapshot_apps/horizontal_auto_width.py",
+    "docs/examples/guide/styles/colors.py",
+    "docs/examples/guide/styles/widget.py",
+    "tests/test_binding_inheritance.py",
+    "docs/examples/guide/styles/colors02.py",
+    "src/textual/widgets/_placeholder.py",
+    "docs/examples/styles/width.py",
+    "src/textual/widgets/_pretty.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.125
+  },
+  {
+   "issue": 1560,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/query.py",
+    "src/textual/dom.py"
+   ],
+   "top_files": [
+    "src/textual/css/query.py",
+    "src/textual/dom.py",
+    "tests/test_query.py",
+    "src/textual/css/model.py",
+    "tests/test_node_list.py",
+    "src/textual/_node_list.py",
+    "tests/test_widget_removing.py",
+    "src/textual/widget.py",
+    "src/textual/app.py",
+    "src/textual/css/match.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1564,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_header.py",
+    "src/textual/app.py",
+    "examples/five_by_five.py",
+    "docs/examples/app/simple01.py",
+    "docs/examples/app/simple02.py",
+    "docs/examples/app/question01.py",
+    "docs/examples/guide/dom1.py",
+    "docs/examples/guide/styles/screen.py",
+    "docs/examples/guide/dom2.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 1577,
+   "names_gold_file": false,
+   "gold_files": [
+    "docs/examples/app/question01.py",
+    "docs/examples/app/question02.py",
+    "docs/examples/app/question03.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_header.py",
+    "examples/five_by_five.py",
+    "src/textual/app.py",
+    "src/textual/events.py",
+    "docs/examples/guide/dom2.py",
+    "docs/examples/getting_started/console.py",
+    "docs/examples/guide/dom3.py",
+    "docs/examples/app/question01.py",
+    "src/textual/css/_style_properties.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.3333333333333333,
+   "reciprocal_rank": 0.1111111111111111
+  },
+  {
+   "issue": 1588,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_list_view.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_list_view.py",
+    "docs/examples/widgets/list_view.py",
+    "src/textual/widget.py",
+    "docs/examples/tutorial/stopwatch01.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/demo.py",
+    "docs/examples/widgets/checkbox.py",
+    "docs/examples/tutorial/stopwatch02.py",
+    "docs/examples/tutorial/stopwatch03.py",
+    "docs/examples/tutorial/stopwatch04.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1589,
+   "names_gold_file": false,
+   "gold_files": [
+    "examples/json_tree.py",
+    "src/textual/widgets/__init__.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/__init__.py",
+    "tests/tree/test_tree_node_parent.py",
+    "docs/examples/styles/height.py",
+    "src/textual/widgets/_list_item.py",
+    "docs/examples/styles/width.py",
+    "docs/examples/widgets/directory_tree.py",
+    "tests/tree/test_tree_node_label.py",
+    "src/textual/containers.py",
+    "tests/test_table.py",
+    "docs/examples/styles/align.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1592,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_data_table.py",
+    "docs/examples/widgets/data_table.py",
+    "tests/test_table.py",
+    "src/textual/widgets/_tree.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/css/_styles_builder.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/layouts/grid.py",
+    "src/textual/demo.py",
+    "tests/test_text_backend.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1597,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/layouts/grid.py"
+   ],
+   "top_files": [
+    "tests/test_visibility_change.py",
+    "src/textual/cli/previews/easing.py",
+    "tests/snapshot_tests/snapshot_apps/columns_height.py",
+    "docs/examples/guide/layout/combining_layouts.py",
+    "docs/examples/styles/layout.py",
+    "tests/snapshot_tests/snapshot_apps/order_independence.py",
+    "src/textual/widget.py",
+    "docs/examples/widgets/placeholder.py",
+    "examples/five_by_five.py",
+    "tests/test_binding_inheritance.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.030303030303030304
+  },
+  {
+   "issue": 1608,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/message_pump.py",
+    "src/textual/timer.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "tests/test_binding_inheritance.py",
+    "tests/layouts/test_horizontal.py",
+    "tests/test_unmount.py",
+    "tests/test_input.py",
+    "docs/examples/tutorial/stopwatch01.py",
+    "docs/examples/guide/dom2.py",
+    "docs/examples/guide/screens/modal01.py",
+    "docs/examples/tutorial/stopwatch02.py",
+    "docs/examples/tutorial/stopwatch03.py",
+    "tests/test_widget_mounting.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.045454545454545456
+  },
+  {
+   "issue": 1613,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/binding.py",
+    "src/textual/dom.py"
+   ],
+   "top_files": [
+    "tests/test_binding_inheritance.py",
+    "tests/test_keys.py",
+    "src/textual/cli/cli.py",
+    "src/textual/binding.py",
+    "docs/examples/widgets/footer.py",
+    "tests/snapshot_tests/snapshot_apps/key_display.py",
+    "src/textual/app.py",
+    "tests/test_reactive.py",
+    "tests/test_concurrency.py",
+    "src/textual/widgets/_footer.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 1616,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/_style_properties.py",
+    "src/textual/css/styles.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "docs/examples/guide/layout/horizontal_layout_overflow.py",
+    "docs/examples/guide/layout/vertical_layout_scrolled.py",
+    "src/textual/cli/previews/easing.py",
+    "src/textual/containers.py",
+    "src/textual/scrollbar.py",
+    "src/textual/css/styles.py",
+    "docs/examples/guide/layout/vertical_layout.py",
+    "src/textual/app.py",
+    "src/textual/scroll_view.py"
+   ],
+   "recall@5": 0.3333333333333333,
+   "recall@10": 0.6666666666666666,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1620,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/strip.py"
+   ],
+   "top_files": [
+    "src/textual/strip.py",
+    "docs/examples/styles/text_style.py",
+    "src/textual/renderables/text_opacity.py",
+    "src/textual/dom.py",
+    "tests/snapshot_tests/snapshot_apps/fr_units.py",
+    "src/textual/demo.py",
+    "docs/examples/styles/text_align.py",
+    "docs/examples/styles/text_style_all.py",
+    "docs/examples/styles/text_opacity.py",
+    "tests/css/test_parse.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1622,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/drivers/linux_driver.py"
+   ],
+   "top_files": [
+    "src/textual/cli/cli.py",
+    "src/textual/app.py",
+    "tests/test_visibility_change.py",
+    "docs/examples/guide/input/mouse01.py",
+    "docs/examples/guide/screens/screen01.py",
+    "docs/examples/guide/screens/screen02.py",
+    "src/textual/_import_app.py",
+    "tests/snapshot_tests/snapshot_apps/offsets.py",
+    "docs/examples/guide/layout/utility_containers.py",
+    "src/textual/_doc.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.03225806451612903
+  },
+  {
+   "issue": 1634,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_context.py",
+    "src/textual/app.py",
+    "src/textual/await_remove.py",
+    "src/textual/message_pump.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "tests/test_binding_inheritance.py",
+    "tests/test_visibility_change.py",
+    "src/textual/cli/cli.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/blocking02.py",
+    "tests/test_unmount.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/nonblocking01.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/blocking01.py",
+    "tests/test_widget_removing.py",
+    "src/textual/cli/previews/easing.py",
+    "docs/examples/tutorial/stopwatch05.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.022727272727272728
+  },
+  {
+   "issue": 1657,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_input.py",
+    "tests/test_xterm_parser.py",
+    "src/textual/events.py",
+    "src/textual/_xterm_parser.py",
+    "docs/examples/guide/input/key01.py",
+    "docs/examples/guide/input/key02.py",
+    "docs/examples/widgets/text_log.py",
+    "src/textual/cli/previews/keys.py",
+    "src/textual/drivers/windows_driver.py",
+    "docs/examples/guide/input/key03.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1661,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_xterm_parser.py"
+   ],
+   "top_files": [
+    "src/textual/_ansi_sequences.py",
+    "src/textual/drivers/windows_driver.py",
+    "docs/examples/guide/screens/screen01.py",
+    "docs/examples/guide/screens/screen02.py",
+    "tests/test_xterm_parser.py",
+    "tests/test_visibility_change.py",
+    "src/textual/messages.py",
+    "src/textual/drivers/linux_driver.py",
+    "src/textual/drivers/win32.py",
+    "src/textual/events.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.06666666666666667
+  },
+  {
+   "issue": 1666,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/events.py"
+   ],
+   "top_files": [
+    "src/textual/cli/previews/keys.py",
+    "docs/examples/guide/input/mouse01.py",
+    "docs/examples/guide/input/key01.py",
+    "docs/examples/guide/input/key02.py",
+    "docs/examples/guide/input/key03.py",
+    "docs/examples/guide/reactivity/validate01.py",
+    "tests/snapshot_tests/snapshot_apps/layer_order_independence.py",
+    "docs/examples/guide/screens/modal01.py",
+    "src/textual/demo.py",
+    "docs/examples/widgets/button.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.034482758620689655
+  },
+  {
+   "issue": 1685,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/render.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "src/textual/demo.py",
+    "docs/examples/styles/scrollbars2.py",
+    "docs/examples/styles/link_background.py",
+    "docs/examples/styles/link_hover_background.py",
+    "src/textual/cli/previews/easing.py",
+    "tests/test_visibility_change.py",
+    "tests/test_widget.py",
+    "src/textual/cli/previews/borders.py",
+    "docs/examples/styles/scrollbar_corner_color.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1692,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "tests/input/test_input_key_modification_actions.py",
+    "src/textual/widgets/_input.py",
+    "tests/input/test_input_key_movement_actions.py",
+    "src/textual/keys.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/_ansi_sequences.py",
+    "src/textual/_text_backend.py",
+    "src/textual/demo.py",
+    "src/textual/_xterm_parser.py",
+    "docs/examples/guide/widgets/hello03.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1693,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_input.py",
+    "src/textual/cli/previews/easing.py",
+    "docs/examples/widgets/placeholder.py",
+    "src/textual/demo.py",
+    "tests/input/test_input_key_modification_actions.py",
+    "tests/snapshot_tests/snapshot_apps/horizontal_auto_width.py",
+    "docs/examples/events/dictionary.py",
+    "docs/examples/widgets/input.py",
+    "docs/examples/guide/dom3.py",
+    "examples/dictionary.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1729,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/events.py",
+    "docs/examples/guide/actions/actions01.py",
+    "docs/examples/guide/actions/actions02.py",
+    "src/textual/actions.py",
+    "docs/examples/guide/actions/actions03.py",
+    "src/textual/widget.py",
+    "docs/examples/guide/actions/actions04.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1743,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "tests/test_widget_child_moving.py",
+    "src/textual/app.py",
+    "tests/test_arrange.py",
+    "tests/test_widget_mounting.py",
+    "tests/test_binding_inheritance.py",
+    "tests/test_widget.py",
+    "tests/test_widget_mount_point.py",
+    "tests/test_widget_removing.py",
+    "tests/layouts/test_common_layout_features.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1746,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/__init__.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_checkbox.py",
+    "tests/test_focus.py",
+    "tests/snapshot_tests/snapshot_apps/layer_order_independence.py",
+    "tests/test_dark_toggle.py",
+    "src/textual/widgets/_button.py",
+    "docs/examples/widgets/checkbox.py",
+    "src/textual/css/query.py",
+    "src/textual/widgets/_tree.py",
+    "tests/snapshot_tests/test_snapshots.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1805,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_types.py",
+    "src/textual/dom.py",
+    "src/textual/reactive.py",
+    "src/textual/widgets/_footer.py",
+    "src/textual/widgets/_header.py"
+   ],
+   "top_files": [
+    "src/textual/reactive.py",
+    "src/textual/dom.py",
+    "src/textual/_types.py",
+    "tests/test_reactive.py",
+    "src/textual/app.py",
+    "src/textual/walk.py",
+    "src/textual/screen.py",
+    "src/textual/_animator.py",
+    "src/textual/_parser.py",
+    "src/textual/timer.py"
+   ],
+   "recall@5": 0.6,
+   "recall@10": 0.6,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1806,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "tests/test_data_table.py",
+    "src/textual/widgets/_data_table.py",
+    "docs/examples/widgets/data_table.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_sort.py",
+    "src/textual/widgets/_tree.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_column_cursor.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_row_cursor.py",
+    "tests/test_widget.py",
+    "src/textual/demo.py",
+    "src/textual/cli/previews/keys.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1807,
+   "names_gold_file": false,
+   "gold_files": [
+    "examples/dictionary.py",
+    "src/textual/app.py",
+    "src/textual/cli/previews/colors.py",
+    "src/textual/screen.py",
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/demo.py",
+    "src/textual/devtools/renderables.py",
+    "docs/examples/widgets/markdown.py",
+    "src/textual/cli/previews/easing.py",
+    "src/textual/widgets/_text_log.py",
+    "examples/code_browser.py",
+    "src/textual/widget.py",
+    "src/textual/renderables/underline_bar.py",
+    "docs/examples/guide/layout/dock_layout3_sidebar_header.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.08333333333333333
+  },
+  {
+   "issue": 1814,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/message_pump.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "src/textual/dom.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/message.py",
+    "src/textual/reactive.py",
+    "src/textual/message_pump.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "tests/test_visibility_change.py",
+    "src/textual/demo.py",
+    "src/textual/app.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.16666666666666666
+  },
+  {
+   "issue": 1816,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_markdown.py",
+    "examples/markdown.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_markdown_viewer.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/widgets/_list_view.py",
+    "src/textual/containers.py",
+    "docs/examples/guide/layout/dock_layout1_sidebar.py",
+    "docs/examples/guide/layout/dock_layout2_sidebar.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.09090909090909091
+  },
+  {
+   "issue": 1836,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/tokenize.py"
+   ],
+   "top_files": [
+    "src/textual/css/tokenize.py",
+    "tests/test_query.py",
+    "src/textual/css/parse.py",
+    "tests/snapshot_tests/snapshot_apps/multiple_css/multiple_css.py",
+    "src/textual/css/model.py",
+    "src/textual/cli/previews/colors.py",
+    "tests/snapshot_tests/snapshot_apps/auto_width_input.py",
+    "src/textual/dom.py",
+    "tests/snapshot_tests/snapshot_apps/layer_order_independence.py",
+    "tests/css/test_programmatic_style_changes.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1846,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/reactive.py",
+    "src/textual/walk.py"
+   ],
+   "top_files": [
+    "tests/test_binding_inheritance.py",
+    "tests/test_screens.py",
+    "tests/test_unmount.py",
+    "tests/test_focus.py",
+    "tests/test_widget_mounting.py",
+    "tests/snapshot_tests/snapshot_apps/screen_switch.py",
+    "tests/test_widget.py",
+    "tests/test_widget_mount_point.py",
+    "src/textual/app.py",
+    "docs/examples/guide/screens/modal01.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.3333333333333333,
+   "reciprocal_rank": 0.1111111111111111
+  },
+  {
+   "issue": 1849,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/css/parse.py"
+   ],
+   "top_files": [
+    "tests/css/test_parse.py",
+    "src/textual/css/parse.py",
+    "tests/css/test_tokenize.py",
+    "tests/css/test_stylesheet.py",
+    "src/textual/css/errors.py",
+    "tests/snapshot_tests/snapshot_apps/multiple_css/multiple_css.py",
+    "src/textual/css/stylesheet.py",
+    "src/textual/css/tokenize.py",
+    "tests/test_style_properties.py",
+    "tests/test_styles_cache.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1852,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/styles.py",
+    "src/textual/css/stylesheet.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/demo.py",
+    "src/textual/widgets/_footer.py",
+    "src/textual/app.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "src/textual/widgets/_data_table.py",
+    "src/textual/css/styles.py",
+    "src/textual/cli/previews/easing.py",
+    "tests/input/test_input_value_visibility.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.125
+  },
+  {
+   "issue": 1863,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/color.py",
+    "src/textual/css/_styles_builder.py"
+   ],
+   "top_files": [
+    "tests/test_color.py",
+    "src/textual/cli/previews/borders.py",
+    "src/textual/css/_style_properties.py",
+    "src/textual/css/_help_text.py",
+    "docs/examples/styles/border_all.py",
+    "tests/css/test_parse.py",
+    "src/textual/cli/cli.py",
+    "src/textual/constants.py",
+    "src/textual/renderables/text_opacity.py",
+    "docs/examples/guide/styles/border01.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.06666666666666667
+  },
+  {
+   "issue": 1886,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/dom.py",
+    "src/textual/message_pump.py",
+    "src/textual/reactive.py"
+   ],
+   "top_files": [
+    "tests/test_reactive.py",
+    "tests/test_binding_inheritance.py",
+    "docs/examples/tutorial/stopwatch05.py",
+    "docs/examples/tutorial/stopwatch06.py",
+    "tests/test_widget.py",
+    "docs/examples/tutorial/stopwatch.py",
+    "tests/test_concurrency.py",
+    "src/textual/app.py",
+    "src/textual/reactive.py",
+    "src/textual/demo.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.3333333333333333,
+   "reciprocal_rank": 0.1111111111111111
+  },
+  {
+   "issue": 1911,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/demo.py",
+    "src/textual/widgets/_markdown.py",
+    "src/textual/widget.py",
+    "examples/markdown.py",
+    "src/textual/widgets/_data_table.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/snapshot_tests/snapshot_apps/disable_widgets.py",
+    "docs/examples/guide/widgets/fizzbuzz01.py",
+    "docs/examples/guide/widgets/fizzbuzz02.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 1934,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_radio_button.py",
+    "src/textual/widgets/_toggle_button.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_toggle_button.py",
+    "src/textual/demo.py",
+    "docs/examples/widgets/radio_set.py",
+    "docs/examples/widgets/radio_button.py",
+    "src/textual/widgets/_switch.py",
+    "tests/test_binding_inheritance.py",
+    "tests/toggles/test_radioset.py",
+    "docs/examples/widgets/checkbox.py",
+    "src/textual/widget.py",
+    "tests/test_focus.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1944,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/cli/cli.py"
+   ],
+   "top_files": [
+    "src/textual/cli/tools/diagnose.py",
+    "src/textual/devtools/server.py",
+    "tests/snapshot_tests/conftest.py",
+    "src/textual/cli/cli.py",
+    "src/textual/messages.py",
+    "src/textual/devtools/redirect_output.py",
+    "tests/test_xterm_parser.py",
+    "src/textual/events.py",
+    "src/textual/drivers/linux_driver.py",
+    "src/textual/demo.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 1945,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/__init__.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/visibility.py",
+    "src/textual/widgets/_switch.py",
+    "src/textual/_compositor.py",
+    "src/textual/dom.py",
+    "tests/test_visibility_change.py",
+    "tests/test_disabled.py",
+    "tests/test_query.py",
+    "src/textual/widget.py",
+    "src/textual/events.py",
+    "src/textual/widgets/_radio_set.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 1949,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/css/stylesheet.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/auto_width_input.py",
+    "docs/examples/widgets/label.py",
+    "docs/examples/widgets/input.py",
+    "docs/examples/events/prevent.py",
+    "src/textual/cli/previews/colors.py",
+    "docs/examples/guide/reactivity/computed01.py",
+    "tests/snapshot_tests/snapshot_apps/offsets.py",
+    "docs/examples/styles/align_all.py",
+    "docs/examples/guide/styles/colors.py",
+    "docs/examples/guide/dom3.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.010101010101010102
+  },
+  {
+   "issue": 1955,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_data_table.py",
+    "tests/test_data_table.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_markdown.py",
+    "src/textual/widget.py",
+    "src/textual/drivers/win32.py",
+    "src/textual/drivers/linux_driver.py",
+    "src/textual/cli/cli.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1961,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_animator.py",
+    "src/textual/_time.py",
+    "src/textual/driver.py",
+    "src/textual/message.py",
+    "src/textual/timer.py"
+   ],
+   "top_files": [
+    "src/textual/_clock.py",
+    "src/textual/timer.py",
+    "src/textual/_animator.py",
+    "src/textual/widgets/_header.py",
+    "src/textual/events.py",
+    "tests/test_auto_refresh.py",
+    "src/textual/_win_sleep.py",
+    "tests/test_animation.py",
+    "tests/devtools/test_devtools_client.py",
+    "docs/examples/tutorial/stopwatch06.py"
+   ],
+   "recall@5": 0.4,
+   "recall@10": 0.4,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1963,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_toggle_button.py"
+   ],
+   "top_files": [
+    "tests/css/test_styles.py",
+    "src/textual/widgets/_toggle_button.py",
+    "src/textual/css/_style_properties.py",
+    "tests/toggles/test_checkbox.py",
+    "src/textual/widgets/_checkbox.py",
+    "docs/examples/widgets/checkbox.py",
+    "src/textual/dom.py",
+    "src/textual/css/_help_text.py",
+    "src/textual/widgets/_markdown.py",
+    "tests/test_style_properties.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 1982,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_markdown.py",
+    "src/textual/css/_help_renderables.py",
+    "src/textual/_doc.py",
+    "src/textual/widgets/_markdown_viewer.py",
+    "src/textual/cli/tools/diagnose.py",
+    "src/textual/cli/cli.py",
+    "src/textual/widgets/markdown.py",
+    "tests/renderables/test_text_opacity.py",
+    "src/textual/app.py",
+    "docs/examples/widgets/markdown.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 1999,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_toggle_button.py",
+    "src/textual/app.py",
+    "tests/test_unmount.py",
+    "tests/test_binding_inheritance.py",
+    "docs/examples/guide/screens/modal01.py",
+    "tests/snapshot_tests/snapshot_apps/layer_order_independence.py",
+    "tests/test_widget.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "tests/test_dark_toggle.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 2002,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/widgets/_markdown.py",
+    "docs/examples/widgets/markdown.py",
+    "src/textual/_node_list.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "docs/examples/widgets/content_switcher.py",
+    "tests/css/test_tokenize.py",
+    "src/textual/demo.py",
+    "src/textual/_xterm_parser.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2007,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/css/query.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "tests/test_widget.py",
+    "tests/test_unmount.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "tests/test_widget_removing.py",
+    "tests/snapshot_tests/snapshot_apps/auto_width_input.py",
+    "tests/snapshot_tests/snapshot_apps/layer_order_independence.py",
+    "src/textual/demo.py",
+    "docs/examples/guide/layout/combining_layouts.py",
+    "tests/snapshot_tests/snapshot_apps/offsets.py",
+    "src/textual/widget.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.3333333333333333,
+   "reciprocal_rank": 0.1
+  },
+  {
+   "issue": 2014,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/cli/cli.py",
+    "src/textual/constants.py",
+    "src/textual/devtools/client.py",
+    "src/textual/devtools/server.py"
+   ],
+   "top_files": [
+    "src/textual/devtools/server.py",
+    "src/textual/cli/cli.py",
+    "tests/devtools/conftest.py",
+    "tests/snapshot_tests/snapshot_apps/programmatic_scrollbar_gutter_change.py",
+    "src/textual/cli/__main__.py",
+    "src/textual/devtools/renderables.py",
+    "tests/devtools/test_devtools.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/blocking01.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/blocking02.py",
+    "docs/examples/getting_started/console.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2022,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/pilot.py"
+   ],
+   "top_files": [
+    "examples/calculator.py",
+    "tests/test_reactive.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "tests/test_widget_mounting.py",
+    "tests/input/test_input_value_visibility.py",
+    "tests/test_content_switcher.py",
+    "tests/test_widget.py",
+    "docs/examples/guide/reactivity/validate01.py",
+    "tests/test_unmount.py",
+    "tests/toggles/test_radiobutton.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 2031,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_data_table.py",
+    "src/textual/geometry.py",
+    "src/textual/widget.py",
+    "src/textual/demo.py",
+    "tests/snapshot_tests/snapshot_apps/line_api_scrollbars.py",
+    "src/textual/scroll_view.py",
+    "src/textual/messages.py",
+    "src/textual/widgets/_list_view.py",
+    "src/textual/widgets/_tree.py",
+    "docs/examples/guide/layout/dock_layout1_sidebar.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 2053,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/message_pump.py",
+    "src/textual/widgets/__init__.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_list_view.py",
+    "src/textual/widgets/_list_item.py",
+    "src/textual/widgets/_text_log.py",
+    "src/textual/_styles_cache.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/_data_table.py",
+    "src/textual/widgets/__init__.py",
+    "docs/examples/guide/widgets/checker04.py",
+    "docs/examples/widgets/markdown_viewer.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.125
+  },
+  {
+   "issue": 2058,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/widget.py",
+    "src/textual/demo.py",
+    "src/textual/devtools/renderables.py",
+    "src/textual/css/_help_renderables.py",
+    "src/textual/widgets/_text_log.py",
+    "src/textual/widgets/_markdown.py",
+    "src/textual/renderables/align.py",
+    "src/textual/renderables/blank.py",
+    "src/textual/cli/cli.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.14285714285714285
+  },
+  {
+   "issue": 2061,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_data_table.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "tests/test_data_table.py",
+    "src/textual/widget.py",
+    "src/textual/app.py",
+    "src/textual/color.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_markdown.py",
+    "src/textual/devtools/renderables.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2063,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_doc.py",
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "tests/css/test_programmatic_style_changes.py",
+    "src/textual/widgets/_header.py",
+    "src/textual/cli/previews/borders.py",
+    "src/textual/demo.py",
+    "docs/examples/styles/text_style_all.py",
+    "tests/snapshot_tests/snapshot_apps/border_alpha.py",
+    "tests/snapshot_tests/snapshot_apps/programmatic_scrollbar_gutter_change.py",
+    "tests/snapshot_tests/snapshot_apps/auto-table.py",
+    "docs/examples/styles/outline_vs_border.py",
+    "src/textual/cli/previews/easing.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0625
+  },
+  {
+   "issue": 2070,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/driver.py",
+    "src/textual/message.py"
+   ],
+   "top_files": [
+    "docs/examples/guide/input/mouse01.py",
+    "docs/examples/guide/input/key01.py",
+    "docs/examples/guide/input/key02.py",
+    "docs/examples/guide/input/key03.py",
+    "tests/snapshot_tests/snapshot_apps/line_api_scrollbars.py",
+    "tests/snapshot_tests/snapshot_apps/screen_switch.py",
+    "tests/test_message_handling.py",
+    "docs/examples/events/custom01.py",
+    "docs/examples/guide/screens/modal01.py",
+    "docs/examples/guide/reactivity/validate01.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.05
+  },
+  {
+   "issue": 2079,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "tests/test_widget.py",
+    "docs/examples/app/question01.py",
+    "docs/examples/app/question02.py",
+    "docs/examples/app/question03.py",
+    "src/textual/cli/previews/colors.py",
+    "tests/test_disabled.py",
+    "tests/test_unmount.py",
+    "docs/examples/guide/compound/byte03.py",
+    "tests/test_widget_removing.py",
+    "src/textual/app.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.1
+  },
+  {
+   "issue": 2088,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/actions.py"
+   ],
+   "top_files": [
+    "tests/test_keys.py",
+    "src/textual/actions.py",
+    "src/textual/app.py",
+    "tests/test_content_switcher.py",
+    "tests/test_binding_inheritance.py",
+    "tests/input/test_input_key_modification_actions.py",
+    "src/textual/_xterm_parser.py",
+    "src/textual/events.py",
+    "src/textual/css/errors.py",
+    "tests/test_message_handling.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2105,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_text_log.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_text_log.py",
+    "tests/snapshot_tests/snapshot_apps/line_api_scrollbars.py",
+    "src/textual/widget.py",
+    "src/textual/cli/previews/keys.py",
+    "src/textual/scroll_view.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/app.py",
+    "tests/snapshot_tests/snapshot_apps/textlog_max_lines.py",
+    "docs/examples/widgets/text_log.py",
+    "src/textual/containers.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2117,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_data_table.py",
+    "src/textual/layouts/grid.py",
+    "tests/test_overflow_change.py",
+    "docs/examples/widgets/data_table.py",
+    "docs/examples/guide/widgets/fizzbuzz02.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_sort.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_row_labels.py",
+    "tests/test_data_table.py",
+    "src/textual/widgets/_markdown.py",
+    "tests/test_visibility_change.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2125,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_compositor.py"
+   ],
+   "top_files": [
+    "tests/test_tabbed_content.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "tests/test_widget.py",
+    "docs/examples/widgets/tabs.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/widgets/_tab_pane.py",
+    "docs/examples/app/question_title01.py",
+    "docs/examples/app/question01.py",
+    "docs/examples/widgets/label.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 2130,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/__init__.py",
+    "src/textual/_log.py",
+    "src/textual/message_pump.py"
+   ],
+   "top_files": [
+    "src/textual/devtools/redirect_output.py",
+    "tests/devtools/test_redirect_output.py",
+    "src/textual/devtools/renderables.py",
+    "src/textual/cli/tools/diagnose.py",
+    "src/textual/devtools/service.py",
+    "src/textual/app.py",
+    "src/textual/devtools/client.py",
+    "tests/input/test_input_value_visibility.py",
+    "tests/devtools/test_devtools.py",
+    "tests/renderables/test_tint.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.043478260869565216
+  },
+  {
+   "issue": 2175,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "src/textual/scroll_view.py",
+    "src/textual/geometry.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/widgets/_switch.py",
+    "src/textual/_layout.py",
+    "src/textual/widgets/_toggle_button.py",
+    "docs/examples/guide/widgets/fizzbuzz02.py",
+    "src/textual/_compositor.py",
+    "src/textual/widgets/_option_list.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2181,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/offsets.py",
+    "tests/test_containers.py",
+    "src/textual/cli/previews/easing.py",
+    "tests/snapshot_tests/snapshot_apps/layout_containers.py",
+    "tests/snapshot_tests/snapshot_apps/auto_width_input.py",
+    "tests/snapshot_tests/snapshot_apps/line_api_scrollbars.py",
+    "tests/snapshot_tests/snapshot_apps/fr_units.py",
+    "tests/test_visibility_change.py",
+    "docs/examples/widgets/button.py",
+    "src/textual/cli/previews/colors.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.02857142857142857
+  },
+  {
+   "issue": 2188,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_arrange.py",
+    "src/textual/_compositor.py",
+    "src/textual/_layout.py"
+   ],
+   "top_files": [
+    "src/textual/cli/previews/easing.py",
+    "tests/test_containers.py",
+    "tests/snapshot_tests/snapshot_apps/auto_width_input.py",
+    "tests/snapshot_tests/snapshot_apps/layer_order_independence.py",
+    "src/textual/widget.py",
+    "tests/snapshot_tests/snapshot_apps/offsets.py",
+    "tests/test_overflow_change.py",
+    "src/textual/containers.py",
+    "tests/test_visibility_change.py",
+    "src/textual/cli/previews/colors.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 2194,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/dom.py",
+    "src/textual/screen.py",
+    "src/textual/widgets/_button.py"
+   ],
+   "top_files": [
+    "tests/test_binding_inheritance.py",
+    "docs/examples/app/question_title02.py",
+    "docs/examples/guide/screens/modal01.py",
+    "docs/examples/guide/screens/modal02.py",
+    "tests/test_widget.py",
+    "examples/five_by_five.py",
+    "docs/examples/app/question_title01.py",
+    "tests/snapshot_tests/snapshot_apps/auto_width_input.py",
+    "docs/examples/guide/compound/compound01.py",
+    "docs/examples/events/prevent.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.06666666666666667
+  },
+  {
+   "issue": 2203,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_radio_set.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_radio_set.py",
+    "tests/toggles/test_radioset.py",
+    "docs/examples/widgets/radio_set_changed.py",
+    "tests/toggles/test_radiobutton.py",
+    "src/textual/widgets/_radio_button.py",
+    "docs/examples/widgets/radio_button.py",
+    "docs/examples/widgets/radio_set.py",
+    "docs/examples/widgets/content_switcher.py",
+    "src/textual/dom.py",
+    "src/textual/widgets/_button.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2223,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_ansi_sequences.py"
+   ],
+   "top_files": [
+    "src/textual/_ansi_sequences.py",
+    "src/textual/keys.py",
+    "src/textual/drivers/linux_driver.py",
+    "src/textual/widgets/_footer.py",
+    "src/textual/_xterm_parser.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/cli/previews/keys.py",
+    "src/textual/events.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/widget.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2224,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tabbed_content.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tabs.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "docs/examples/widgets/tabs.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "tests/snapshot_tests/snapshot_apps/tabs_invalidate.py",
+    "src/textual/widgets/_tab_pane.py",
+    "tests/test_tabbed_content.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/screen.py",
+    "tests/test_data_table.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2229,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tabbed_content.py"
+   ],
+   "top_files": [
+    "tests/test_tabbed_content.py",
+    "src/textual/widgets/_tabs.py",
+    "docs/examples/widgets/tabs.py",
+    "src/textual/screen.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "tests/test_focus.py",
+    "tests/test_binding_inheritance.py",
+    "tests/snapshot_tests/snapshot_apps/tabs_invalidate.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "src/textual/widgets/__init__.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.1111111111111111
+  },
+  {
+   "issue": 2256,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py",
+    "src/textual/widgets/_tabs.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tabs.py",
+    "docs/examples/widgets/tabs.py",
+    "src/textual/widget.py",
+    "tests/snapshot_tests/snapshot_apps/scroll_to_center.py",
+    "src/textual/containers.py",
+    "tests/snapshot_tests/snapshot_apps/line_api_scrollbars.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "docs/examples/guide/structure.py",
+    "src/textual/scrollbar.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2270,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/containers.py"
+   ],
+   "top_files": [
+    "tests/test_containers.py",
+    "src/textual/containers.py",
+    "tests/snapshot_tests/snapshot_apps/scrollbar_thumb_height.py",
+    "tests/test_focus.py",
+    "src/textual/widget.py",
+    "src/textual/scroll_view.py",
+    "src/textual/widgets/_markdown.py",
+    "tests/snapshot_tests/snapshot_apps/layout_containers.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/widgets/_text_log.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2299,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/driver.py",
+    "src/textual/drivers/windows_driver.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/_time.py",
+    "tests/devtools/__init__.py",
+    "tests/snapshot_tests/snapshot_apps/disable_widgets.py",
+    "src/textual/drivers/windows_driver.py",
+    "tests/test_content_switcher.py",
+    "tests/test_auto_refresh.py",
+    "src/textual/drivers/headless_driver.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/blocking01.py",
+    "docs/examples/guide/reactivity/refresh01.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 2301,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "tests/test_tabbed_content.py",
+    "tests/test_binding_inheritance.py",
+    "tests/snapshot_tests/snapshot_apps/modal_screen_bindings.py",
+    "tests/test_message_handling.py",
+    "docs/examples/app/question_title02.py",
+    "src/textual/app.py",
+    "docs/examples/tutorial/stopwatch05.py",
+    "docs/examples/tutorial/stopwatch06.py",
+    "docs/examples/tutorial/stopwatch.py",
+    "docs/examples/guide/reactivity/validate01.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.16666666666666666
+  },
+  {
+   "issue": 2327,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "tests/snapshot_tests/snapshot_apps/screen_switch.py",
+    "tests/test_screens.py",
+    "src/textual/_context.py",
+    "tests/test_dark_toggle.py",
+    "docs/examples/widgets/switch.py",
+    "tests/test_binding_inheritance.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/screen.py",
+    "tests/snapshot_tests/snapshot_apps/layer_order_independence.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2330,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_input.py",
+    "tests/input/test_input_key_movement_actions.py",
+    "src/textual/_xterm_parser.py",
+    "examples/dictionary.py",
+    "src/textual/drivers/win32.py",
+    "docs/examples/guide/compound/compound01.py",
+    "docs/examples/events/dictionary.py",
+    "src/textual/widget.py",
+    "docs/examples/guide/workers/weather03.py",
+    "docs/examples/events/prevent.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2350,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/constants.py",
+    "src/textual/css/tokenizer.py"
+   ],
+   "top_files": [
+    "src/textual/css/parse.py",
+    "src/textual/css/model.py",
+    "tests/css/test_parse.py",
+    "src/textual/css/stylesheet.py",
+    "src/textual/css/tokenizer.py",
+    "src/textual/app.py",
+    "src/textual/css/errors.py",
+    "src/textual/dom.py",
+    "src/textual/css/_styles_builder.py",
+    "tests/test_content_switcher.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 2352,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tabbed_content.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tabbed_content.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "tests/test_tabbed_content.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/snapshot_tests/snapshot_apps/tabs_invalidate.py",
+    "src/textual/widgets/_tab_pane.py",
+    "docs/examples/widgets/tabs.py",
+    "src/textual/widgets/_tabs.py",
+    "src/textual/demo.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2359,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/strip.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_data_table.py",
+    "src/textual/widget.py",
+    "src/textual/design.py",
+    "src/textual/renderables/underline_bar.py",
+    "src/textual/css/_styles_builder.py",
+    "src/textual/widgets/_text_log.py",
+    "src/textual/_styles_cache.py",
+    "src/textual/css/styles.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 2363,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_directory_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_directory_tree.py",
+    "src/textual/widgets/_markdown.py",
+    "examples/json_tree.py",
+    "examples/code_browser.py",
+    "src/textual/app.py",
+    "src/textual/demo.py",
+    "src/textual/widgets/_tree.py",
+    "docs/examples/widgets/directory_tree.py",
+    "docs/examples/widgets/directory_tree_filtered.py",
+    "src/textual/widget.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2366,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_switch.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/switch.py",
+    "docs/examples/guide/compound/byte01.py",
+    "tests/test_widget.py",
+    "tests/test_binding_inheritance.py",
+    "docs/examples/guide/compound/byte02.py",
+    "docs/examples/guide/compound/byte03.py",
+    "docs/examples/app/question_title01.py",
+    "tests/test_disabled.py",
+    "docs/examples/widgets/radio_set_changed.py",
+    "src/textual/widgets/_switch.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.1
+  },
+  {
+   "issue": 2369,
+   "names_gold_file": false,
+   "gold_files": [
+    "examples/dictionary.py",
+    "src/textual/_wait.py",
+    "src/textual/containers.py"
+   ],
+   "top_files": [
+    "src/textual/containers.py",
+    "src/textual/demo.py",
+    "src/textual/scroll_view.py",
+    "src/textual/cli/previews/keys.py",
+    "tests/test_binding_inheritance.py",
+    "tests/snapshot_tests/snapshot_apps/remove_auto.py",
+    "src/textual/widget.py",
+    "docs/examples/styles/scrollbar_size2.py",
+    "docs/examples/styles/scrollbars.py",
+    "src/textual/cli/previews/colors.py"
+   ],
+   "recall@5": 0.3333333333333333,
+   "recall@10": 0.3333333333333333,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2371,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_styles_cache.py"
+   ],
+   "top_files": [
+    "src/textual/css/_style_properties.py",
+    "src/textual/css/_styles_builder.py",
+    "src/textual/css/types.py",
+    "src/textual/_styles_cache.py",
+    "tests/renderables/test_text_opacity.py",
+    "docs/examples/styles/outline.py",
+    "docs/examples/styles/outline_vs_border.py",
+    "src/textual/_border.py",
+    "docs/examples/styles/outline_all.py",
+    "tests/css/test_styles.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 2378,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_resolve.py",
+    "src/textual/css/_style_properties.py",
+    "src/textual/layouts/horizontal.py",
+    "src/textual/layouts/vertical.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "tests/test_containers.py",
+    "docs/examples/guide/layout/combining_layouts.py",
+    "tests/snapshot_tests/snapshot_apps/fr_units.py",
+    "src/textual/demo.py",
+    "src/textual/cli/previews/easing.py",
+    "tests/snapshot_tests/snapshot_apps/layer_order_independence.py",
+    "docs/examples/widgets/placeholder.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "tests/snapshot_tests/snapshot_apps/line_api_scrollbars.py",
+    "docs/examples/widgets/button.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.02857142857142857
+  },
+  {
+   "issue": 2382,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/reactive.py"
+   ],
+   "top_files": [
+    "src/textual/reactive.py",
+    "tests/test_reactive.py",
+    "docs/examples/guide/reactivity/watch01.py",
+    "docs/examples/guide/reactivity/refresh01.py",
+    "src/textual/demo.py",
+    "examples/five_by_five.py",
+    "src/textual/widget.py",
+    "docs/examples/guide/reactivity/refresh02.py",
+    "src/textual/widgets/_radio_set.py",
+    "src/textual/screen.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2383,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/reactive.py"
+   ],
+   "top_files": [
+    "src/textual/reactive.py",
+    "tests/test_reactive.py",
+    "src/textual/css/_style_properties.py",
+    "docs/examples/guide/compound/byte03.py",
+    "src/textual/widget.py",
+    "docs/examples/guide/compound/byte02.py",
+    "src/textual/_work_decorator.py",
+    "src/textual/dom.py",
+    "src/textual/app.py",
+    "src/textual/message_pump.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2385,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/containers.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "tests/test_containers.py",
+    "docs/examples/widgets/tabs.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "src/textual/widgets/_tabs.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "src/textual/scrollbar.py",
+    "docs/examples/styles/scrollbar_size.py",
+    "src/textual/widgets/_option_list.py",
+    "src/textual/css/_help_text.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.09090909090909091
+  },
+  {
+   "issue": 2389,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/demo.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/css/_help_text.py",
+    "src/textual/css/tokenize.py",
+    "tests/css/test_grid_rows_columns_relative_units.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/css/stylesheet.py",
+    "src/textual/widgets/_option_list.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "tests/css/test_parse.py",
+    "src/textual/cli/cli.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2391,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/cli/_run.py",
+    "src/textual/cli/cli.py",
+    "src/textual/widgets/_tabs.py"
+   ],
+   "top_files": [
+    "src/textual/cli/cli.py",
+    "src/textual/app.py",
+    "examples/five_by_five.py",
+    "tests/test_overflow_change.py",
+    "docs/examples/widgets/markdown.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "tests/test_visibility_change.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "docs/examples/guide/dom1.py",
+    "docs/examples/guide/dom2.py"
+   ],
+   "recall@5": 0.3333333333333333,
+   "recall@10": 0.3333333333333333,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2397,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/reactive.py",
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "tests/tree/test_tree_messages.py",
+    "examples/code_browser.py",
+    "tests/option_list/test_option_messages.py",
+    "src/textual/dom.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/widgets/_option_list.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/tree.py",
+    "src/textual/widgets/_markdown.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2400,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/markdown_viewer.py",
+    "examples/code_browser.py",
+    "src/textual/demo.py",
+    "src/textual/widgets/_markdown.py",
+    "docs/examples/widgets/markdown.py",
+    "tests/snapshot_tests/snapshot_apps/focus_component_class.py",
+    "tests/test_disabled.py",
+    "docs/examples/guide/layout/combining_layouts.py",
+    "tests/snapshot_tests/snapshot_apps/remove_auto.py",
+    "tests/snapshot_tests/snapshot_apps/fr_units.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 2406,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/cli/_run.py",
+    "src/textual/widgets/_button.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/app.py",
+    "src/textual/demo.py",
+    "src/textual/cli/cli.py",
+    "tests/snapshot_tests/snapshot_apps/border_alpha.py",
+    "src/textual/cli/previews/easing.py",
+    "docs/examples/guide/screens/screen01.py",
+    "docs/examples/guide/screens/screen02.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "docs/examples/styles/border_title_colors.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 2413,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "tests/tree/test_tree_messages.py",
+    "src/textual/dom.py",
+    "src/textual/widgets/_directory_tree.py",
+    "tests/tree/test_tree_node_parent.py",
+    "tests/tree/test_tree_node_label.py",
+    "tests/tree/test_tree_node_children.py",
+    "src/textual/widgets/tree.py",
+    "examples/json_tree.py",
+    "examples/code_browser.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2416,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/timer.py"
+   ],
+   "top_files": [
+    "src/textual/timer.py",
+    "src/textual/_win_sleep.py",
+    "src/textual/message_pump.py",
+    "tests/test_content_switcher.py",
+    "docs/examples/widgets/progress_bar_isolated.py",
+    "docs/examples/widgets/progress_bar_isolated_.py",
+    "docs/examples/widgets/progress_bar_styled.py",
+    "docs/examples/widgets/progress_bar_styled_.py",
+    "tests/test_animation.py",
+    "src/textual/_animator.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2448,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_directory_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_directory_tree.py",
+    "docs/examples/widgets/directory_tree_filtered.py",
+    "examples/json_tree.py",
+    "tests/tree/test_tree_messages.py",
+    "docs/examples/widgets/directory_tree.py",
+    "src/textual/widgets/_tree.py",
+    "tests/tree/test_tree_expand_etc.py",
+    "examples/code_browser.py",
+    "tests/tree/test_tree_clearing.py",
+    "src/textual/_cache.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2457,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "tests/test_focus.py",
+    "src/textual/screen.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/app.py",
+    "src/textual/events.py",
+    "docs/examples/widgets/radio_set.py",
+    "tests/snapshot_tests/snapshot_apps/focus_component_class.py",
+    "docs/examples/widgets/checkbox.py",
+    "tests/tree/test_tree_messages.py",
+    "tests/test_dom.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2459,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_data_table.py",
+    "tests/test_data_table.py",
+    "src/textual/widgets/_input.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_style_order.py",
+    "docs/examples/widgets/data_table_cursors.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_column_cursor.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_row_cursor.py",
+    "docs/examples/guide/widgets/checker04.py",
+    "tests/snapshot_tests/snapshot_apps/auto-table.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2462,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "examples/json_tree.py",
+    "src/textual/message_pump.py",
+    "src/textual/widgets/_tree.py",
+    "tests/test_node_list.py",
+    "src/textual/app.py",
+    "src/textual/css/query.py",
+    "src/textual/await_remove.py",
+    "src/textual/dom.py",
+    "src/textual/widgets/tree.py",
+    "tests/tree/test_tree_expand_etc.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 2468,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/dom.py"
+   ],
+   "top_files": [
+    "src/textual/dom.py",
+    "tests/test_dom.py",
+    "src/textual/app.py",
+    "src/textual/css/stylesheet.py",
+    "src/textual/_import_app.py",
+    "src/textual/cli/_run.py",
+    "tests/css/test_stylesheet.py",
+    "src/textual/cli/cli.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/_doc.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2478,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tabs.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tabs.py",
+    "docs/examples/widgets/tabs.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "tests/test_on.py",
+    "src/textual/widgets/_tab.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/test_tabbed_content.py",
+    "tests/test_xterm_parser.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2480,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "tests/test_tabbed_content.py",
+    "src/textual/demo.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "tests/snapshot_tests/snapshot_apps/tabs_invalidate.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "tests/test_widget.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "tests/test_containers.py",
+    "docs/examples/widgets/content_switcher.py",
+    "src/textual/widgets/_tabbed_content.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.09090909090909091
+  },
+  {
+   "issue": 2494,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/_style_properties.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tabs.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "src/textual/widget.py",
+    "tests/snapshot_tests/snapshot_apps/layout_containers.py",
+    "src/textual/css/_style_properties.py",
+    "tests/test_visibility_change.py",
+    "tests/test_widget.py",
+    "src/textual/cli/previews/easing.py",
+    "tests/snapshot_tests/snapshot_apps/fr_margins.py",
+    "tests/test_arrange.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 2502,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_resolve.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/test_overflow_change.py",
+    "tests/test_screens.py",
+    "tests/test_resolve.py",
+    "src/textual/css/scalar.py",
+    "src/textual/_animator.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "tests/css/test_grid_rows_columns_relative_units.py",
+    "src/textual/cli/previews/easing.py",
+    "src/textual/_duration.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.045454545454545456
+  },
+  {
+   "issue": 2507,
+   "names_gold_file": false,
+   "gold_files": [
+    "docs/examples/widgets/option_list_tables.py",
+    "src/textual/widgets/_option_list.py"
+   ],
+   "top_files": [
+    "tests/option_list/test_option_list_create.py",
+    "src/textual/widgets/_option_list.py",
+    "tests/option_list/test_option_list_option_subclass.py",
+    "tests/option_list/test_option_removal.py",
+    "tests/option_list/test_option_list_movement.py",
+    "tests/option_list/test_option_list_disabled.py",
+    "src/textual/widgets/option_list.py",
+    "src/textual/dom.py",
+    "tests/option_list/test_option_list_mouse_hover.py",
+    "tests/option_list/test_option_messages.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2521,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "docs/examples/app/question_title01.py",
+    "docs/examples/styles/border_sub_title_align_all.py",
+    "docs/examples/app/question_title02.py",
+    "src/textual/demo.py",
+    "docs/examples/guide/styles/border_title.py",
+    "docs/examples/styles/border_title_align.py",
+    "docs/examples/styles/border_title_colors.py",
+    "src/textual/widgets/_header.py",
+    "docs/examples/app/simple01.py",
+    "docs/examples/app/simple02.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.07692307692307693
+  },
+  {
+   "issue": 2534,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "src/textual/cli/cli.py",
+    "src/textual/css/_help_text.py",
+    "tests/test_dom.py",
+    "src/textual/css/stylesheet.py",
+    "src/textual/app.py",
+    "tests/test_style_properties.py",
+    "src/textual/cli/tools/diagnose.py",
+    "tests/css/test_parse.py",
+    "src/textual/_duration.py",
+    "tests/snapshot_tests/snapshot_apps/hot_reloading_app.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 2535,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_directory_tree.py",
+    "tests/tree/test_tree_messages.py",
+    "tests/tree/test_tree_expand_etc.py",
+    "docs/examples/widgets/directory_tree_filtered.py",
+    "examples/code_browser.py",
+    "examples/json_tree.py",
+    "src/textual/widgets/_markdown.py",
+    "src/textual/dom.py",
+    "src/textual/widgets/tree.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2539,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/message_pump.py",
+    "src/textual/reactive.py"
+   ],
+   "top_files": [
+    "tests/test_reactive.py",
+    "src/textual/reactive.py",
+    "src/textual/message_pump.py",
+    "docs/examples/guide/reactivity/validate01.py",
+    "src/textual/_immutable_sequence_view.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/css/_style_properties.py",
+    "src/textual/actions.py",
+    "src/textual/widgets/_progress_bar.py",
+    "src/textual/_work_decorator.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2544,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_footer.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_footer.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/widget.py",
+    "src/textual/app.py",
+    "tests/snapshot_tests/snapshot_apps/focus_component_class.py",
+    "src/textual/cli/previews/colors.py",
+    "src/textual/cli/previews/easing.py",
+    "src/textual/css/styles.py",
+    "tests/test_visibility_change.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2548,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/_doc.py",
+    "src/textual/cli/cli.py",
+    "src/textual/_ansi_sequences.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_directory_tree.py",
+    "tests/test_widget_child_moving.py",
+    "docs/examples/widgets/directory_tree.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "src/textual/widgets/__init__.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.08333333333333333
+  },
+  {
+   "issue": 2557,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_option_list.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/radio_button.py",
+    "docs/examples/events/prevent.py",
+    "tests/test_query.py",
+    "tests/option_list/test_option_list_movement.py",
+    "tests/test_on.py",
+    "src/textual/widgets/_select.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "docs/examples/widgets/radio_set.py",
+    "tests/option_list/test_option_removal.py",
+    "tests/option_list/test_option_messages.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.034482758620689655
+  },
+  {
+   "issue": 2563,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_input.py",
+    "src/textual/drivers/win32.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_text_log.py",
+    "src/textual/_ansi_sequences.py",
+    "src/textual/demo.py",
+    "src/textual/drivers/linux_driver.py",
+    "src/textual/_xterm_parser.py",
+    "src/textual/widgets/_data_table.py",
+    "src/textual/widgets/_placeholder.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2574,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_compositor.py"
+   ],
+   "top_files": [
+    "tests/test_widget.py",
+    "tests/test_binding_inheritance.py",
+    "tests/test_visibility_change.py",
+    "docs/examples/app/question01.py",
+    "docs/examples/app/question02.py",
+    "docs/examples/app/question03.py",
+    "tests/snapshot_tests/snapshot_apps/layout_containers.py",
+    "tests/snapshot_tests/snapshot_apps/border_alpha.py",
+    "tests/snapshot_tests/snapshot_apps/offsets.py",
+    "tests/test_disabled.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 2575,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "tests/test_screens.py",
+    "tests/test_unmount.py",
+    "src/textual/screen.py",
+    "src/textual/_context.py",
+    "tests/snapshot_tests/snapshot_apps/screen_switch.py",
+    "src/textual/dom.py",
+    "docs/examples/guide/screens/modal02.py",
+    "docs/examples/guide/screens/screen01.py",
+    "docs/examples/guide/screens/modal01.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2578,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "tests/test_focus.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/screen.py",
+    "src/textual/widget.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/snapshot_tests/snapshot_apps/focus_component_class.py",
+    "tests/test_screens.py",
+    "src/textual/app.py",
+    "tests/toggles/test_radioset.py",
+    "src/textual/events.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 2583,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/demo.py",
+    "docs/examples/guide/input/binding01.py",
+    "docs/examples/guide/animator/animation01.py",
+    "docs/examples/guide/animator/animation01_static.py",
+    "docs/examples/guide/styles/colors01.py",
+    "docs/examples/guide/layout/grid_layout1.py",
+    "docs/examples/guide/styles/colors02.py",
+    "docs/examples/guide/layout/grid_layout2.py",
+    "docs/examples/guide/layout/grid_layout3_row_col_adjust.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2588,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_work_decorator.py"
+   ],
+   "top_files": [
+    "tests/test_worker_manager.py",
+    "tests/test_work_decorator.py",
+    "src/textual/dom.py",
+    "src/textual/_work_decorator.py",
+    "tests/test_worker.py",
+    "src/textual/worker.py",
+    "src/textual/_worker_manager.py",
+    "tests/test_binding_inheritance.py",
+    "tests/test_concurrency.py",
+    "tests/test_reactive.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 2590,
+   "names_gold_file": false,
+   "gold_files": [
+    "docs/examples/styles/width_comparison.py",
+    "src/textual/widgets/_placeholder.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_placeholder.py",
+    "docs/examples/events/custom01.py",
+    "docs/examples/guide/styles/colors01.py",
+    "docs/examples/guide/styles/colors02.py",
+    "docs/examples/styles/color_auto.py",
+    "docs/examples/styles/color.py",
+    "src/textual/app.py",
+    "docs/examples/styles/link_color.py",
+    "docs/examples/guide/reactivity/watch01.py",
+    "tests/snapshot_tests/test_snapshots.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2594,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "tests/test_binding_inheritance.py",
+    "src/textual/screen.py",
+    "tests/test_screens.py",
+    "src/textual/app.py",
+    "src/textual/widget.py",
+    "tests/toggles/test_radioset.py",
+    "tests/snapshot_tests/snapshot_apps/focus_component_class.py",
+    "tests/test_focus.py",
+    "docs/examples/guide/styles/screen.py",
+    "docs/examples/widgets/radio_set.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2597,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_work_decorator.py"
+   ],
+   "top_files": [
+    "src/textual/_work_decorator.py",
+    "src/textual/worker.py",
+    "tests/test_work_decorator.py",
+    "src/textual/__init__.py",
+    "src/textual/_worker_manager.py",
+    "src/textual/dom.py",
+    "src/textual/pilot.py",
+    "src/textual/messages.py",
+    "src/textual/events.py",
+    "src/textual/binding.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2603,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_option_list.py"
+   ],
+   "top_files": [
+    "tests/option_list/test_option_list_option_subclass.py",
+    "src/textual/widgets/_option_list.py",
+    "tests/option_list/test_option_list_create.py",
+    "tests/option_list/test_option_messages.py",
+    "src/textual/widgets/_select.py",
+    "tests/option_list/test_option_list_disabled.py",
+    "tests/snapshot_tests/snapshot_apps/option_list.py",
+    "tests/option_list/test_option_removal.py",
+    "tests/option_list/test_option_list_movement.py",
+    "src/textual/widgets/option_list.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2606,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_footer.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_footer.py",
+    "src/textual/scrollbar.py",
+    "src/textual/screen.py",
+    "src/textual/widgets/_option_list.py",
+    "src/textual/widget.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_data_table.py",
+    "tests/option_list/test_option_list_mouse_hover.py",
+    "docs/examples/guide/screens/modal01.py",
+    "src/textual/pilot.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2614,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_doc.py",
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "tests/test_animation.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "docs/examples/guide/animator/animation01.py",
+    "docs/examples/guide/animator/animation01_static.py",
+    "tests/snapshot_tests/snapshot_apps/tabs_invalidate.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "src/textual/pilot.py",
+    "tests/test_overflow_change.py",
+    "docs/examples/widgets/tabs.py",
+    "src/textual/cli/cli.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.041666666666666664
+  },
+  {
+   "issue": 2627,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/renderables/sparkline.py",
+    "src/textual/widgets/__init__.py"
+   ],
+   "top_files": [
+    "tests/renderables/test_sparkline.py",
+    "src/textual/renderables/sparkline.py",
+    "src/textual/widgets/_static.py",
+    "docs/examples/guide/widgets/hello01.py",
+    "docs/examples/guide/widgets/hello02.py",
+    "docs/examples/guide/widgets/checker02.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/_tabs.py",
+    "src/textual/widgets/_progress_bar.py",
+    "src/textual/widgets/_switch.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2630,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/events.py",
+    "src/textual/message_pump.py"
+   ],
+   "top_files": [
+    "src/textual/_on.py",
+    "tests/test_message_handling.py",
+    "src/textual/message_pump.py",
+    "src/textual/message.py",
+    "src/textual/widgets/_radio_set.py",
+    "src/textual/events.py",
+    "tests/test_data_table.py",
+    "src/textual/_types.py",
+    "tests/test_on.py",
+    "src/textual/widgets/_select.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 2635,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/screen.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "src/textual/containers.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/scroll_view.py",
+    "src/textual/widgets/_tabs.py",
+    "src/textual/screen.py",
+    "tests/snapshot_tests/snapshot_apps/scrollbar_thumb_height.py",
+    "src/textual/widgets/_option_list.py",
+    "docs/examples/guide/layout/dock_layout1_sidebar.py",
+    "src/textual/app.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2638,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "tests/test_widget_removing.py",
+    "src/textual/widgets/_tree.py",
+    "tests/test_node_list.py",
+    "src/textual/await_remove.py",
+    "tests/snapshot_tests/snapshot_apps/remove_auto.py",
+    "tests/test_focus.py",
+    "docs/examples/styles/display.py",
+    "src/textual/widget.py",
+    "src/textual/dom.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.1111111111111111
+  },
+  {
+   "issue": 2644,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_progress_bar.py"
+   ],
+   "top_files": [
+    "tests/test_progress_bar.py",
+    "src/textual/widgets/_progress_bar.py",
+    "docs/examples/widgets/progress_bar_isolated.py",
+    "docs/examples/widgets/progress_bar_isolated_.py",
+    "docs/examples/widgets/progress_bar_styled.py",
+    "docs/examples/widgets/progress_bar_styled_.py",
+    "src/textual/worker.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "docs/examples/widgets/progress_bar.py",
+    "src/textual/widgets/_tabs.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2650,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "tests/test_screen_modes.py",
+    "tests/test_screens.py",
+    "tests/snapshot_tests/snapshot_apps/modal_screen_bindings.py",
+    "tests/snapshot_tests/snapshot_apps/screen_switch.py",
+    "src/textual/widget.py",
+    "src/textual/screen.py",
+    "tests/snapshot_tests/snapshot_apps/layer_order_independence.py",
+    "tests/test_binding_inheritance.py",
+    "tests/test_footer.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2651,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tabs.py",
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_pretty.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/snapshot_tests/snapshot_apps/line_api_scrollbars.py",
+    "src/textual/widgets/__init__.py",
+    "tools/widget_documentation.py",
+    "docs/examples/guide/widgets/hello01.py",
+    "docs/examples/guide/widgets/hello02.py",
+    "docs/examples/guide/styles/colors.py",
+    "docs/examples/guide/styles/widget.py",
+    "src/textual/css/query.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.02564102564102564
+  },
+  {
+   "issue": 2662,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_select.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_select.py",
+    "tests/test_query.py",
+    "tests/snapshot_tests/snapshot_apps/select_rebuild.py",
+    "tests/test_widget.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "src/textual/app.py",
+    "tests/option_list/test_option_list_disabled.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/_selection_list.py",
+    "tests/test_screen_modes.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2680,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/_style_properties.py"
+   ],
+   "top_files": [
+    "src/textual/css/_style_properties.py",
+    "src/textual/css/styles.py",
+    "src/textual/css/_styles_builder.py",
+    "src/textual/_styles_cache.py",
+    "tests/test_box_model.py",
+    "tests/test_style_properties.py",
+    "docs/examples/guide/styles/colors.py",
+    "docs/examples/guide/styles/widget.py",
+    "src/textual/_border.py",
+    "src/textual/css/_help_text.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2698,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "tests/test_widget.py",
+    "src/textual/widgets/_tree.py",
+    "tests/tree/test_tree_expand_etc.py",
+    "tests/tree/test_tree_clearing.py",
+    "tests/snapshot_tests/snapshot_apps/remove_auto.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "examples/json_tree.py",
+    "tests/tree/test_tree_messages.py",
+    "tests/tree/test_tree_node_label.py",
+    "tests/test_footer.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2706,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/reactive.py"
+   ],
+   "top_files": [
+    "src/textual/reactive.py",
+    "src/textual/widgets/_list_view.py",
+    "src/textual/widgets/_footer.py",
+    "src/textual/widgets/_radio_set.py",
+    "src/textual/widgets/_button.py",
+    "src/textual/widgets/_switch.py",
+    "src/textual/widgets/_placeholder.py",
+    "docs/examples/guide/reactivity/refresh01.py",
+    "src/textual/await_remove.py",
+    "src/textual/widgets/_tabs.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2710,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_content_switcher.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "src/textual/widgets/_tabs.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tabbed_content.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "src/textual/widgets/_tab_pane.py",
+    "src/textual/widgets/_tabs.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "docs/examples/widgets/tabs.py",
+    "tests/test_on.py",
+    "tests/test_tabbed_content.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/widgets/__init__.py"
+   ],
+   "recall@5": 0.6666666666666666,
+   "recall@10": 0.6666666666666666,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2711,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_time.py",
+    "src/textual/_win_sleep.py"
+   ],
+   "top_files": [
+    "tests/test_screen_modes.py",
+    "docs/examples/tutorial/stopwatch06.py",
+    "docs/examples/tutorial/stopwatch.py",
+    "src/textual/app.py",
+    "tests/test_widget.py",
+    "src/textual/screen.py",
+    "tests/test_reactive.py",
+    "docs/examples/tutorial/stopwatch05.py",
+    "tests/test_concurrency.py",
+    "docs/examples/widgets/progress_bar_isolated.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.047619047619047616
+  },
+  {
+   "issue": 2723,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tooltip.py"
+   ],
+   "top_files": [
+    "tests/test_widget.py",
+    "tests/test_query.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "docs/examples/guide/animator/animation01.py",
+    "docs/examples/guide/animator/animation01_static.py",
+    "docs/examples/guide/layout/grid_layout1.py",
+    "docs/examples/widgets/static.py",
+    "docs/examples/guide/layout/grid_layout2.py",
+    "docs/examples/guide/layout/grid_layout3_row_col_adjust.py",
+    "docs/examples/guide/layout/grid_layout4_row_col_adjust.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 2742,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "tests/test_binding_inheritance.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/app.py",
+    "tests/test_paste.py",
+    "tests/test_keys.py",
+    "tests/input/test_input_value_visibility.py",
+    "tests/snapshot_tests/snapshot_apps/key_display.py",
+    "src/textual/_xterm_parser.py",
+    "tests/input/test_input_key_modification_actions.py",
+    "src/textual/widgets/_toggle_button.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.07692307692307693
+  },
+  {
+   "issue": 2745,
+   "names_gold_file": false,
+   "gold_files": [
+    "docs/examples/guide/compound/byte02.py",
+    "docs/examples/guide/compound/byte03.py"
+   ],
+   "top_files": [
+    "docs/examples/events/custom01.py",
+    "docs/examples/guide/compound/byte02.py",
+    "tests/tree/test_tree_messages.py",
+    "docs/examples/guide/compound/byte03.py",
+    "tests/test_message_handling.py",
+    "src/textual/message.py",
+    "docs/examples/guide/animator/animation01.py",
+    "docs/examples/guide/animator/animation01_static.py",
+    "docs/examples/guide/layout/grid_layout1.py",
+    "docs/examples/styles/border_title_colors.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2750,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/message.py",
+    "src/textual/message_pump.py",
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "tests/test_message_handling.py",
+    "tests/test_concurrency.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/demo.py",
+    "src/textual/app.py",
+    "src/textual/widget.py",
+    "src/textual/_on.py",
+    "docs/examples/guide/reactivity/validate01.py",
+    "tests/test_widget_mounting.py",
+    "src/textual/widgets/_tabs.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.08333333333333333
+  },
+  {
+   "issue": 2757,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_directory_tree.py",
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_directory_tree.py",
+    "docs/examples/widgets/directory_tree_filtered.py",
+    "src/textual/widgets/_tree.py",
+    "examples/json_tree.py",
+    "docs/examples/widgets/directory_tree.py",
+    "tests/tree/test_tree_expand_etc.py",
+    "tests/tree/test_tree_clearing.py",
+    "src/textual/css/styles.py",
+    "examples/code_browser.py",
+    "src/textual/css/query.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2768,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_selection_list.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_selection_list.py",
+    "src/textual/widgets/_list_item.py",
+    "tests/selection_list/test_selection_list_create.py",
+    "src/textual/widgets/_option_list.py",
+    "tests/selection_list/test_selection_values.py",
+    "src/textual/widgets/_radio_set.py",
+    "src/textual/widgets/_list_view.py",
+    "tests/snapshot_tests/snapshot_apps/select_rebuild.py",
+    "docs/examples/widgets/selection_list_selected.py",
+    "docs/examples/widgets/selection_list_selections.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2772,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "tests/test_widget.py",
+    "src/textual/widget.py",
+    "tests/test_focus.py",
+    "tests/test_disabled.py",
+    "tests/snapshot_tests/snapshot_apps/blur_on_disabled.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/widgets/_input.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/message_pump.py",
+    "docs/examples/guide/compound/byte01.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2786,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_animator.py",
+    "src/textual/app.py",
+    "src/textual/css/scalar_animation.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/_animator.py",
+    "tests/test_animation.py",
+    "src/textual/widgets/_tabs.py",
+    "tests/test_animator.py",
+    "src/textual/app.py",
+    "src/textual/screen.py",
+    "src/textual/css/styles.py",
+    "src/textual/css/stylesheet.py",
+    "src/textual/widget.py",
+    "src/textual/css/scalar_animation.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2789,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "src/textual/screen.py",
+    "tests/test_progress_bar.py",
+    "src/textual/widgets/_progress_bar.py",
+    "docs/examples/guide/widgets/tooltip01.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "docs/examples/guide/widgets/tooltip02.py",
+    "docs/examples/widgets/progress_bar.py",
+    "tests/test_widget.py",
+    "src/textual/widgets/_tabs.py",
+    "tests/snapshot_tests/snapshot_apps/auto_fr.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2792,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_callback.py",
+    "src/textual/file_monitor.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "examples/code_browser.py",
+    "src/textual/widget.py",
+    "src/textual/dom.py",
+    "src/textual/css/stylesheet.py",
+    "src/textual/cli/cli.py",
+    "src/textual/file_monitor.py",
+    "examples/markdown.py",
+    "src/textual/constants.py",
+    "src/textual/message_pump.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.14285714285714285
+  },
+  {
+   "issue": 2804,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_markdown.py",
+    "examples/markdown.py",
+    "examples/dictionary.py",
+    "docs/examples/widgets/markdown.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/widget.py",
+    "src/textual/messages.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "src/textual/devtools/service.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2805,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/demo.py",
+    "docs/examples/widgets/markdown.py",
+    "docs/examples/widgets/content_switcher.py",
+    "src/textual/devtools/renderables.py",
+    "src/textual/widget.py",
+    "tests/utilities/render.py",
+    "src/textual/css/stylesheet.py",
+    "src/textual/widgets/_text_log.py",
+    "src/textual/app.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.07692307692307693
+  },
+  {
+   "issue": 2807,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tabs.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tabbed_content.py",
+    "tests/test_tabbed_content.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "tests/test_widget.py",
+    "src/textual/widgets/_tabs.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "tests/test_footer.py",
+    "tests/test_tabs.py",
+    "tests/snapshot_tests/snapshot_apps/tabs_invalidate.py",
+    "tests/test_widget_removing.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 2846,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/screen.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/devtools/renderables.py",
+    "src/textual/widget.py",
+    "src/textual/timer.py",
+    "src/textual/message_pump.py",
+    "src/textual/demo.py",
+    "src/textual/dom.py",
+    "src/textual/messages.py",
+    "src/textual/app.py",
+    "src/textual/_context.py",
+    "src/textual/widgets/_button.py"
+   ],
+   "recall@5": 0.3333333333333333,
+   "recall@10": 0.6666666666666666,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2854,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/timer.py"
+   ],
+   "top_files": [
+    "tests/test_widget.py",
+    "src/textual/app.py",
+    "src/textual/widget.py",
+    "src/textual/_win_sleep.py",
+    "tests/test_screen_modes.py",
+    "tests/test_worker_manager.py",
+    "tests/test_unmount.py",
+    "tests/test_win_sleep.py",
+    "tests/test_widget_removing.py",
+    "tests/test_worker.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.09090909090909091
+  },
+  {
+   "issue": 2859,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/_style_properties.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/app.py",
+    "src/textual/widget.py",
+    "tests/snapshot_tests/snapshot_apps/select_rebuild.py",
+    "src/textual/cli/previews/easing.py",
+    "docs/examples/guide/styles/colors.py",
+    "docs/examples/guide/styles/widget.py",
+    "src/textual/widgets/_toggle_button.py",
+    "docs/examples/widgets/text_log.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.010526315789473684
+  },
+  {
+   "issue": 2877,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/logging.py",
+    "tests/test_tabs.py",
+    "src/textual/devtools/redirect_output.py",
+    "tests/test_message_handling.py",
+    "src/textual/cli/cli.py",
+    "tests/test_on.py",
+    "tests/test_win_sleep.py",
+    "src/textual/__init__.py",
+    "src/textual/worker.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2905,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/events.py",
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "docs/examples/guide/input/mouse01.py",
+    "src/textual/scrollbar.py",
+    "src/textual/screen.py",
+    "docs/examples/guide/widgets/checker04.py",
+    "src/textual/driver.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_data_table.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_footer.py",
+    "src/textual/events.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 2909,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_data_table.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "tests/test_data_table.py",
+    "docs/examples/widgets/data_table_renderables.py",
+    "docs/examples/widgets/data_table_fixed.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_row_cursor.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "src/textual/app.py",
+    "tests/test_paste.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2914,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_compositor.py",
+    "src/textual/app.py",
+    "src/textual/message_pump.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/events.py",
+    "src/textual/message_pump.py",
+    "tests/test_unmount.py",
+    "src/textual/widget.py",
+    "docs/examples/tutorial/stopwatch05.py",
+    "src/textual/dom.py",
+    "docs/examples/tutorial/stopwatch06.py",
+    "docs/examples/tutorial/stopwatch.py",
+    "tests/input/test_input_value_visibility.py",
+    "src/textual/app.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.75,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 2916,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/__init__.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/scroll_visible.py",
+    "src/textual/widget.py",
+    "tests/test_visibility_change.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "tests/snapshot_tests/snapshot_apps/select_rebuild.py",
+    "tests/snapshot_tests/snapshot_apps/focus_component_class.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "docs/examples/styles/width_comparison.py",
+    "tests/snapshot_tests/snapshot_apps/line_api_scrollbars.py",
+    "src/textual/widgets/_selection_list.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.037037037037037035
+  },
+  {
+   "issue": 2918,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/__init__.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_toggle_button.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "tests/test_widget.py",
+    "tests/test_disabled.py",
+    "tests/snapshot_tests/snapshot_apps/layout_containers.py",
+    "tests/snapshot_tests/snapshot_apps/select_rebuild.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "tests/snapshot_tests/snapshot_apps/scroll_visible.py",
+    "tests/test_visibility_change.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.020833333333333332
+  },
+  {
+   "issue": 2924,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "tests/test_screen_modes.py",
+    "tests/test_dark_toggle.py",
+    "src/textual/app.py",
+    "tests/snapshot_tests/snapshot_apps/layer_order_independence.py",
+    "tests/snapshot_tests/snapshot_apps/screen_switch.py",
+    "tests/css/test_screen_css.py",
+    "docs/examples/tutorial/stopwatch01.py",
+    "docs/examples/tutorial/stopwatch02.py",
+    "docs/examples/tutorial/stopwatch03.py",
+    "src/textual/widgets/_switch.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 2952,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/events.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "src/textual/messages.py",
+    "src/textual/app.py",
+    "tests/snapshot_tests/snapshot_apps/dev_previews_color.py",
+    "tests/snapshot_tests/snapshot_apps/dev_previews_keys.py",
+    "docs/examples/getting_started/console.py",
+    "tests/snapshot_tests/snapshot_apps/dev_previews_border.py",
+    "src/textual/constants.py",
+    "tools/widget_documentation.py",
+    "tests/snapshot_tests/snapshot_apps/dev_previews_easing.py"
+   ],
+   "recall@5": 0.6666666666666666,
+   "recall@10": 0.6666666666666666,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2956,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_markdown.py",
+    "src/textual/css/stylesheet.py",
+    "src/textual/_import_app.py",
+    "examples/code_browser.py",
+    "src/textual/widgets/_directory_tree.py",
+    "src/textual/_doc.py",
+    "src/textual/_parser.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/message_pump.py",
+    "examples/markdown.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2958,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tree.py",
+    "src/textual/demo.py",
+    "src/textual/widgets/_option_list.py",
+    "src/textual/widgets/_data_table.py",
+    "src/textual/widgets/_select.py",
+    "src/textual/css/styles.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/_selection_list.py",
+    "src/textual/app.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.08333333333333333
+  },
+  {
+   "issue": 2964,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/notifications.py",
+    "src/textual/screen.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/_toast.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "tests/notifications/test_notifications.py",
+    "tests/notifications/test_notification.py",
+    "tests/test_animation.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_toast.py",
+    "tests/test_binding_inheritance.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "src/textual/notifications.py"
+   ],
+   "recall@5": 0.2,
+   "recall@10": 0.6,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 2968,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_input.py",
+    "tests/input/test_input_key_movement_actions.py",
+    "tests/input/test_input_mouse.py",
+    "tests/input/test_input_key_modification_actions.py",
+    "docs/examples/guide/compound/compound01.py",
+    "docs/examples/events/prevent.py",
+    "tests/input/test_input_properties.py",
+    "src/textual/widgets/_data_table.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/snapshot_tests/snapshot_apps/auto_width_input.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2982,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/__init__.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/scroll_visible.py",
+    "src/textual/widgets/_progress_bar.py",
+    "src/textual/demo.py",
+    "tests/test_visibility_change.py",
+    "docs/examples/guide/layout/utility_containers.py",
+    "src/textual/widget.py",
+    "docs/examples/guide/layout/utility_containers_using_with.py",
+    "docs/examples/styles/overflow.py",
+    "docs/examples/guide/dom3.py",
+    "docs/examples/guide/dom4.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.009615384615384616
+  },
+  {
+   "issue": 2983,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_select.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_select.py",
+    "tests/snapshot_tests/snapshot_apps/select_rebuild.py",
+    "src/textual/widgets/_option_list.py",
+    "src/textual/dom.py",
+    "tests/test_widget.py",
+    "tests/input/test_input_value_visibility.py",
+    "tests/selection_list/test_over_wide_selections.py",
+    "tests/test_query.py",
+    "docs/examples/widgets/radio_set_changed.py",
+    "tests/snapshot_tests/snapshot_apps/auto_fr.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 2997,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_list_view.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_list_view.py",
+    "src/textual/widgets/_selection_list.py",
+    "src/textual/widgets/_option_list.py",
+    "tests/listview/test_inherit_listview.py",
+    "docs/examples/widgets/list_view.py",
+    "src/textual/widgets/_list_item.py",
+    "tests/test_node_list.py",
+    "src/textual/widgets/_markdown.py",
+    "src/textual/widgets/_data_table.py",
+    "src/textual/screen.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3007,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_text_log.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "src/textual/demo.py",
+    "tests/snapshot_tests/snapshot_apps/textlog_scroll.py",
+    "src/textual/widgets/_text_log.py",
+    "tests/test_tabs.py",
+    "tests/snapshot_tests/snapshot_apps/capture_print.py",
+    "tests/snapshot_tests/snapshot_apps/tabs_invalidate.py",
+    "docs/examples/guide/dom2.py",
+    "tests/test_footer.py",
+    "docs/examples/tutorial/stopwatch01.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 3015,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_text_log.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/textlog_scroll.py",
+    "src/textual/demo.py",
+    "docs/examples/guide/input/key01.py",
+    "docs/examples/guide/input/key02.py",
+    "tests/snapshot_tests/snapshot_apps/capture_print.py",
+    "tests/snapshot_tests/snapshot_apps/line_api_scrollbars.py",
+    "docs/examples/widgets/text_log.py",
+    "src/textual/widgets/_text_log.py",
+    "src/textual/app.py",
+    "tests/css/test_parse.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.125
+  },
+  {
+   "issue": 3021,
+   "names_gold_file": false,
+   "gold_files": [
+    "examples/code_browser.py",
+    "src/textual/_fuzzy.py",
+    "src/textual/app.py",
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/key_display.py",
+    "src/textual/_fuzzy.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/_ansi_sequences.py",
+    "examples/five_by_five.py",
+    "tests/snapshot_tests/snapshot_apps/input_suggestions.py",
+    "tests/selection_list/test_selection_messages.py",
+    "src/textual/keys.py",
+    "src/textual/widgets/_data_table.py",
+    "tests/suggester/test_input_suggestions.py"
+   ],
+   "recall@5": 0.25,
+   "recall@10": 0.25,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3032,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/app.py",
+    "src/textual/widget.py",
+    "docs/examples/guide/animator/animation01.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "docs/examples/guide/animator/animation01_static.py",
+    "docs/examples/guide/layout/grid_layout1.py",
+    "docs/examples/guide/layout/grid_layout2.py",
+    "docs/examples/guide/layout/grid_layout3_row_col_adjust.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 3035,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/keys.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/key_display.py",
+    "src/textual/demo.py",
+    "tests/test_binding_inheritance.py",
+    "tests/snapshot_tests/snapshot_apps/dock_scroll.py",
+    "src/textual/keys.py",
+    "src/textual/widgets/_input.py",
+    "docs/examples/widgets/footer.py",
+    "src/textual/widgets/_toggle_button.py",
+    "tests/snapshot_tests/snapshot_apps/scroll_visible.py",
+    "tests/snapshot_tests/test_snapshots.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 3045,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/pilot.py",
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "src/textual/events.py",
+    "tests/snapshot_tests/snapshot_apps/visibility.py",
+    "src/textual/screen.py",
+    "src/textual/widget.py",
+    "tests/test_widget_removing.py",
+    "src/textual/app.py",
+    "tests/test_data_table.py",
+    "tests/test_visibility_change.py",
+    "tests/test_unmount.py",
+    "src/textual/_compositor.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 3047,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/_style_properties.py",
+    "src/textual/events.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/demo.py",
+    "src/textual/widget.py",
+    "src/textual/css/styles.py",
+    "src/textual/widgets/_toggle_button.py",
+    "src/textual/screen.py",
+    "src/textual/widgets/_tabs.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "tests/snapshot_tests/snapshot_apps/nested_auto_heights.py",
+    "src/textual/containers.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.015151515151515152
+  },
+  {
+   "issue": 3055,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "tests/test_footer.py",
+    "tests/test_screen_modes.py",
+    "tests/snapshot_tests/snapshot_apps/hot_reloading_app.py",
+    "src/textual/renderables/gradient.py",
+    "src/textual/app.py",
+    "src/textual/screen.py",
+    "tests/test_screens.py",
+    "tests/test_widget.py",
+    "tests/snapshot_tests/snapshot_apps/layer_fix.py",
+    "tests/snapshot_tests/snapshot_apps/modal_screen_bindings.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 3076,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_placeholder.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "tests/test_widget.py",
+    "src/textual/app.py",
+    "docs/examples/guide/widgets/hello01.py",
+    "src/textual/widgets/_data_table.py",
+    "docs/examples/guide/widgets/hello02.py",
+    "tools/widget_documentation.py",
+    "src/textual/widgets/_input.py",
+    "tests/snapshot_tests/snapshot_apps/line_api_scrollbars.py",
+    "src/textual/widgets/_switch.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 3088,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tabbed_content.py",
+    "src/textual/widgets/_tabs.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_tabbed_content.py",
+    "src/textual/widgets/_tab_pane.py",
+    "tests/test_tabbed_content.py",
+    "docs/examples/widgets/tabs.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "src/textual/widgets/_tabs.py",
+    "tests/test_disabled.py",
+    "tests/snapshot_tests/snapshot_apps/blur_on_disabled.py",
+    "tests/test_on.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3094,
+   "names_gold_file": false,
+   "gold_files": [
+    "examples/markdown.py",
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "tests/test_markdown.py",
+    "examples/markdown.py",
+    "src/textual/widgets/_markdown.py",
+    "src/textual/_doc.py",
+    "src/textual/widgets/_markdown_viewer.py",
+    "src/textual/demo.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "tests/snapshot_tests/snapshot_apps/scroll_visible.py",
+    "tests/test_overflow_change.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3100,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/types.py",
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "tests/input/test_input_validation.py",
+    "src/textual/widgets/_input.py",
+    "docs/examples/widgets/input_validation.py",
+    "tests/snapshot_tests/snapshot_apps/input_validation.py",
+    "src/textual/validation.py",
+    "src/textual/file_monitor.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/snapshot_tests/snapshot_apps/blur_on_disabled.py",
+    "src/textual/widget.py",
+    "docs/examples/guide/reactivity/watch01.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3122,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_data_table.py",
+    "tests/test_data_table.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_remove_row.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_row_labels.py",
+    "docs/examples/widgets/data_table_labels.py",
+    "docs/examples/widgets/data_table_renderables.py",
+    "docs/examples/widgets/data_table_fixed.py",
+    "docs/examples/widgets/data_table.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_style_order.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_sort.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3126,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "tests/test_screens.py",
+    "tests/test_widget.py",
+    "tests/test_unmount.py",
+    "tests/test_screen_modes.py",
+    "src/textual/screen.py",
+    "tests/test_footer.py",
+    "src/textual/app.py",
+    "src/textual/renderables/gradient.py",
+    "tests/css/test_screen_css.py",
+    "tests/test_binding_inheritance.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.14285714285714285
+  },
+  {
+   "issue": 3130,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/events.py",
+    "src/textual/message_pump.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_toggle_button.py",
+    "tests/test_disabled.py",
+    "tests/snapshot_tests/snapshot_apps/blur_on_disabled.py",
+    "src/textual/app.py",
+    "tests/test_style_inheritance.py",
+    "tests/test_widget.py",
+    "tests/test_screens.py",
+    "tests/test_footer.py",
+    "tests/test_screen_modes.py",
+    "src/textual/widgets/_radio_set.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.034482758620689655
+  },
+  {
+   "issue": 3145,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_tabbed_content.py"
+   ],
+   "top_files": [
+    "tests/test_tabbed_content.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "tests/test_on.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "tests/test_tabs.py",
+    "tests/snapshot_tests/snapshot_apps/tabs_invalidate.py",
+    "src/textual/widgets/_tabs.py",
+    "tests/snapshot_tests/snapshot_apps/modified_tabs.py",
+    "src/textual/css/query.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3149,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tabbed_content.py",
+    "src/textual/widgets/_tabs.py"
+   ],
+   "top_files": [
+    "tests/test_tabbed_content.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "tests/test_on.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "tests/snapshot_tests/snapshot_apps/tabs_invalidate.py",
+    "src/textual/widgets/_tabs.py",
+    "tests/snapshot_tests/snapshot_apps/modified_tabs.py",
+    "tests/snapshot_tests/snapshot_apps/blur_on_disabled.py",
+    "tests/test_tabs.py",
+    "docs/examples/widgets/tabbed_content.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3178,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/drivers/win32.py"
+   ],
+   "top_files": [
+    "src/textual/drivers/linux_driver.py",
+    "src/textual/app.py",
+    "src/textual/drivers/win32.py",
+    "src/textual/demo.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/_xterm_parser.py",
+    "tests/test_paste.py",
+    "docs/examples/guide/screens/screen01.py",
+    "docs/examples/guide/screens/screen02.py",
+    "tests/input/test_input_messages.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 3189,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/_import_app.py",
+    "src/textual/pilot.py",
+    "tests/workers/test_worker.py",
+    "docs/examples/guide/screens/screen01.py",
+    "docs/examples/guide/screens/screen02.py",
+    "docs/examples/guide/reactivity/validate01.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/blocking01.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/blocking02.py",
+    "docs/blog/snippets/2022-12-07-responsive-app-background-task/nonblocking01.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3195,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/screen.py",
+    "src/textual/widgets/_header.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/header_app_title.py",
+    "tests/snapshot_tests/snapshot_apps/screen_switch.py",
+    "src/textual/widgets/_header.py",
+    "src/textual/demo.py",
+    "tests/snapshot_tests/snapshot_apps/layer_order_independence.py",
+    "src/textual/app.py",
+    "docs/examples/widgets/header.py",
+    "docs/examples/how-to/layout01.py",
+    "tests/snapshot_tests/snapshot_apps/auto-table.py",
+    "docs/examples/how-to/layout02.py"
+   ],
+   "recall@5": 0.3333333333333333,
+   "recall@10": 0.6666666666666666,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 3200,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_directory_tree.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_directory_tree.py",
+    "examples/code_browser.py",
+    "docs/examples/widgets/directory_tree_filtered.py",
+    "tests/tree/test_directory_tree_reload_node.py",
+    "docs/examples/widgets/directory_tree.py",
+    "tests/tree/test_tree_messages.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_list_view.py",
+    "src/textual/widgets/_markdown.py",
+    "src/textual/widgets/_data_table.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3206,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "examples/code_browser.py",
+    "tests/selection_list/test_over_wide_selections.py",
+    "tests/tree/test_tree_node_parent.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/test_disabled.py",
+    "tests/selection_list/test_selection_click_checkbox.py",
+    "src/textual/demo.py",
+    "src/textual/widgets/_select.py",
+    "tests/tree/test_tree_node_label.py",
+    "tests/select/test_initial_value.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.07692307692307693
+  },
+  {
+   "issue": 3237,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/test_snapshots.py",
+    "docs/examples/getting_started/console.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "tests/input/test_input_value_visibility.py",
+    "tests/test_binding_inheritance.py",
+    "examples/code_browser.py",
+    "src/textual/app.py",
+    "examples/markdown.py",
+    "docs/examples/widgets/directory_tree_filtered.py",
+    "src/textual/_compositor.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.14285714285714285
+  },
+  {
+   "issue": 3245,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/dom.py",
+    "src/textual/message_pump.py",
+    "src/textual/reactive.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/reactive.py",
+    "src/textual/widgets/_toggle_button.py",
+    "tests/test_reactive.py",
+    "src/textual/app.py",
+    "src/textual/dom.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/widgets/_switch.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "src/textual/demo.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.75,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3267,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/notifications.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/_toast.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/widget.py",
+    "src/textual/message_pump.py",
+    "src/textual/timer.py",
+    "tests/test_reactive.py",
+    "tests/test_concurrency.py",
+    "tests/test_switch.py",
+    "docs/examples/widgets/toast.py",
+    "src/textual/widgets/_list_item.py",
+    "tests/notifications/test_all_levels_notifications.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3270,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_option_list.py"
+   ],
+   "top_files": [
+    "tests/selection_list/test_selection_values.py",
+    "tests/option_list/test_option_list_mouse_hover.py",
+    "tests/option_list/test_option_removal.py",
+    "tests/test_widget.py",
+    "tests/option_list/test_option_messages.py",
+    "tests/selection_list/test_selection_messages.py",
+    "tests/option_list/test_option_list_movement.py",
+    "src/textual/widgets/_option_list.py",
+    "src/textual/widgets/_selection_list.py",
+    "tests/selection_list/test_over_wide_selections.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.125
+  },
+  {
+   "issue": 3273,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py",
+    "src/textual/widgets/data_table.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/data_table.py",
+    "src/textual/widgets/_data_table.py",
+    "tests/test_data_table.py",
+    "docs/examples/widgets/data_table_cursors.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_style_order.py",
+    "tests/snapshot_tests/snapshot_apps/auto-table.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_remove_row.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_row_labels.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_sort.py",
+    "docs/examples/widgets/data_table_fixed.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3282,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/pilot.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/demo.py",
+    "tests/test_style_inheritance.py",
+    "tests/test_style_properties.py",
+    "tests/css/test_programmatic_style_changes.py",
+    "src/textual/renderables/gradient.py",
+    "tests/test_win_sleep.py",
+    "tests/test_screens.py",
+    "docs/examples/styles/text_style.py",
+    "docs/examples/styles/text_style_all.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3291,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "tests/test_footer.py",
+    "tests/test_on.py",
+    "tests/test_screens.py",
+    "tests/test_message_handling.py",
+    "src/textual/app.py",
+    "tests/test_widget.py",
+    "tests/test_binding_inheritance.py",
+    "tests/test_switch.py",
+    "tests/snapshot_tests/snapshot_apps/modal_screen_bindings.py",
+    "tests/test_focus.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 3299,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/command.py"
+   ],
+   "top_files": [
+    "src/textual/command.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_loading_indicator.py",
+    "tests/command_palette/test_declare_sources.py",
+    "tests/command_palette/test_run_on_select.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/command_palette/test_click_away.py",
+    "tests/command_palette/test_command_source_environment.py",
+    "tests/command_palette/test_escaping.py",
+    "docs/examples/widgets/loading_indicator.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3312,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/data_table_style_order.py",
+    "src/textual/widgets/_data_table.py",
+    "src/textual/dom.py",
+    "src/textual/widgets/_markdown.py",
+    "src/textual/renderables/styled.py",
+    "tests/snapshot_tests/snapshot_apps/auto-table.py",
+    "src/textual/widgets/_log.py",
+    "docs/examples/widgets/data_table_fixed.py",
+    "src/textual/app.py",
+    "docs/examples/widgets/data_table_cursors.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3320,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/command.py"
+   ],
+   "top_files": [
+    "docs/examples/guide/screens/screen01.py",
+    "docs/examples/guide/screens/screen02.py",
+    "tests/command_palette/test_declare_sources.py",
+    "tests/command_palette/test_interaction.py",
+    "tests/command_palette/test_click_away.py",
+    "tests/command_palette/test_escaping.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/command.py",
+    "tests/snapshot_tests/snapshot_apps/select_rebuild.py",
+    "tests/command_palette/test_no_results.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.125
+  },
+  {
+   "issue": 3326,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_markdown.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "tests/test_markdownviewer.py",
+    "src/textual/widgets/_option_list.py",
+    "tests/test_markdown.py",
+    "tests/test_visible.py",
+    "examples/markdown.py",
+    "src/textual/command.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_tabs.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3335,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "tests/test_data_table.py",
+    "src/textual/widgets/_data_table.py",
+    "src/textual/demo.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_remove_row.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_row_labels.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_sort.py",
+    "docs/examples/widgets/data_table_renderables.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/app.py",
+    "src/textual/renderables/gradient.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3349,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/pilot.py"
+   ],
+   "top_files": [
+    "src/textual/pilot.py",
+    "tests/option_list/test_option_messages.py",
+    "tests/input/test_input_mouse.py",
+    "tests/command_palette/test_click_away.py",
+    "tests/selection_list/test_selection_click_checkbox.py",
+    "tests/test_screens.py",
+    "tests/toggles/test_radioset.py",
+    "tests/test_tabs.py",
+    "docs/examples/guide/widgets/checker04.py",
+    "src/textual/screen.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3350,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/markdown_viewer.py",
+    "docs/examples/styles/links.py",
+    "docs/examples/widgets/markdown.py",
+    "src/textual/widgets/_markdown.py",
+    "tests/test_markdown.py",
+    "tests/test_markdownviewer.py",
+    "src/textual/renderables/gradient.py",
+    "docs/examples/guide/styles/colors.py",
+    "docs/examples/guide/styles/widget.py",
+    "docs/examples/guide/styles/border01.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 3395,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/pilot.py"
+   ],
+   "top_files": [
+    "src/textual/pilot.py",
+    "tests/toggles/test_radioset.py",
+    "tests/test_screens.py",
+    "tests/test_focus.py",
+    "tests/test_screen_modes.py",
+    "src/textual/dom.py",
+    "tests/text_area/test_selection_bindings.py",
+    "tests/command_palette/test_no_results.py",
+    "tests/test_widget_mounting.py",
+    "tests/input/test_input_mouse.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3407,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "tests/test_tabbed_content.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/_tree.py",
+    "tests/test_disabled.py",
+    "src/textual/dom.py",
+    "tests/test_binding_inheritance.py",
+    "src/textual/widgets/_text_area.py",
+    "docs/examples/widgets/tree.py",
+    "tests/test_widget.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "issue": 3412,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_tabbed_content.py",
+    "src/textual/widgets/_tabs.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "tests/test_tabbed_content.py",
+    "tests/snapshot_tests/snapshot_apps/tabs_invalidate.py",
+    "docs/examples/widgets/tabbed_content.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "tests/snapshot_tests/snapshot_apps/modified_tabs.py",
+    "tests/test_on.py",
+    "tests/test_tabs.py",
+    "tests/selection_list/test_over_wide_selections.py",
+    "docs/examples/widgets/tabs.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 3414,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/_style_properties.py"
+   ],
+   "top_files": [
+    "tests/css/test_styles.py",
+    "src/textual/css/_style_properties.py",
+    "src/textual/css/_styles_builder.py",
+    "src/textual/css/_help_text.py",
+    "src/textual/widget.py",
+    "tests/css/test_parse.py",
+    "tests/css/test_help_text.py",
+    "tests/test_style_properties.py",
+    "tests/renderables/test_text_opacity.py",
+    "tests/test_widget.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3421,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_toggle_button.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_toggle_button.py",
+    "tests/snapshot_tests/snapshot_apps/select_rebuild.py",
+    "tests/selection_list/test_over_wide_selections.py",
+    "tests/snapshot_tests/snapshot_apps/quickly_change_tabs.py",
+    "docs/examples/widgets/checkbox.py",
+    "tests/selection_list/test_selection_click_checkbox.py",
+    "tests/select/test_initial_value.py",
+    "docs/examples/widgets/collapsible_nested.py",
+    "tests/test_visible.py",
+    "tests/snapshot_tests/snapshot_apps/dock_scroll_off_by_one.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3426,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/widgets/_text_area.py"
+   ],
+   "top_files": [
+    "docs/examples/widgets/text_area_custom_language.py",
+    "src/textual/widgets/_text_area.py",
+    "docs/examples/widgets/text_area_extended.py",
+    "docs/examples/widgets/text_area_example.py",
+    "tests/snapshot_tests/snapshot_apps/text_area.py",
+    "docs/examples/widgets/text_area_custom_theme.py",
+    "tests/snapshot_tests/snapshot_apps/text_area_unfocus.py",
+    "tests/text_area/test_edit_via_api.py",
+    "tests/text_area/test_edit_via_bindings.py",
+    "tests/text_area/test_languages.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3428,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "docs/examples/events/prevent.py",
+    "tests/input/test_input_messages.py",
+    "tests/test_data_table.py",
+    "src/textual/drivers/headless_driver.py",
+    "tests/notifications/test_notifications.py",
+    "src/textual/drivers/web_driver.py",
+    "src/textual/drivers/windows_driver.py",
+    "docs/examples/widgets/tabs.py",
+    "src/textual/drivers/linux_driver.py",
+    "src/textual/command.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.05263157894736842
+  },
+  {
+   "issue": 3434,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_work_decorator.py",
+    "src/textual/timer.py"
+   ],
+   "top_files": [
+    "tests/test_win_sleep.py",
+    "tests/workers/test_work_decorator.py",
+    "tests/workers/test_worker_manager.py",
+    "tests/test_reactive.py",
+    "src/textual/timer.py",
+    "src/textual/app.py",
+    "tests/test_message_pump.py",
+    "tests/workers/test_worker.py",
+    "tests/test_widget.py",
+    "tests/test_screens.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "issue": 3435,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/snapshot_apps/data_table_style_order.py",
+    "src/textual/widgets/_data_table.py",
+    "tests/test_data_table.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_remove_row.py",
+    "docs/examples/widgets/data_table_renderables.py",
+    "docs/examples/widgets/data_table_labels.py",
+    "docs/examples/widgets/data_table.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_column_cursor.py",
+    "docs/examples/widgets/data_table_cursors.py",
+    "docs/examples/styles/grid_gutter.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3437,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/driver.py",
+    "src/textual/pilot.py",
+    "src/textual/screen.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/command.py",
+    "src/textual/css/styles.py",
+    "src/textual/css/types.py",
+    "src/textual/widget.py",
+    "src/textual/_border.py",
+    "src/textual/app.py",
+    "src/textual/widgets/_rich_log.py",
+    "tests/test_containers.py",
+    "src/textual/_styles_cache.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.023809523809523808
+  },
+  {
+   "issue": 3439,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "tests/snapshot_tests/test_snapshots.py",
+    "src/textual/widgets/_toggle_button.py",
+    "tests/snapshot_tests/snapshot_apps/scroll_visible.py",
+    "tests/test_disabled.py",
+    "tests/test_focus.py",
+    "tests/input/test_input_validation.py",
+    "tests/test_widget.py",
+    "src/textual/filter.py",
+    "tests/snapshot_tests/snapshot_apps/focus_component_class.py",
+    "src/textual/events.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.05
+  },
+  {
+   "issue": 3454,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/file_monitor.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/demo.py",
+    "src/textual/screen.py",
+    "src/textual/widget.py",
+    "src/textual/widgets/_text_area.py",
+    "src/textual/widgets/_rich_log.py",
+    "src/textual/constants.py",
+    "docs/examples/widgets/text_area_custom_theme.py",
+    "src/textual/_text_area_theme.py",
+    "src/textual/widgets/_markdown.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3455,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_option_list.py"
+   ],
+   "top_files": [
+    "tests/option_list/test_option_list_create.py",
+    "tests/test_widget.py",
+    "src/textual/widgets/_option_list.py",
+    "tests/option_list/test_option_prompt_replacement.py",
+    "tests/test_tabbed_content.py",
+    "tests/option_list/test_option_messages.py",
+    "tests/option_list/test_option_list_mouse_hover.py",
+    "tests/option_list/test_option_list_disabled.py",
+    "tests/option_list/test_option_removal.py",
+    "tests/selection_list/test_over_wide_selections.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "issue": 3460,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/_compositor.py"
+   ],
+   "top_files": [
+    "tests/test_visible.py",
+    "tests/test_widget.py",
+    "tests/test_tabbed_content.py",
+    "tests/test_focus.py",
+    "docs/examples/widgets/collapsible_nested.py",
+    "docs/examples/app/question_title02.py",
+    "tests/snapshot_tests/snapshot_apps/offsets.py",
+    "docs/examples/styles/border_title_colors.py",
+    "docs/examples/widgets/label.py",
+    "docs/examples/widgets/collapsible_custom_symbol.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "issue": 3464,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_markdown.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_markdown.py",
+    "tests/snapshot_tests/snapshot_apps/datatable_hot_reloading.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/demo.py",
+    "tests/test_visible.py",
+    "tests/snapshot_tests/snapshot_apps/hot_reloading_app.py",
+    "tests/snapshot_tests/snapshot_apps/multiple_css/multiple_css.py",
+    "docs/examples/widgets/switch.py",
+    "docs/examples/styles/width_comparison.py",
+    "tests/test_focus.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3466,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/app.py",
+    "src/textual/document/_document.py",
+    "src/textual/expand_tabs.py",
+    "src/textual/widgets/_text_area.py",
+    "src/textual/widgets/text_area.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_text_area.py",
+    "src/textual/_text_area_theme.py",
+    "src/textual/_ansi_sequences.py",
+    "docs/examples/widgets/text_area_extended.py",
+    "tests/text_area/test_edit_via_bindings.py",
+    "src/textual/widgets/_tabbed_content.py",
+    "src/textual/widgets/_tabs.py",
+    "docs/examples/widgets/text_area_example.py",
+    "docs/examples/widgets/text_area_custom_theme.py",
+    "tests/text_area/test_selection_bindings.py"
+   ],
+   "recall@5": 0.2,
+   "recall@10": 0.2,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3470,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "tests/test_data_table.py",
+    "src/textual/widgets/_data_table.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_remove_row.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/test_widget.py",
+    "tests/snapshot_tests/snapshot_apps/datatable_hot_reloading.py",
+    "src/textual/demo.py",
+    "docs/examples/widgets/data_table_fixed.py",
+    "tests/snapshot_tests/snapshot_apps/data_table_row_labels.py",
+    "docs/examples/widgets/data_table_renderables.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3472,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/dom.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "tests/workers/test_worker_manager.py",
+    "src/textual/worker.py",
+    "src/textual/_worker_manager.py",
+    "tests/test_concurrency.py",
+    "src/textual/command.py",
+    "tests/workers/test_work_decorator.py",
+    "src/textual/dom.py",
+    "src/textual/widget.py",
+    "src/textual/_work_decorator.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.125
+  },
+  {
+   "issue": 3482,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/_help_text.py",
+    "src/textual/css/_styles_builder.py",
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "src/textual/containers.py",
+    "tests/test_widget.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "docs/examples/styles/scrollbar_size.py",
+    "tests/test_overflow_change.py",
+    "tests/snapshot_tests/snapshot_apps/dock_scroll_off_by_one.py",
+    "tests/test_style_importance.py",
+    "tests/snapshot_tests/snapshot_apps/programmatic_scrollbar_gutter_change.py",
+    "src/textual/scrollbar.py"
+   ],
+   "recall@5": 0.3333333333333333,
+   "recall@10": 0.3333333333333333,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3508,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_input.py"
+   ],
+   "top_files": [
+    "tests/input/test_input_key_modification_actions.py",
+    "src/textual/drivers/headless_driver.py",
+    "src/textual/drivers/web_driver.py",
+    "tests/input/test_input_messages.py",
+    "tests/suggester/test_input_suggestions.py",
+    "src/textual/driver.py",
+    "src/textual/widgets/_input.py",
+    "tests/input/test_input_mouse.py",
+    "src/textual/validation.py",
+    "src/textual/widgets/_selection_list.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.14285714285714285
+  },
+  {
+   "issue": 3513,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py"
+   ],
+   "top_files": [
+    "src/textual/widget.py",
+    "src/textual/app.py",
+    "src/textual/css/query.py",
+    "tests/test_widget.py",
+    "src/textual/dom.py",
+    "tests/test_widget_removing.py",
+    "tests/test_collapsible.py",
+    "src/textual/widgets/_static.py",
+    "tests/test_style_inheritance.py",
+    "src/textual/command.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "issue": 3530,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_toast.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_toast.py",
+    "src/textual/widgets/_markdown.py",
+    "src/textual/widget.py",
+    "docs/examples/styles/link_hover_style.py",
+    "src/textual/app.py",
+    "docs/examples/styles/link_hover_color.py",
+    "tests/test_markdownviewer.py",
+    "docs/examples/styles/link_hover_background.py",
+    "src/textual/widgets/_toggle_button.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3533,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_data_table.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "src/textual/widgets/_data_table.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "tests/test_data_table.py",
+    "src/textual/app.py",
+    "docs/examples/widgets/data_table_renderables.py",
+    "docs/examples/widgets/rich_log.py",
+    "src/textual/command.py",
+    "src/textual/widgets/_text_area.py",
+    "docs/examples/widgets/data_table_fixed.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3537,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/_cache.py",
+    "src/textual/widgets/_log.py"
+   ],
+   "top_files": [
+    "src/textual/app.py",
+    "src/textual/demo.py",
+    "src/textual/widgets/_text_area.py",
+    "tests/snapshot_tests/snapshot_apps/richlog_scroll.py",
+    "src/textual/widgets/_markdown.py",
+    "docs/examples/guide/input/mouse01.py",
+    "tests/snapshot_tests/snapshot_apps/text_log_blank_write.py",
+    "src/textual/widget.py",
+    "tests/snapshot_tests/snapshot_apps/capture_print.py",
+    "docs/examples/guide/input/key01.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.012987012987012988
+  },
+  {
+   "issue": 3557,
+   "names_gold_file": true,
+   "gold_files": [
+    "src/textual/widgets/_tree.py"
+   ],
+   "top_files": [
+    "tests/tree/test_tree_expand_etc.py",
+    "src/textual/widgets/_tree.py",
+    "tests/tree/test_tree_messages.py",
+    "src/textual/widgets/_directory_tree.py",
+    "tests/test_node_list.py",
+    "tests/tree/test_tree_availability.py",
+    "tests/test_disabled.py",
+    "examples/json_tree.py",
+    "src/textual/demo.py",
+    "src/textual/widgets/_collapsible.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3570,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widget.py",
+    "src/textual/widgets/_button.py"
+   ],
+   "top_files": [
+    "src/textual/demo.py",
+    "tests/test_markdown.py",
+    "tests/snapshot_tests/snapshot_apps/select_rebuild.py",
+    "docs/examples/widgets/markdown_viewer.py",
+    "src/textual/app.py",
+    "tests/snapshot_tests/snapshot_apps/alignment_containers.py",
+    "src/textual/_border.py",
+    "docs/examples/widgets/content_switcher.py",
+    "tests/test_style_inheritance.py",
+    "src/textual/css/styles.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.02564102564102564
+  },
+  {
+   "issue": 3581,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/css/stylesheet.py"
+   ],
+   "top_files": [
+    "tests/css/test_screen_css.py",
+    "tests/snapshot_tests/snapshot_apps/multiple_css/multiple_css.py",
+    "src/textual/app.py",
+    "tests/test_screens.py",
+    "tests/snapshot_tests/test_snapshots.py",
+    "tests/snapshot_tests/snapshot_apps/hot_reloading_app.py",
+    "docs/examples/widgets/sparkline_colors.py",
+    "tests/test_path.py",
+    "docs/examples/styles/width_comparison.py",
+    "tests/test_footer.py"
+   ],
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "reciprocal_rank": 0.047619047619047616
+  },
+  {
+   "issue": 3603,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/widgets/_button.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_select.py",
+    "src/textual/widgets/_button.py",
+    "src/textual/widgets/_toggle_button.py",
+    "docs/examples/events/custom01.py",
+    "src/textual/widgets/_progress_bar.py",
+    "src/textual/widgets/_label.py",
+    "tests/snapshot_tests/snapshot_apps/fr_units.py",
+    "src/textual/widgets/_static.py",
+    "src/textual/widgets/_tree.py",
+    "src/textual/widget.py"
+   ],
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "issue": 3612,
+   "names_gold_file": false,
+   "gold_files": [
+    "src/textual/types.py",
+    "src/textual/widgets/_select.py"
+   ],
+   "top_files": [
+    "src/textual/widgets/_select.py",
+    "docs/examples/guide/compound/byte03.py",
+    "docs/examples/guide/compound/byte02.py",
+    "src/textual/validation.py",
+    "tests/select/test_initial_value.py",
+    "docs/examples/widgets/select_widget.py",
+    "src/textual/widgets/_input.py",
+    "src/textual/widgets/_selection_list.py",
+    "tests/test_validation.py",
+    "src/textual/command.py"
+   ],
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "reciprocal_rank": 1.0
+  }
+ ]
+}
