@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 from history_engine.config import Settings
 from history_engine.embedding import FastEmbedder
 from history_engine.evaluation.build import build, save
+from history_engine.evaluation.compare import compare
 from history_engine.evaluation.run import (
     evaluate,
     index_snapshots,
@@ -142,6 +143,11 @@ def run_eval(args: argparse.Namespace) -> None:
     print(f"saved: {path}")
 
 
+def run_eval_compare(args: argparse.Namespace) -> None:
+    for metric, (difference, low, high) in compare(args.baseline, args.other).items():
+        print(f"{metric}: {difference:+.3f}  (95% interval {low:+.3f} to {high:+.3f})")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="history-engine")
     commands = parser.add_subparsers(required=True)
@@ -188,6 +194,11 @@ def main() -> None:
             command.add_argument(
                 "--mode", type=Setup, choices=list(Setup), default=Setup.VECTOR
             )
+
+    difference = commands.add_parser("eval-compare", help="compare two saved runs")
+    difference.add_argument("baseline", type=Path)
+    difference.add_argument("other", type=Path)
+    difference.set_defaults(run=run_eval_compare)
 
     args = parser.parse_args()
     args.run(args)
