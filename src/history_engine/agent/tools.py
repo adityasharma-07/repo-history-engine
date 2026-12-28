@@ -2,6 +2,7 @@
 
 import re
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import quote
 
@@ -12,6 +13,7 @@ from history_engine.db import HistoryFile, HistoryItem, Repo, Snapshot, Snapshot
 from history_engine.embedding import Embedder
 from history_engine.ingestion import git
 from history_engine.ingestion.history import OWNER_TYPE
+from history_engine.retrieval.files import Setup, rank_files
 from history_engine.retrieval.search import Mode, find_snapshot, search_code
 
 # Results are kept short so that several fit in a model's context.
@@ -20,6 +22,7 @@ SNIPPET_CHARS = 1200
 ITEM_CHARS = 8000
 READ_LINES = 200
 FILE_HISTORY_ITEMS = 20
+SUGGESTED_FILES = 10
 LINE_HISTORY_ITEMS = 8
 
 # How a merge commit or a squashed one names its pull request.
@@ -64,6 +67,21 @@ class Tools:
         self.commit_sha = session.scalars(
             select(Snapshot.commit_sha).where(Snapshot.id == self.snapshot_id)
         ).one()
+
+    def suggest_files(self, issue: str) -> list[Source]:
+        """The files most likely to need changing, from code and history."""
+        paths = rank_files(
+            self.session,
+            self.full_name,
+            issue,
+            self.embedder,
+            Setup.COMBINED,
+            before=datetime.now(UTC),
+        )
+        return [
+            Source(f"file:{path}", self._file_url(path), "")
+            for path in paths[:SUGGESTED_FILES]
+        ]
 
     def search_code(self, query: str, path_prefix: str = "") -> list[Source]:
         hits = search_code(
@@ -171,6 +189,9 @@ class Tools:
             .where(Repo.full_name == self.full_name, HistoryItem.external_id == number)
         )
 
+    def _file_url(self, path: str) -> str:
+        return f"https://github.com/{self.full_name}/blob/{self.commit_sha}/{quote(path)}"
+
     def _code(
         self,
         path: str,
@@ -179,10 +200,7 @@ class Tools:
         content: str,
         limit: int | None = SNIPPET_CHARS,
     ) -> Source:
-        url = (
-            f"https://github.com/{self.full_name}/blob/{self.commit_sha}/"
-            f"{quote(path)}#L{start}-L{end}"
-        )
+        url = f"{self._file_url(path)}#L{start}-L{end}"
         return Source(f"code:{path}:{start}-{end}", url, content[:limit])
 
     def _pull(self, item: HistoryItem, body_chars: int) -> Source:

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 from datetime import UTC, datetime
 from pathlib import Path
@@ -30,7 +31,12 @@ from history_engine.ingestion.github import merged_pulls
 from history_engine.ingestion.history import embed_history, store_pulls
 from history_engine.ingestion.snapshot import record_snapshot
 from history_engine.retrieval.files import Setup, rank_files
-from history_engine.retrieval.search import Mode, RepoNotIndexed, search_code
+from history_engine.retrieval.search import (
+    Mode,
+    RepoNotIndexed,
+    find_snapshot,
+    search_code,
+)
 
 
 def repo_name(value: str) -> str:
@@ -211,6 +217,25 @@ def run_why_score(args: argparse.Namespace) -> None:
         print(line)
 
 
+def run_mcp(args: argparse.Namespace) -> None:
+    # Imported here so that other commands do not load the MCP SDK.
+    from history_engine.mcp_server import create_server
+
+    # An MCP client starts this from its own folder, and data/ and .env are
+    # found relative to this project.
+    os.chdir(Path(__file__).resolve().parents[2])
+    engine = create_engine(Settings().database_url)
+    with Session(engine) as session:
+        try:
+            find_snapshot(session, args.repo, None)
+        except RepoNotIndexed:
+            raise SystemExit(f"{args.repo} is not indexed") from None
+    server = create_server(
+        args.repo, git.clone_path(args.repo), lambda: Session(engine), FastEmbedder
+    )
+    server.run()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="history-engine")
     commands = parser.add_subparsers(required=True)
@@ -230,6 +255,10 @@ def main() -> None:
     ask.add_argument("repo", type=repo_name, metavar="owner/name")
     ask.add_argument("question")
     ask.set_defaults(run=run_ask)
+
+    mcp = commands.add_parser("mcp", help="serve the lookups over MCP on stdio")
+    mcp.add_argument("repo", type=repo_name, metavar="owner/name")
+    mcp.set_defaults(run=run_mcp)
 
     history = commands.add_parser("fetch-history", help="store merged pull requests")
     history.add_argument("repo", type=repo_name, metavar="owner/name")
