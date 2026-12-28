@@ -47,12 +47,6 @@ about seven times the tokens.
 
 Design choices are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
 
-## Not done yet
-
-- Only merged pull requests are searched as history, not commits or issues.
-- No reranking or vector index, and search latency is not reported.
-- The index does not update itself when the repository changes.
-
 ## Setup
 
 Needs Python 3.13 and Docker Desktop (running).
