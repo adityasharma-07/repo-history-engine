@@ -12,6 +12,7 @@ dependencies = [
     "alembic",
     "fastapi",
     "fastembed",
+    "mcp>=2.4,<3",
     "pgvector",
     "psycopg[binary]",
     "pydantic-settings",

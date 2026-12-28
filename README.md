@@ -124,6 +124,17 @@ Then run `make serve` and open <http://127.0.0.1:8000>. The API is described at
 <http://127.0.0.1:8000/docs>. To work on the page itself, run `npm run dev` in
 `web/` alongside `make serve`.
 
+The same lookups are available to an AI assistant through an
+[MCP](https://modelcontextprotocol.io) server. It offers seven read-only tools,
+including `suggest_files`, which takes an issue and ranks the files to change.
+The assistant's own model writes the answer, so Ollama is not needed, and what
+the tools return is sent to that assistant's provider. With the database running
+and a repository indexed, add it to Claude Code from this folder:
+
+```bash
+claude mcp add history-engine -- "$PWD/.venv/bin/history-engine" mcp Textualize/textual
+```
+
 Evaluate retrieval on past issues (the pairs file comes from
 `scripts/check_repos.py --out`):
 
