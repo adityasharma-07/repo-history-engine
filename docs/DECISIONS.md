@@ -143,3 +143,18 @@ model's context.
 
 **Known cost.** A refresh loses the conversation, and each follow-up searches
 again.
+
+## 2026-12-28: Offer the lookups over MCP, not an answer
+
+**Decision.** A stdio MCP server for one repository, with the six lookups the chat
+uses and `suggest_files`, which ranks files for an issue from code and history.
+
+**Why.** The assistant calling it already has a model, so it needs evidence
+rather than a second model's answer. Ranking files is the part with the strongest
+measured result.
+
+**Rejected.** A single `ask` tool. Serving over HTTP, which would need
+authentication.
+
+**Known cost.** The database has to be running locally, and whether assistants use
+these tools well has not been measured.
