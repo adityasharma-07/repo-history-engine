@@ -80,6 +80,9 @@ not been investigated. The chat still uses the loop.
   favors searching with the whole question, and many name the class or function
   involved.
 - One repository, one small model, one run.
+- Question 6 is wrongly worded: it asks about dismissing a dropdown, while its
+  reference answer is about choosing an option. Without it, single search scores
+  16 of 19 and the loop 10 of 19.
 
 ## Code search and history search, dev split
 
